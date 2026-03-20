@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mathematics Grade 9 – DILBER ONLINE EDUCATION</title>
+<link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:linear-gradient(145deg,#0a2f3d,#1b5a7a);
+    color:white;
+    text-align:center;
+}
+header{
+    background:#05445E;
+    color:white;
+    padding:15px;
+    border-bottom:5px solid #F9A826;
+}
+section{
+    display:none;
+    padding:20px;
+}
+video{
+    width:300px;
+    max-width:95%;
+    border:3px solid #F9A826;
+    border-radius:12px;
+    background:#000;
+}
+.btn{
+    padding:8px 22px;
+    margin:6px;
+    border:none;
+    border-radius:40px;
+    background:#F9A826;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:15px;
+    box-shadow:0 3px 6px black;
+}
+.btn:hover{
+    background:#FFC857;
+    color:black;
+}
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    font-size: 32px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 8px 22px;
+    border-radius: 60px;
+    cursor: pointer;
+    z-index: 1000;
+    border: 2px solid #F9A826;
+}
+.hamburger:hover {
+    background: black;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background: #0a3b4b;
+    color: white;
+    transition: 0.3s;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: 2px 0 15px black;
+    border-right: 5px solid #F9A826;
+}
+.sidebar.open {
+    left: 0;
+}
+.sidebar h3 {
+    margin-top: 55px;
+    text-align: center;
+    border-bottom: 2px solid #F9A826;
+    padding-bottom: 10px;
+    font-size:22px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li {
+    margin: 15px 0;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    padding: 12px 15px;
+    background: #166b8f;
+    border-radius: 30px;
+    border-left: 6px solid #F9A826;
+    transition:0.2s;
+    font-weight:500;
+}
+.sidebar a:hover {
+    background: #2399cc;
+    padding-left: 22px;
+}
+.note-text {
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 25px;
+    text-align: left;
+    margin: 20px auto;
+    max-width: 850px;
+    line-height: 1.7;
+    font-size: 17px;
+    border-left: 8px solid #F9A826;
+    box-shadow: 0 6px 12px black;
+}
+.note-text .formula {
+    background: #222;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-family: 'Courier New', monospace;
+    color: #FFD966;
+    font-size: 18px;
+    display: inline-block;
+    margin: 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn">☰</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>📐 Maths Grade 9 (Full)</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ============== UNIT 1 : NUMBER SYSTEM (s1 - s7) ============= -->
+<section id="s1" style="display:block;">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>1.1 Natural Numbers and Integers</h3>
+<video controls src="videos/math_1.1.mp4" poster="placeholder.jpg">Video not supported</video><br>
+<p id="n1" class="note-text" style="display:none;">
+<strong>🔢 Natural numbers (ℕ)</strong> = {1,2,3,...} used for counting.<br>
+<strong>Integers (ℤ)</strong> = {..., –2, –1, 0, 1, 2, ...}. Includes zero and negatives.<br>
+• Properties: closed under addition, subtraction, multiplication.<br>
+• Every natural number is an integer.<br>
+• Number line representation.
+</p>
+<button class="btn show-note" data-note="n1">📘 Show note</button>
+<button class="btn hide-note" data-note="n1">📘 Hide note</button><br>
+<button class="btn prev-btn" disabled style="opacity:0.5;">◀ Previous</button>
+<button class="btn next-btn" data-target="s2">Next ➔</button>
+</section>
+
+<section id="s2">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>1.2 Rational Numbers</h3>
+<video controls src="videos/math_1.2.mp4"></video><br>
+<p id="n2" class="note-text" style="display:none;">
+<strong>📐 Rational numbers (ℚ)</strong> = numbers that can be expressed as p/q where p,q ∈ ℤ, q≠0.<br>
+• Terminating or repeating decimals.<br>
+• Examples: 3/4 = 0.75, 2/3 = 0.666...<br>
+• Operations: addition, subtraction, multiplication, division (except by zero).<br>
+• Density property: between any two rationals there is another rational.
+</p>
+<button class="btn show-note" data-note="n2">📘 Show note</button>
+<button class="btn hide-note" data-note="n2">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s1">◀ Previous</button>
+<button class="btn next-btn" data-target="s3">Next ➔</button>
+</section>
+
+<section id="s3">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>1.3 Irrational Numbers</h3>
+<video controls src="videos/math_1.3.mp4"></video><br>
+<p id="n3" class="note-text" style="display:none;">
+<strong>🔷 Irrational numbers</strong> – cannot be written as p/q; non‑repeating, non‑terminating decimals.<br>
+• Examples: √2, π, e.<br>
+• √2 ≈ 1.41421356... (proved irrational).<br>
+• The set of irrationals is infinite and dense.<br>
+• Together with rationals form real numbers.
+</p>
+<button class="btn show-note" data-note="n3">📘 Show note</button>
+<button class="btn hide-note" data-note="n3">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s2">◀ Previous</button>
+<button class="btn next-btn" data-target="s4">Next ➔</button>
+</section>
+
+<section id="s4">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>1.4 Real Numbers</h3>
+<video controls src="videos/math_1.4.mp4"></video><br>
+<p id="n4" class="note-text" style="display:none;">
+<strong>📌 Real numbers (ℝ)</strong> = union of rational and irrational numbers.<br>
+• Every point on the number line corresponds to a real number.<br>
+• Properties: commutative, associative, distributive, existence of additive/multiplicative inverses.<br>
+• Subsets: natural, integer, rational, irrational.<br>
+• Used in all measurements.
+</p>
+<button class="btn show-note" data-note="n4">📘 Show note</button>
+<button class="btn hide-note" data-note="n4">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s3">◀ Previous</button>
+<button class="btn next-btn" data-target="s5">Next ➔</button>
+</section>
+
+<section id="s5">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>1.5 Operations on Real Numbers</h3>
+<video controls src="videos/math_1.5.mp4"></video><br>
+<p id="n5" class="note-text" style="display:none;">
+<strong>➕ Operations:</strong> addition, subtraction, multiplication, division (except 0).<br>
+• Properties: closure, associativity, commutativity, distributivity.<br>
+• Absolute value: |a| = distance from zero.<br>
+• Order of operations: PEMDAS.<br>
+• Examples: (√2 + 1)(√2 – 1) = 2 – 1 = 1.
+</p>
+<button class="btn show-note" data-note="n5">📘 Show note</button>
+<button class="btn hide-note" data-note="n5">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s4">◀ Previous</button>
+<button class="btn next-btn" data-target="s6">Next ➔</button>
+</section>
+
+<section id="s6">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>Summary (Unit 1)</h3>
+<video controls src="videos/math_1_sum.mp4"></video><br>
+<p id="n6" class="note-text" style="display:none;">
+<strong>📌 Number system recap</strong><br>
+• ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ; irrationals fill the gaps.<br>
+• Rational → p/q, decimal terminates or repeats.<br>
+• Irrational → non‑repeating non‑terminating.<br>
+• Operations follow field properties.
+</p>
+<button class="btn show-note" data-note="n6">📘 Show note</button>
+<button class="btn hide-note" data-note="n6">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s5">◀ Previous</button>
+<button class="btn next-btn" data-target="s7">Next ➔</button>
+</section>
+
+<section id="s7">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 1: Number System</h2></header>
+<h3>Review Exercise (Unit 1)</h3>
+<video controls src="videos/math_1_rev.mp4"></video><br>
+<p id="n7" class="note-text" style="display:none;">
+<strong>✏️ Practice problems</strong><br>
+1. Classify as rational or irrational: √25, √7, 0.333..., π.<br>
+2. Simplify: (3+√2)(3‑√2).<br>
+3. Locate √3 on number line.<br>
+4. Is 0 a rational number? Why?
+</p>
+<button class="btn show-note" data-note="n7">📘 Show note</button>
+<button class="btn hide-note" data-note="n7">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s6">◀ Previous</button>
+<button class="btn next-btn" data-target="s8">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 2 : SETS (s8 - s14) ============= -->
+<section id="s8">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>2.1 Definition and Notation of Sets</h3>
+<video controls src="videos/math_2.1.mp4"></video><br>
+<p id="n8" class="note-text" style="display:none;">
+<strong>📚 Set</strong> – well‑defined collection of distinct objects.<br>
+• Notation: curly braces { }, e.g., A = {2,4,6}.<br>
+• Element ∈, not element ∉.<br>
+• Roster form, set‑builder form.<br>
+• Empty set (∅ or { }), universal set.
+</p>
+<button class="btn show-note" data-note="n8">📘 Show note</button>
+<button class="btn hide-note" data-note="n8">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s7">◀ Previous</button>
+<button class="btn next-btn" data-target="s9">Next ➔</button>
+</section>
+
+<section id="s9">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>2.2 Types of Sets</h3>
+<video controls src="videos/math_2.2.mp4"></video><br>
+<p id="n9" class="note-text" style="display:none;">
+<strong>🔹 Finite / infinite sets</strong><br>
+• Subset (⊆), proper subset (⊂).<br>
+• Power set = set of all subsets, cardinality 2ⁿ.<br>
+• Equal sets, equivalent sets.<br>
+• Disjoint sets (no common elements).<br>
+• Example: A = {1,2}, subsets: ∅,{1},{2},{1,2}.
+</p>
+<button class="btn show-note" data-note="n9">📘 Show note</button>
+<button class="btn hide-note" data-note="n9">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s8">◀ Previous</button>
+<button class="btn next-btn" data-target="s10">Next ➔</button>
+</section>
+
+<section id="s10">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>2.3 Venn Diagrams</h3>
+<video controls src="videos/math_2.3.mp4"></video><br>
+<p id="n10" class="note-text" style="display:none;">
+<strong>📊 Venn diagrams</strong> – pictorial representation of sets.<br>
+• Universal set as rectangle, sets as circles.<br>
+• Union (∪), intersection (∩), complement (').<br>
+• Shading regions.<br>
+• Example: A∪B shaded both circles, A∩B overlap.
+</p>
+<button class="btn show-note" data-note="n10">📘 Show note</button>
+<button class="btn hide-note" data-note="n10">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s9">◀ Previous</button>
+<button class="btn next-btn" data-target="s11">Next ➔</button>
+</section>
+
+<section id="s11">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>2.4 Operations on Sets</h3>
+<video controls src="videos/math_2.4.mp4"></video><br>
+<p id="n11" class="note-text" style="display:none;">
+<strong>➕ Set operations</strong><br>
+• Union A∪B = {x | x∈A or x∈B}.<br>
+• Intersection A∩B = {x | x∈A and x∈B}.<br>
+• Difference A–B = {x∈A and x∉B}.<br>
+• Complement A' = {x∈U, x∉A}.<br>
+• Properties: commutative, associative, distributive.
+</p>
+<button class="btn show-note" data-note="n11">📘 Show note</button>
+<button class="btn hide-note" data-note="n11">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s10">◀ Previous</button>
+<button class="btn next-btn" data-target="s12">Next ➔</button>
+</section>
+
+<section id="s12">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>2.5 Applications of Sets</h3>
+<video controls src="videos/math_2.5.mp4"></video><br>
+<p id="n12" class="note-text" style="display:none;">
+<strong>🌍 Real‑life uses</strong> – database queries, probability, classification.<br>
+• Survey problems: n(A∪B) = n(A)+n(B)–n(A∩B).<br>
+• Venn diagram for three sets.<br>
+• Example: In a class, 20 like maths, 15 like physics, 7 like both → total liking at least one = 20+15‑7 = 28.
+</p>
+<button class="btn show-note" data-note="n12">📘 Show note</button>
+<button class="btn hide-note" data-note="n12">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s11">◀ Previous</button>
+<button class="btn next-btn" data-target="s13">Next ➔</button>
+</section>
+
+<section id="s13">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>Summary (Unit 2)</h3>
+<video controls src="videos/math_2_sum.mp4"></video><br>
+<p id="n13" class="note-text" style="display:none;">
+<strong>📌 Sets summary</strong><br>
+• Set definition, roster/set‑builder.<br>
+• Subsets, power set.<br>
+• Union, intersection, complement, difference.<br>
+• Venn diagrams for 2 or 3 sets.<br>
+• Cardinality formulas.
+</p>
+<button class="btn show-note" data-note="n13">📘 Show note</button>
+<button class="btn hide-note" data-note="n13">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s12">◀ Previous</button>
+<button class="btn next-btn" data-target="s14">Next ➔</button>
+</section>
+
+<section id="s14">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 2: Sets</h2></header>
+<h3>Review Exercise (Unit 2)</h3>
+<video controls src="videos/math_2_rev.mp4"></video><br>
+<p id="n14" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. Write {x | x ∈ ℕ, x<7} in roster form.<br>
+2. If A={a,b,c}, list power set.<br>
+3. In a survey, 30 read paper A, 25 read B, 15 read both. How many read at least one?<br>
+4. Shade (A∩B)' in a Venn diagram.
+</p>
+<button class="btn show-note" data-note="n14">📘 Show note</button>
+<button class="btn hide-note" data-note="n14">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s13">◀ Previous</button>
+<button class="btn next-btn" data-target="s15">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 3 : SOLVING EQUATIONS (s15 - s21) ============= -->
+<section id="s15">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>3.1 Linear Equations in One Variable</h3>
+<video controls src="videos/math_3.1.mp4"></video><br>
+<p id="n15" class="note-text" style="display:none;">
+<strong>➡️ Linear equation: ax + b = 0 (a≠0)</strong><br>
+• Solution: x = –b/a.<br>
+• Steps: simplify, combine like terms, isolate variable.<br>
+• Example: 3x – 7 = 8 → 3x = 15 → x = 5.<br>
+• Equations with fractions: multiply by LCD.
+</p>
+<button class="btn show-note" data-note="n15">📘 Show note</button>
+<button class="btn hide-note" data-note="n15">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s14">◀ Previous</button>
+<button class="btn next-btn" data-target="s16">Next ➔</button>
+</section>
+
+<section id="s16">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>3.2 Linear Equations in Two Variables</h3>
+<video controls src="videos/math_3.2.mp4"></video><br>
+<p id="n16" class="note-text" style="display:none;">
+<strong>📈 Form: ax + by = c</strong> – infinite solutions, graph is a straight line.<br>
+• To find solutions, choose x, solve for y.<br>
+• Intercepts: x‑intercept (y=0), y‑intercept (x=0).<br>
+• Slope‑intercept form: y = mx + b.<br>
+• Example: 2x + y = 5 → y = –2x +5.
+</p>
+<button class="btn show-note" data-note="n16">📘 Show note</button>
+<button class="btn hide-note" data-note="n16">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s15">◀ Previous</button>
+<button class="btn next-btn" data-target="s17">Next ➔</button>
+</section>
+
+<section id="s17">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>3.3 Systems of Linear Equations</h3>
+<video controls src="videos/math_3.3.mp4"></video><br>
+<p id="n17" class="note-text" style="display:none;">
+<strong>🔄 Two equations in two variables</strong><br>
+• Methods: substitution, elimination, graphing.<br>
+• Possible solutions: unique, infinite (same line), none (parallel).<br>
+• Example: 2x + y = 7, x – y = 2 → add: 3x = 9 → x=3, then y=1.<br>
+• Applications: break‑even, mixtures.
+</p>
+<button class="btn show-note" data-note="n17">📘 Show note</button>
+<button class="btn hide-note" data-note="n17">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s16">◀ Previous</button>
+<button class="btn next-btn" data-target="s18">Next ➔</button>
+</section>
+
+<section id="s18">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>3.4 Quadratic Equations</h3>
+<video controls src="videos/math_3.4.mp4"></video><br>
+<p id="n18" class="note-text" style="display:none;">
+<strong>🔷 Standard form: ax²+bx+c=0 (a≠0)</strong><br>
+• Solving by factoring, quadratic formula, completing square.<br>
+• Quadratic formula: x = [–b ± √(b²–4ac)] / (2a).<br>
+• Discriminant D = b²–4ac → D>0 two real, D=0 one real, D<0 no real.<br>
+• Example: x²–5x+6=0 → (x‑2)(x‑3)=0 → x=2,3.
+</p>
+<button class="btn show-note" data-note="n18">📘 Show note</button>
+<button class="btn hide-note" data-note="n18">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s17">◀ Previous</button>
+<button class="btn next-btn" data-target="s19">Next ➔</button>
+</section>
+
+<section id="s19">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>3.5 Applications of Equations</h3>
+<video controls src="videos/math_3.5.mp4"></video><br>
+<p id="n19" class="note-text" style="display:none;">
+<strong>🏞️ Word problems</strong><br>
+• Number, age, distance, mixture, work problems.<br>
+• Set up variable, translate conditions into equation, solve.<br>
+• Example: sum of two numbers is 20, difference 4 → numbers 12 and 8.
+</p>
+<button class="btn show-note" data-note="n19">📘 Show note</button>
+<button class="btn hide-note" data-note="n19">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s18">◀ Previous</button>
+<button class="btn next-btn" data-target="s20">Next ➔</button>
+</section>
+
+<section id="s20">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>Summary (Unit 3)</h3>
+<video controls src="videos/math_3_sum.mp4"></video><br>
+<p id="n20" class="note-text" style="display:none;">
+<strong>📌 Equations summary</strong><br>
+• Linear one variable: ax+b=0 → x= –b/a.<br>
+• Linear two variables: ax+by=c – straight line.<br>
+• Systems: substitution/elimination.<br>
+• Quadratic: factoring, quadratic formula, discriminant.
+</p>
+<button class="btn show-note" data-note="n20">📘 Show note</button>
+<button class="btn hide-note" data-note="n20">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s19">◀ Previous</button>
+<button class="btn next-btn" data-target="s21">Next ➔</button>
+</section>
+
+<section id="s21">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 3: Solving Equations</h2></header>
+<h3>Review Exercise (Unit 3)</h3>
+<video controls src="videos/math_3_rev.mp4"></video><br>
+<p id="n21" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. Solve 5x – 9 = 3x + 7.<br>
+2. Solve system: 3x + y = 10, 2x – y = 5.<br>
+3. Solve x² – 7x + 12 = 0.<br>
+4. The length of a rectangle is 3 more than width, perimeter 34. Find dimensions.
+</p>
+<button class="btn show-note" data-note="n21">📘 Show note</button>
+<button class="btn hide-note" data-note="n21">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s20">◀ Previous</button>
+<button class="btn next-btn" data-target="s22">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 4 : SOLVING INEQUALITIES (s22 - s28) ============= -->
+<section id="s22">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>4.1 Revision on Linear Inequalities in One Variable</h3>
+<video controls src="videos/math_4.1.mp4"></video><br>
+<p id="n22" class="note-text" style="display:none;">
+<strong>🔷 Linear inequalities in one variable</strong> – involve expressions like ax + b > c, ax + b ≤ c, etc. The solution set is often an interval.<br>
+• Rules: same as equations except when multiplying/dividing by a negative number, the inequality sign reverses.<br>
+• Example: 2x - 5 < 7 → 2x < 12 → x < 6. Interval: (-∞, 6).<br>
+• Example with negative: -3x ≤ 9 → divide by -3 → x ≥ -3. Interval: [-3, ∞).<br>
+• Represent on number line: open circle for <, > ; closed for ≤, ≥.
+</p>
+<button class="btn show-note" data-note="n22">📘 Show note</button>
+<button class="btn hide-note" data-note="n22">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s21">◀ Previous</button>
+<button class="btn next-btn" data-target="s23">Next ➔</button>
+</section>
+
+<section id="s23">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>4.2 Systems of Linear Inequalities in Two Variables</h3>
+<video controls src="videos/math_4.2.mp4"></video><br>
+<p id="n23" class="note-text" style="display:none;">
+<strong>📊 System of linear inequalities in two variables</strong> – set of inequalities like y ≤ 2x+1, x + y > 3. Solution is the intersection of half‑planes.<br>
+• Graph each inequality as a line (dashed for >,< ; solid for ≥,≤) and shade the feasible region.<br>
+• The solution region is where all shaded areas overlap.<br>
+• Example: y ≥ x , y < -x+4 . Check a point (0,0) to determine shading.<br>
+• Applications: linear programming (optimization).
+</p>
+<button class="btn show-note" data-note="n23">📘 Show note</button>
+<button class="btn hide-note" data-note="n23">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s22">◀ Previous</button>
+<button class="btn next-btn" data-target="s24">Next ➔</button>
+</section>
+
+<section id="s24">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>4.3 Inequalities Involving Absolute Value</h3>
+<video controls src="videos/math_4.3.mp4"></video><br>
+<p id="n24" class="note-text" style="display:none;">
+<strong>📐 Absolute value inequalities</strong> – |x| < a means -a < x < a. |x| > a means x < -a or x > a.<br>
+• General form: |ax + b| < c → -c < ax+b < c.<br>
+• |ax + b| > c → ax+b < -c OR ax+b > c.<br>
+• Example: |2x-1| ≤ 5 → -5 ≤ 2x-1 ≤ 5 → -4 ≤ 2x ≤ 6 → -2 ≤ x ≤ 3. Interval: [-2,3].<br>
+• Example: |3x+2| > 8 → 3x+2 < -8 or 3x+2 > 8 → x < -10/3 or x > 2.
+</p>
+<button class="btn show-note" data-note="n24">📘 Show note</button>
+<button class="btn hide-note" data-note="n24">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s23">◀ Previous</button>
+<button class="btn next-btn" data-target="s25">Next ➔</button>
+</section>
+
+<section id="s25">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>4.4 Quadratic Inequalities</h3>
+<video controls src="videos/math_4.4.mp4"></video><br>
+<p id="n25" class="note-text" style="display:none;">
+<strong>🔺 Quadratic inequalities</strong> – form ax²+bx+c > 0, etc. Solve by finding roots and testing intervals.<br>
+• Step 1: Solve quadratic equation ax²+bx+c = 0 to get critical points.<br>
+• Step 2: Plot on number line; intervals are divided by these points.<br>
+• Step 3: Test a value from each interval to see if inequality holds.<br>
+• Example: x² - 5x + 6 ≤ 0 → roots x=2,3. Test: interval (-∞,2]: x=0 gives 6>0 false; [2,3]: x=2.5 gives -0.25≤0 true; [3,∞): x=4 gives 2>0 false. Solution: [2,3].<br>
+• For >0, use open intervals.
+</p>
+<button class="btn show-note" data-note="n25">📘 Show note</button>
+<button class="btn hide-note" data-note="n25">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s24">◀ Previous</button>
+<button class="btn next-btn" data-target="s26">Next ➔</button>
+</section>
+
+<section id="s26">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>4.5 Applications of Inequalities</h3>
+<video controls src="videos/math_4.5.mp4"></video><br>
+<p id="n26" class="note-text" style="display:none;">
+<strong>🏞️ Real‑life applications</strong> – inequalities model constraints: budgets, speeds, dimensions.<br>
+• Example: A company produces x chairs and y tables; constraints: 2x+3y ≤ 100 (wood), x+y ≤ 40 (labor), x≥0, y≥0. Feasible region gives possible production plans.<br>
+• Profit maximisation uses linear programming (vertex method).<br>
+• Other examples: minimum grade to pass, speed limits, dosage ranges.
+</p>
+<button class="btn show-note" data-note="n26">📘 Show note</button>
+<button class="btn hide-note" data-note="n26">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s25">◀ Previous</button>
+<button class="btn next-btn" data-target="s27">Next ➔</button>
+</section>
+
+<section id="s27">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>Summary (Unit 4)</h3>
+<video controls src="videos/math_4_sum.mp4"></video><br>
+<p id="n27" class="note-text" style="display:none;">
+<strong>📌 Key points – Unit 4</strong><br>
+• Linear inequalities: solve like equations, flip sign when multiplying/dividing by negative.<br>
+• Systems of linear inequalities: solution is intersection of half‑planes.<br>
+• Absolute value inequalities: |X|<c → -c<X<c ; |X|>c → X<-c or X>c.<br>
+• Quadratic inequalities: find roots, test intervals.<br>
+• Applications: optimisation, constraints.
+</p>
+<button class="btn show-note" data-note="n27">📘 Show note</button>
+<button class="btn hide-note" data-note="n27">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s26">◀ Previous</button>
+<button class="btn next-btn" data-target="s28">Next ➔</button>
+</section>
+
+<section id="s28">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 4: Solving Inequalities</h2></header>
+<h3>Review Exercise (Unit 4)</h3>
+<video controls src="videos/math_4_rev.mp4"></video><br>
+<p id="n28" class="note-text" style="display:none;">
+<strong>✏️ Practice problems</strong><br>
+1. Solve: 3x+5 ≥ 2x-1.<br>
+2. Graph the system: y < 2x+1, y ≥ -x+3.<br>
+3. Solve |4x-3| ≤ 9.<br>
+4. Solve x² - 4x > 5.<br>
+5. A student needs at least 60 points. Test1=45, test2=? Write inequality.
+</p>
+<button class="btn show-note" data-note="n28">📘 Show note</button>
+<button class="btn hide-note" data-note="n28">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s27">◀ Previous</button>
+<button class="btn next-btn" data-target="s29">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 5 : TRIGONOMETRY (s29 - s32) ============= -->
+<section id="s29">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 5: Introduction to Trigonometry</h2></header>
+<h3>5.1 Revision on Right‑angled Triangles</h3>
+<video controls src="videos/math_5.1.mp4"></video><br>
+<p id="n29" class="note-text" style="display:none;">
+<strong>📐 Right‑angled triangles</strong> – Pythagorean theorem: a² + b² = c² (c = hypotenuse).<br>
+• Sides: opposite, adjacent relative to an acute angle.<br>
+• Special right triangles: 30°‑60°‑90° (1:√3:2) and 45°‑45°‑90° (1:1:√2).<br>
+• Used to find missing sides/angles.
+</p>
+<button class="btn show-note" data-note="n29">📘 Show note</button>
+<button class="btn hide-note" data-note="n29">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s28">◀ Previous</button>
+<button class="btn next-btn" data-target="s30">Next ➔</button>
+</section>
+
+<section id="s30">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 5: Introduction to Trigonometry</h2></header>
+<h3>5.2 Trigonometric Ratios</h3>
+<video controls src="videos/math_5.2.mp4"></video><br>
+<p id="n30" class="note-text" style="display:none;">
+<strong>📏 sin, cos, tan</strong> for acute angles in a right triangle:<br>
+• sin θ = opposite / hypotenuse<br>
+• cos θ = adjacent / hypotenuse<br>
+• tan θ = opposite / adjacent  (tan = sin/cos)<br>
+• Mnemonic: SOH CAH TOA.<br>
+• Example: right triangle with sides 3,4,5; sin(angle opposite 3) = 3/5 = 0.6.<br>
+• Reciprocal ratios: cosec, sec, cot.<br>
+• Angles are often 30°,45°,60° with exact values.
+</p>
+<button class="btn show-note" data-note="n30">📘 Show note</button>
+<button class="btn hide-note" data-note="n30">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s29">◀ Previous</button>
+<button class="btn next-btn" data-target="s31">Next ➔</button>
+</section>
+
+<section id="s31">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 5: Introduction to Trigonometry</h2></header>
+<h3>Summary (Unit 5)</h3>
+<video controls src="videos/math_5_sum.mp4"></video><br>
+<p id="n31" class="note-text" style="display:none;">
+<strong>📌 Trigonometry essentials</strong><br>
+• Pythagoras: a²+b²=c².<br>
+• sin θ = opp/hyp, cos θ = adj/hyp, tan θ = opp/adj.<br>
+• Exact values for 30°,45°,60°.<br>
+• Used to find unknown sides/angles in right triangles.
+</p>
+<button class="btn show-note" data-note="n31">📘 Show note</button>
+<button class="btn hide-note" data-note="n31">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s30">◀ Previous</button>
+<button class="btn next-btn" data-target="s32">Next ➔</button>
+</section>
+
+<section id="s32">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 5: Introduction to Trigonometry</h2></header>
+<h3>Review Exercise (Unit 5)</h3>
+<video controls src="videos/math_5_rev.mp4"></video><br>
+<p id="n32" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. In right triangle ABC, right‑angled at B, AB=5, BC=12, find AC and sin A, cos A.<br>
+2. Find tan 45° + sin 30°.<br>
+3. A ladder 10 m long reaches a window 8 m high. Find the angle it makes with the ground.
+</p>
+<button class="btn show-note" data-note="n32">📘 Show note</button>
+<button class="btn hide-note" data-note="n32">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s31">◀ Previous</button>
+<button class="btn next-btn" data-target="s33">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 6 : REGULAR POLYGONS (s33 - s38) ============= -->
+<section id="s33">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 6: Regular Polygons</h2></header>
+<h3>6.1 Sum of Interior Angles of a Convex Polygon</h3>
+<video controls src="videos/math_6.1.mp4"></video><br>
+<p id="n33" class="note-text" style="display:none;">
+<strong>🔷 Sum of interior angles</strong> = (n-2)×180°, where n = number of sides.<br>
+• For a triangle (n=3): 180°; quadrilateral: 360°; pentagon: 540°; etc.<br>
+• Works for any convex polygon.<br>
+• Example: find sum for octagon (8 sides) = (8-2)×180 = 1080°.
+</p>
+<button class="btn show-note" data-note="n33">📘 Show note</button>
+<button class="btn hide-note" data-note="n33">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s32">◀ Previous</button>
+<button class="btn next-btn" data-target="s34">Next ➔</button>
+</section>
+
+<section id="s34">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 6: Regular Polygons</h2></header>
+<h3>6.2 Sum of Exterior Angles of a Convex Polygon</h3>
+<video controls src="videos/math_6.2.mp4"></video><br>
+<p id="n34" class="note-text" style="display:none;">
+<strong>🔶 Sum of exterior angles</strong> = 360° for any convex polygon (one at each vertex).<br>
+• Exterior angle = 180° – interior angle (adjacent).<br>
+• Useful to find number of sides if each exterior angle is known: n = 360°/exterior angle.<br>
+• Example: regular pentagon exterior = 360/5 = 72°.
+</p>
+<button class="btn show-note" data-note="n34">📘 Show note</button>
+<button class="btn hide-note" data-note="n34">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s33">◀ Previous</button>
+<button class="btn next-btn" data-target="s35">Next ➔</button>
+</section>
+
+<section id="s35">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 6: Regular Polygons</h2></header>
+<h3>6.3 Measures of Each Interior Angle and Exterior Angle of a Regular Polygon</h3>
+<video controls src="videos/math_6.3.mp4"></video><br>
+<p id="n35" class="note-text" style="display:none;">
+<strong>🔸 Regular polygon</strong> – all sides and angles equal.<br>
+• Each interior angle = (n-2)×180° / n.<br>
+• Each exterior angle = 360° / n.<br>
+• Example: regular hexagon (n=6): interior = (4×180)/6 = 120°, exterior = 360/6 = 60°.<br>
+• Check: interior + exterior = 180°.
+</p>
+<button class="btn show-note" data-note="n35">📘 Show note</button>
+<button class="btn hide-note" data-note="n35">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s34">◀ Previous</button>
+<button class="btn next-btn" data-target="s36">Next ➔</button>
+</section>
+
+<section id="s36">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 6: Regular Polygons</h2></header>
+<h3>6.4 Properties of Regular Polygons</h3>
+<video controls src="videos/math_6.4.mp4"></video><br>
+<p id="n36" class="note-text" style="display:none;">
+<strong>📐 Properties</strong><br>
+• All sides equal, all angles equal.<br>
+• Can be inscribed in a circle (circumcircle) and circumscribed about a circle (incircle).<br>
+• Center equidistant from vertices (circumradius) and sides (apothem).<br>
+• Symmetry: n rotational symmetries, n reflection lines.<br>
+• Area = ½ × perimeter × apothem.
+</p>
+<button class="btn show-note" data-note="n36">📘 Show note</button>
+<button class="btn hide-note" data-note="n36">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s35">◀ Previous</button>
+<button class="btn next-btn" data-target="s37">Next ➔</button>
+</section>
+
+<section id="s37">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 6: Regular Polygons</h2></header>
+<h3>Summary (Unit 6)</h3>
+<video controls src="videos/math_6_sum.mp4"></video><br>
+<p id="n37" class="note-text" style="display:none;">
+<strong>📌 Polygon facts</strong><br>
+• Sum interior = (n-2)180°.<br>
+• Sum exterior = 360°.<br>
+• Regular: interior = (n-2)180/n, exterior = 360/n.<br>
+• Apothem, circumradius, symmetry.
+</p>
+<button class="btn show-note" data-note="n37">📘 Show note</button>
+<button class="btn hide-note" data-note="n37">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s36">◀ Previous</button>
+<button class="btn next-btn" data-target="s38">Next ➔</button>
+</section>
+
+<section id="s38">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 6: Regular Polygons</h2></header>
+<h3>Review Exercise (Unit 6)</h3>
+<video controls src="videos/math_6_rev.mp4"></video><br>
+<p id="n38" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. Find sum of interior angles of a decagon (10 sides).<br>
+2. Each exterior angle of a regular polygon is 30°. How many sides?<br>
+3. Find interior angle of a regular octagon.<br>
+4. A regular hexagon has side 6 cm. Find its area (apothem ≈ 5.196 cm).
+</p>
+<button class="btn show-note" data-note="n38">📘 Show note</button>
+<button class="btn hide-note" data-note="n38">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s37">◀ Previous</button>
+<button class="btn next-btn" data-target="s39">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 7 : CONGRUENCY AND SIMILARITY (s39 - s47) ============= -->
+<section id="s39">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.1 Revision on Congruency of Triangles</h3>
+<video controls src="videos/math_7.1.mp4"></video><br>
+<p id="n39" class="note-text" style="display:none;">
+<strong>🔺 Congruent triangles</strong> – identical in shape and size (corresponding sides and angles equal).<br>
+• Tests: SSS (three sides), SAS (two sides and included angle), ASA (two angles and included side), RHS (right angle, hypotenuse, side).<br>
+• Used to prove properties in geometry.
+</p>
+<button class="btn show-note" data-note="n39">📘 Show note</button>
+<button class="btn hide-note" data-note="n39">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s38">◀ Previous</button>
+<button class="btn next-btn" data-target="s40">Next ➔</button>
+</section>
+
+<section id="s40">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.2 Definition of Similar Figures</h3>
+<video controls src="videos/math_7.2.mp4"></video><br>
+<p id="n40" class="note-text" style="display:none;">
+<strong>🔷 Similar figures</strong> – same shape but not necessarily same size; corresponding angles equal, sides proportional.<br>
+• Scale factor k = ratio of corresponding lengths.<br>
+• Symbol: ∼.<br>
+• Example: all squares are similar.
+</p>
+<button class="btn show-note" data-note="n40">📘 Show note</button>
+<button class="btn hide-note" data-note="n40">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s39">◀ Previous</button>
+<button class="btn next-btn" data-target="s41">Next ➔</button>
+</section>
+
+<section id="s41">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.3 Theorems on Similar Plane Figures</h3>
+<video controls src="videos/math_7.3.mp4"></video><br>
+<p id="n41" class="note-text" style="display:none;">
+<strong>📐 Similarity theorems for triangles</strong><br>
+• AA (two angles equal) → triangles similar.<br>
+• SSS (corresponding sides proportional).<br>
+• SAS (two sides proportional and included angle equal).<br>
+• If two triangles are similar, then ratios of corresponding sides are equal, and corresponding angles are equal.<br>
+• Basic Proportionality Theorem (Thales): line parallel to one side divides other sides proportionally.
+</p>
+<button class="btn show-note" data-note="n41">📘 Show note</button>
+<button class="btn hide-note" data-note="n41">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s40">◀ Previous</button>
+<button class="btn next-btn" data-target="s42">Next ➔</button>
+</section>
+
+<section id="s42">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.4 Ratio of Perimeters of Similar Plane Figures</h3>
+<video controls src="videos/math_7.4.mp4"></video><br>
+<p id="n42" class="note-text" style="display:none;">
+<strong>📏 Perimeters ratio</strong> – For two similar figures with scale factor k, the ratio of perimeters = k.<br>
+• Because each side is multiplied by k, so sum of sides also multiplies by k.<br>
+• Example: if ΔABC ∼ ΔDEF with k=3, perimeter of DEF = 3 × perimeter of ABC.
+</p>
+<button class="btn show-note" data-note="n42">📘 Show note</button>
+<button class="btn hide-note" data-note="n42">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s41">◀ Previous</button>
+<button class="btn next-btn" data-target="s43">Next ➔</button>
+</section>
+
+<section id="s43">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.5 Ratio of Areas of Similar Plane Figures</h3>
+<video controls src="videos/math_7.5.mp4"></video><br>
+<p id="n43" class="note-text" style="display:none;">
+<strong>📐 Areas ratio</strong> – For similar figures with scale factor k, ratio of areas = k².<br>
+• Because area is two‑dimensional.<br>
+• Example: if k=2, the larger area is 4 times the smaller.<br>
+• Applies to any shape: triangles, rectangles, circles, etc.
+</p>
+<button class="btn show-note" data-note="n43">📘 Show note</button>
+<button class="btn hide-note" data-note="n43">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s42">◀ Previous</button>
+<button class="btn next-btn" data-target="s44">Next ➔</button>
+</section>
+
+<section id="s44">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.6 Construction of Similar Plane Figure</h3>
+<video controls src="videos/math_7.6.mp4"></video><br>
+<p id="n44" class="note-text" style="display:none;">
+<strong>✏️ Constructing similar figures</strong> – given a figure and a scale factor, use a centre of enlargement (homothety).<br>
+• Steps: choose a point O (centre). Draw rays from O through vertices. Mark new points along rays such that OA'/OA = k.<br>
+• If k>1, figure enlarges; if 0<k<1, reduces.<br>
+• Construction with ruler and compass.
+</p>
+<button class="btn show-note" data-note="n44">📘 Show note</button>
+<button class="btn hide-note" data-note="n44">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s43">◀ Previous</button>
+<button class="btn next-btn" data-target="s45">Next ➔</button>
+</section>
+
+<section id="s45">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>7.7 Applications of Similarities</h3>
+<video controls src="videos/math_7.7.mp4"></video><br>
+<p id="n45" class="note-text" style="display:none;">
+<strong>🌉 Real‑world uses</strong> – map scales, scale drawings, shadow problems (height of tree using similar triangles), photography enlargements, model building.<br>
+• Example: a 6‑ft person casts a 4‑ft shadow; a tree casts a 20‑ft shadow. Height of tree = (6/4)×20 = 30 ft.
+</p>
+<button class="btn show-note" data-note="n45">📘 Show note</button>
+<button class="btn hide-note" data-note="n45">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s44">◀ Previous</button>
+<button class="btn next-btn" data-target="s46">Next ➔</button>
+</section>
+
+<section id="s46">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>Summary (Unit 7)</h3>
+<video controls src="videos/math_7_sum.mp4"></video><br>
+<p id="n46" class="note-text" style="display:none;">
+<strong>📌 Congruency vs Similarity</strong><br>
+• Congruent: same size and shape (SSS, SAS, ASA, RHS).<br>
+• Similar: same shape, proportional sides (AA, SSS, SAS).<br>
+• Ratio of perimeters = k, ratio of areas = k².<br>
+• Used in scaling, maps, indirect measurement.
+</p>
+<button class="btn show-note" data-note="n46">📘 Show note</button>
+<button class="btn hide-note" data-note="n46">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s45">◀ Previous</button>
+<button class="btn next-btn" data-target="s47">Next ➔</button>
+</section>
+
+<section id="s47">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 7: Congruency and Similarity</h2></header>
+<h3>Review Exercise (Unit 7)</h3>
+<video controls src="videos/math_7_rev.mp4"></video><br>
+<p id="n47" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. Are two triangles congruent if they have the same perimeter? Why?<br>
+2. Given ΔABC ∼ ΔDEF, AB=4, DE=6, find scale factor and ratio of areas.<br>
+3. A model car is 1:18 scale. If real car length 4.5 m, model length?<br>
+4. A flagpole casts a 12 m shadow; a 1.5 m stick casts 2 m shadow. Find height of flagpole.
+</p>
+<button class="btn show-note" data-note="n47">📘 Show note</button>
+<button class="btn hide-note" data-note="n47">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s46">◀ Previous</button>
+<button class="btn next-btn" data-target="s48">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 8 : VECTORS (s48 - s54) ============= -->
+<section id="s48">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>8.1 Vector and Scalar Quantities</h3>
+<video controls src="videos/math_8.1.mp4"></video><br>
+<p id="n48" class="note-text" style="display:none;">
+<strong>↗️ Scalar vs vector</strong> – scalar has magnitude only (mass, temperature). Vector has magnitude and direction (displacement, velocity, force).<br>
+• Represented by arrow: length = magnitude, direction = arrow direction.<br>
+• Notation: bold v or <span class="formula">\vec{v}</span>.
+</p>
+<button class="btn show-note" data-note="n48">📘 Show note</button>
+<button class="btn hide-note" data-note="n48">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s47">◀ Previous</button>
+<button class="btn next-btn" data-target="s49">Next ➔</button>
+</section>
+
+<section id="s49">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>8.2 Representation of a Vector</h3>
+<video controls src="videos/math_8.2.mp4"></video><br>
+<p id="n49" class="note-text" style="display:none;">
+<strong>📌 Representing vectors</strong> – as a directed line segment from A to B: <span class="formula">\vec{AB}</span>.<br>
+• Component form: (x, y) where x = horizontal change, y = vertical change.<br>
+• Magnitude = √(x² + y²).<br>
+• Direction θ (angle from positive x‑axis): tanθ = y/x (adjust quadrant).<br>
+• Example: vector from (1,2) to (4,6) = (3,4); magnitude = 5.
+</p>
+<button class="btn show-note" data-note="n49">📘 Show note</button>
+<button class="btn hide-note" data-note="n49">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s48">◀ Previous</button>
+<button class="btn next-btn" data-target="s50">Next ➔</button>
+</section>
+
+<section id="s50">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>8.3 Vectors Operations</h3>
+<video controls src="videos/math_8.3.mp4"></video><br>
+<p id="n50" class="note-text" style="display:none;">
+<strong>➕ Vector operations</strong><br>
+• Addition: (x₁,y₁)+(x₂,y₂) = (x₁+x₂, y₁+y₂) – head‑to‑tail or parallelogram rule.<br>
+• Subtraction: (x₁,y₁)-(x₂,y₂) = (x₁-x₂, y₁-y₂).<br>
+• Scalar multiplication: k(x,y) = (kx, ky) – scales magnitude, direction same (k>0) or opposite (k<0).<br>
+• Zero vector (0,0).<br>
+• Properties: commutative, associative, distributive.
+</p>
+<button class="btn show-note" data-note="n50">📘 Show note</button>
+<button class="btn hide-note" data-note="n50">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s49">◀ Previous</button>
+<button class="btn next-btn" data-target="s51">Next ➔</button>
+</section>
+
+<section id="s51">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>8.4 Position Vector</h3>
+<video controls src="videos/math_8.4.mp4"></video><br>
+<p id="n51" class="note-text" style="display:none;">
+<strong>📍 Position vector</strong> – vector from origin O to point P: <span class="formula">\vec{OP} = (x,y)</span>.<br>
+• Magnitude = distance from origin = √(x²+y²).<br>
+• Any vector from A to B can be expressed as <span class="formula">\vec{AB} = \vec{OB} - \vec{OA}</span>.<br>
+• Position vectors are fundamental in coordinate geometry.
+</p>
+<button class="btn show-note" data-note="n51">📘 Show note</button>
+<button class="btn hide-note" data-note="n51">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s50">◀ Previous</button>
+<button class="btn next-btn" data-target="s52">Next ➔</button>
+</section>
+
+<section id="s52">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>8.5 Applications of Vectors in Two Dimensions</h3>
+<video controls src="videos/math_8.5.mp4"></video><br>
+<p id="n52" class="note-text" style="display:none;">
+<strong>🚀 Real‑life uses</strong> – navigation (velocity of plane + wind), forces in equilibrium (resultant force), displacement in physics.<br>
+• Example: boat crossing river with current; resultant velocity = vector sum.<br>
+• To find resultant of two forces: add components.<br>
+• Equilibrium: sum of all vectors = zero.
+</p>
+<button class="btn show-note" data-note="n52">📘 Show note</button>
+<button class="btn hide-note" data-note="n52">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s51">◀ Previous</button>
+<button class="btn next-btn" data-target="s53">Next ➔</button>
+</section>
+
+<section id="s53">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>Summary (Unit 8)</h3>
+<video controls src="videos/math_8_sum.mp4"></video><br>
+<p id="n53" class="note-text" style="display:none;">
+<strong>📌 Vectors summary</strong><br>
+• Vectors have magnitude and direction; components (x,y).<br>
+• Addition: component‑wise; subtraction, scalar multiplication.<br>
+• Position vector from origin.<br>
+• Applications in physics and navigation.
+</p>
+<button class="btn show-note" data-note="n53">📘 Show note</button>
+<button class="btn hide-note" data-note="n53">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s52">◀ Previous</button>
+<button class="btn next-btn" data-target="s54">Next ➔</button>
+</section>
+
+<section id="s54">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 8: Vectors in Two Dimensions</h2></header>
+<h3>Review Exercise (Unit 8)</h3>
+<video controls src="videos/math_8_rev.mp4"></video><br>
+<p id="n54" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. Find magnitude and direction of vector (3,4).<br>
+2. Add vectors (2,‑1) and (‑3,5).<br>
+3. A plane flies north at 200 km/h, wind blows east at 50 km/h. Find resultant velocity (magnitude and direction).<br>
+4. Given A(1,2), B(5,6), find <span class="formula">\vec{AB}</span>.
+</p>
+<button class="btn show-note" data-note="n54">📘 Show note</button>
+<button class="btn hide-note" data-note="n54">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s53">◀ Previous</button>
+<button class="btn next-btn" data-target="s55">Next ➔</button>
+</section>
+
+<!-- ============== UNIT 9 : STATISTICS AND PROBABILITY (s55 - s58) ============= -->
+<section id="s55">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 9: Statistics and Probability</h2></header>
+<h3>9.1 Statistical Data</h3>
+<video controls src="videos/math_9.1.mp4"></video><br>
+<p id="n55" class="note-text" style="display:none;">
+<strong>📊 Statistics</strong> – collection, organization, analysis, interpretation of data.<br>
+• Types: primary/secondary, discrete/continuous.<br>
+• Measures of central tendency: mean (average), median (middle value), mode (most frequent).<br>
+• Measures of spread: range, variance, standard deviation.<br>
+• Graphical representation: bar chart, histogram, pie chart, frequency polygon.
+</p>
+<button class="btn show-note" data-note="n55">📘 Show note</button>
+<button class="btn hide-note" data-note="n55">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s54">◀ Previous</button>
+<button class="btn next-btn" data-target="s56">Next ➔</button>
+</section>
+
+<section id="s56">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 9: Statistics and Probability</h2></header>
+<h3>9.2 Probability</h3>
+<video controls src="videos/math_9.2.mp4"></video><br>
+<p id="n56" class="note-text" style="display:none;">
+<strong>🎲 Probability</strong> – measure of likelihood of an event. P(E) = (favourable outcomes)/(total outcomes). Range 0 to 1.<br>
+• Experiment, sample space, event.<br>
+• Complementary events: P(not E) = 1 – P(E).<br>
+• Theoretical vs experimental probability.<br>
+• Simple examples: coin toss (1/2), dice roll (1/6).<br>
+• Addition rule for mutually exclusive events: P(A∪B)=P(A)+P(B).<br>
+• Multiplication rule for independent events: P(A∩B)=P(A)·P(B).
+</p>
+<button class="btn show-note" data-note="n56">📘 Show note</button>
+<button class="btn hide-note" data-note="n56">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s55">◀ Previous</button>
+<button class="btn next-btn" data-target="s57">Next ➔</button>
+</section>
+
+<section id="s57">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 9: Statistics and Probability</h2></header>
+<h3>Summary (Unit 9)</h3>
+<video controls src="videos/math_9_sum.mp4"></video><br>
+<p id="n57" class="note-text" style="display:none;">
+<strong>📌 Stats & Prob summary</strong><br>
+• Mean, median, mode, range.<br>
+• Data displays: bar chart, histogram.<br>
+• Probability = favourable/total.<br>
+• Rules for compound events.
+</p>
+<button class="btn show-note" data-note="n57">📘 Show note</button>
+<button class="btn hide-note" data-note="n57">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s56">◀ Previous</button>
+<button class="btn next-btn" data-target="s58">Next ➔</button>
+</section>
+
+<section id="s58">
+<header><h1>Mathematics Grade 9</h1><h2>Unit 9: Statistics and Probability</h2></header>
+<h3>Review Exercise (Unit 9)</h3>
+<video controls src="videos/math_9_rev.mp4"></video><br>
+<p id="n58" class="note-text" style="display:none;">
+<strong>✏️ Practice</strong><br>
+1. Find mean, median, mode of: 5,7,8,8,10,12.<br>
+2. A bag has 3 red, 5 blue marbles. Probability of drawing red?<br>
+3. Two coins tossed. Probability of one head?<br>
+4. Draw a bar chart for data: A:10, B:15, C:8.
+</p>
+<button class="btn show-note" data-note="n58">📘 Show note</button>
+<button class="btn hide-note" data-note="n58">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s57">◀ Previous</button>
+<button class="btn next-btn" disabled style="opacity:0.5;">End</button>
+</section>
+
+<script>
+(function() {
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const noteId = this.dataset.note;
+            if (noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const noteId = this.dataset.note;
+            if (noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    document.querySelectorAll('.prev-btn:not([disabled]), .next-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const targetId = this.dataset.target;
+            if (!targetId) return;
+            hideAllSections();
+            const target = document.getElementById(targetId);
+            if (target) target.style.display = 'block';
+        });
+    });
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (hamburger && sidebar) {
+        hamburger.addEventListener('click', function() {
+            sidebar.classList.toggle('open');
+        });
+        window.addEventListener('click', function(e) {
+            if (!sidebar.contains(e.target) && !hamburger.contains(e.target) && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+
+    const menuList = document.getElementById('menuList');
+    if (menuList) {
+        document.querySelectorAll('section').forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : '';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : '';
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + id;
+            a.textContent = h2 + ' – ' + h3;
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

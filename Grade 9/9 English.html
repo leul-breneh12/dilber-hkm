@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>English Grade 9 – DILBER ONLINE EDUCATION</title>
+<link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:linear-gradient(135deg, #2c3e50, #3498db);
+    color:white;
+    text-align:center;
+}
+header{
+    background:#f39c12;
+    color:white;
+    padding:15px;
+}
+section{
+    display:none;
+    padding:15px;
+}
+video{
+    width:300px;
+    max-width:90%;
+    border:3px solid white;
+    border-radius:10px;
+    margin:10px 0;
+}
+.btn{
+    padding:8px 20px;
+    margin:5px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#2c3e50;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+.btn:hover{
+    background:#f39c12;
+    color:white;
+}
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    z-index: 1000;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 250px;
+    height: 100%;
+    background: #34495e;
+    color: white;
+    transition: 0.3s;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 999;
+}
+.sidebar.open {
+    left: 0;
+}
+.sidebar h3 {
+    margin-top: 50px;
+    border-bottom: 2px solid #f39c12;
+    padding-bottom: 10px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 8px 12px;
+    margin: 5px 0;
+    background: #2c3e50;
+    border-radius: 20px;
+    font-size: 14px;
+}
+.sidebar a:hover {
+    background: #f39c12;
+}
+.note-text {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    margin: 10px auto;
+    max-width: 600px;
+    font-size: 14px;
+    display: none;
+}
+.unit-badge{
+    background:#f39c12;
+    padding:3px 10px;
+    border-radius:15px;
+    display:inline-block;
+    font-size:12px;
+    margin:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn">☰</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>📘 Grade 9 English</h3>
+    <ul id="menuList" style="list-style:none; padding:0;"></ul>
+</div>
+
+<!-- UNIT 1: Urban Areas (s1-s2) -->
+<section id="s1" style="display:block;">
+<header><h2>Unit 1: Living in Urban Areas</h2></header>
+<div class="unit-badge">Listening & Reading</div>
+<h3>1.1 Urban Life Basics</h3>
+<video controls src="video1.mp4"></video>
+<div class="note-text" id="n1"><br>
+    <strong>🎧 Key Vocabulary:</strong><br>
+    • Urbanization - people moving to cities<br>
+    • Infrastructure - roads, water, electricity<br>
+    • Congestion - traffic jam<br>
+    • Municipality - local government<br>
+    <br><strong>📖 Reading Tip:</strong> Skim for main ideas first
+</div><br>
+<button class="btn show-note" data-note="n1">📄 Show</button>
+<button class="btn hide-note" data-note="n1">📄 Hide</button><br>
+<button class="btn next-btn" data-target="s2">Next →</button>
+</section>
+
+<section id="s2">
+<header><h2>Unit 1: Urban Areas</h2></header>
+<div class="unit-badge">Grammar & Writing</div>
+<h3>1.2 Grammar: Parts of Speech</h3>
+<video controls src="video2.mp4"></video>
+<div class="note-text" id="n2"><br>
+    <strong>📝 Quick Grammar:</strong><br>
+    • Noun: person/place/thing (city, car)<br>
+    • Verb: action (run, live)<br>
+    • Adjective: describes noun (big, busy)<br>
+    • Adverb: describes verb (quickly)<br>
+    <br><strong>✍️ Writing:</strong> Topic + Details + Conclusion
+</div><br>
+<button class="btn show-note" data-note="n2">📄 Show</button>
+<button class="btn hide-note" data-note="n2">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s1">← Prev</button>
+<button class="btn next-btn" data-target="s3">Next →</button>
+</section>
+
+<!-- UNIT 2: Study Skills (s3-s4) -->
+<section id="s3">
+<header><h2>Unit 2: Study Skills</h2></header>
+<div class="unit-badge">Listening & Reading</div>
+<h3>2.1 Academic Skills</h3>
+<video controls src="video3.mp4"></video><br>
+<div class="note-text" id="n3">
+    <strong>🎧 Listening Tips:</strong><br>
+    • Focus on main ideas<br>
+    • Listen for signal words: first, then, finally<br>
+    • Take short notes<br>
+    <br><strong>📖 SQ3R Method:</strong> Survey, Question, Read, Recite, Review
+</div><br>
+<button class="btn show-note" data-note="n3">📄 Show</button>
+<button class="btn hide-note" data-note="n3">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s2">← Prev</button>
+<button class="btn next-btn" data-target="s4">Next →</button>
+</section>
+
+<section id="s4">
+<header><h2>Unit 2: Study Skills</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>2.2 Verb Tenses</h3>
+<video controls src="video4.mp4"></video><br>
+<div class="note-text" id="n4">
+    <strong>📝 Quick Tenses:</strong><br>
+    • Present: I study every day<br>
+    • Past: I studied yesterday<br>
+    • Future: I will study tomorrow<br>
+    • Present continuous: I am studying now<br>
+    • Present perfect: I have studied
+</div><br>
+<button class="btn show-note" data-note="n4">📄 Show</button>
+<button class="btn hide-note" data-note="n4">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s3">← Prev</button>
+<button class="btn next-btn" data-target="s5">Next →</button>
+</section>
+
+<!-- UNIT 3: Traffic Accident (s5-s6) -->
+<section id="s5">
+<header><h2>Unit 3: Traffic Accident</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>3.1 Accident Terms</h3>
+<video controls src="video5.mp4"></video><br>
+<div class="note-text" id="n5">
+    <strong>🚗 Key Words:</strong><br>
+    • Collision - crash<br>
+    • Injured - hurt<br>
+    • Witness - person who saw<br>
+    • Ambulance - emergency vehicle<br>
+    • Emergency - urgent situation<br>
+    • Police report - official document
+</div><br>
+<button class="btn show-note" data-note="n5">📄 Show</button>
+<button class="btn hide-note" data-note="n5">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s4">← Prev</button>
+<button class="btn next-btn" data-target="s6">Next →</button>
+</section>
+
+<section id="s6">
+<header><h2>Unit 3: Traffic Accident</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>3.2 Past Continuous</h3>
+<video controls src="video6.mp4"></video><br>
+<div class="note-text" id="n6">
+    <strong>📝 Past Continuous:</strong><br>
+    • was/were + verb-ing<br>
+    • Use: action in progress when another happened<br>
+    • Example: "I WAS DRIVING when the accident HAPPENED."<br>
+    • While + past continuous, when + past simple
+</div>
+<button class="btn show-note" data-note="n6">📄 Show</button>
+<button class="btn hide-note" data-note="n6">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s5">← Prev</button>
+<button class="btn next-btn" data-target="s7">Next →</button>
+</section>
+
+<!-- UNIT 4: National Parks (s7-s8) -->
+<section id="s7">
+<header><h2>Unit 4: National Parks</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>4.1 Ethiopian Parks</h3>
+<video controls src="video7.mp4"></video><br>
+<div class="note-text" id="n7">
+    <strong>🏞️ Ethiopian Parks:</strong><br>
+    • Simien Mountains - Walia ibex, gelada<br>
+    • Bale Mountains - Ethiopian wolf<br>
+    • Awash National Park - birds, wildlife<br>
+    <br><strong>Key Terms:</strong> endemic (found only here), conservation (protection)
+</div>
+<button class="btn show-note" data-note="n7">📄 Show</button>
+<button class="btn hide-note" data-note="n7">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s6">← Prev</button>
+<button class="btn next-btn" data-target="s8">Next →</button>
+</section>
+
+<section id="s8">
+<header><h2>Unit 4: National Parks</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>4.2 Comparatives</h3>
+<video controls src="video8.mp4"></video><br>
+<div class="note-text" id="n8">
+    <strong>📝 Comparing:</strong><br>
+    • Comparative (comparing 2): adj + -er than / more + adj<br>
+    - Simien is HIGHER THAN Entoto<br>
+    - Bale is MORE REMOTE THAN Awash<br>
+    • Superlative (comparing 3+): the + -est / the most<br>
+    - Ras Dashen is THE HIGHEST peak
+</div>
+<button class="btn show-note" data-note="n8">📄 Show</button>
+<button class="btn hide-note" data-note="n8">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s7">← Prev</button>
+<button class="btn next-btn" data-target="s9">Next →</button>
+</section>
+
+<!-- UNIT 5: Horticulture (s9-s10) -->
+<section id="s9">
+<header><h2>Unit 5: Horticulture</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>5.1 Farming Terms</h3>
+<video controls src="video9.mp4"></video><br>
+<div class="note-text" id="n9">
+    <strong>🌱 Growing Words:</strong><br>
+    • Sow - plant seeds<br>
+    • Harvest - collect crops<br>
+    • Fertilizer - plant food<br>
+    • Irrigation - watering<br>
+    • Seedling - young plant<br>
+    • Compost - natural fertilizer
+</div>
+<button class="btn show-note" data-note="n9">📄 Show</button>
+<button class="btn hide-note" data-note="n9">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s8">← Prev</button>
+<button class="btn next-btn" data-target="s10">Next →</button>
+</section>
+
+<section id="s10">
+<header><h2>Unit 5: Horticulture</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>5.2 Imperatives</h3>
+<video controls src="video10.mp4"></video><br>
+<div class="note-text" id="n10">
+    <strong>📝 Giving Instructions:</strong><br>
+    • Use base verb: "Water the plants"<br>
+    • Negative: "Don't overwater"<br>
+    • Sequencing: First..., Next..., Then..., Finally...<br>
+    • Example: "First, dig holes. Then, plant seeds."
+</div>
+<button class="btn show-note" data-note="n10">📄 Show</button>
+<button class="btn hide-note" data-note="n10">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s9">← Prev</button>
+<button class="btn next-btn" data-target="s11">Next →</button>
+</section>
+
+<!-- UNIT 6: Poverty (s11-s12) -->
+<section id="s11">
+<header><h2>Unit 6: Poverty in Ethiopia</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>6.1 Social Issues</h3>
+<video controls src="video11.mp4"></video><br>
+<div class="note-text" id="n11">
+    <strong>📚 Key Terms:</strong><br>
+    • Poverty - being poor<br>
+    • Malnutrition - lack of food<br>
+    • Unemployment - no job<br>
+    • Food insecurity - uncertain food access<br>
+    • Aid - help given<br>
+    • Development - progress
+</div>
+<button class="btn show-note" data-note="n11">📄 Show</button>
+<button class="btn hide-note" data-note="n11">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s10">← Prev</button>
+<button class="btn next-btn" data-target="s12">Next →</button>
+</section>
+
+<section id="s12">
+<header><h2>Unit 6: Poverty</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>6.2 Cause & Effect</h3>
+<video controls src="video12.mp4"></video><br>
+<div class="note-text" id="n12">
+    <strong>📝 Connecting Ideas:</strong><br>
+    • Because + cause: "Because of drought, crops fail."<br>
+    • So + effect: "There was drought, SO crops failed."<br>
+    • Therefore: formal - "Drought occurred. Therefore, crops failed."<br>
+    • Due to: "Due to drought, crops failed."
+</div>
+<button class="btn show-note" data-note="n12">📄 Show</button>
+<button class="btn hide-note" data-note="n12">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s11">← Prev</button>
+<button class="btn next-btn" data-target="s13">Next →</button>
+</section>
+
+<!-- UNIT 7: Community Services (s13-s14) -->
+<section id="s13">
+<header><h2>Unit 7: Community Services</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>7.1 Services</h3>
+<video controls src="video13.mp4"></video><br>
+<div class="note-text" id="n13">
+    <strong>🏥 Community Services:</strong><br>
+    • Health center - clinic<br>
+    • School - education<br>
+    • Police station - safety<br>
+    • Water supply - clean water<br>
+    • Waste collection - garbage pickup
+</div>
+<button class="btn show-note" data-note="n13">📄 Show</button>
+<button class="btn hide-note" data-note="n13">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s12">← Prev</button>
+<button class="btn next-btn" data-target="s14">Next →</button>
+</section>
+
+<section id="s14">
+<header><h2>Unit 7: Community Services</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>7.2 Modals</h3>
+<video controls src="video14.mp4"></video><br>
+<div class="note-text" id="n14">
+    <strong>📝 Modal Verbs:</strong><br>
+    • Can - ability/permission: "You CAN get free vaccines"<br>
+    • Should - advice: "You SHOULD see a doctor"<br>
+    • Must - obligation: "You MUST bring ID"<br>
+    • Could - polite request: "COULD you help me?"
+</div>
+<button class="btn show-note" data-note="n14">📄 Show</button>
+<button class="btn hide-note" data-note="n14">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s13">← Prev</button>
+<button class="btn next-btn" data-target="s15">Next →</button>
+</section>
+
+<!-- UNIT 8: Diseases (s15-s16) -->
+<section id="s15">
+<header><h2>Unit 8: Communicable Diseases</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>8.1 Diseases</h3>
+<video controls src="video15.mp4"></video><br>
+<div class="note-text" id="n15">
+    <strong>🦠 Common Diseases:</strong><br>
+    • Malaria - from mosquitoes<br>
+    • TB (Tuberculosis) - lungs<br>
+    • HIV/AIDS - immune system<br>
+    • COVID-19 - virus<br>
+    • Cholera - from dirty water<br>
+    <br><strong>Prevention:</strong> vaccine, bed nets, clean water
+</div>
+<button class="btn show-note" data-note="n15">📄 Show</button>
+<button class="btn hide-note" data-note="n15">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s14">← Prev</button>
+<button class="btn next-btn" data-target="s16">Next →</button>
+</section>
+
+<section id="s16">
+<header><h2>Unit 8: Diseases</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>8.2 Conditionals</h3>
+<video controls src="video16.mp4"></video><br>
+<div class="note-text" id="n16">
+    <strong>📝 If Sentences:</strong><br>
+    • Zero conditional (facts): If + present, present<br>
+      "If you have fever, you are sick."<br>
+    • First conditional (real): If + present, will<br>
+      "If you use a bed net, you WON'T get malaria."<br>
+    • Second conditional (hypothetical): If + past, would<br>
+      "If everyone had clean water, diseases would decrease."
+</div>
+<button class="btn show-note" data-note="n16">📄 Show</button>
+<button class="btn hide-note" data-note="n16">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s15">← Prev</button>
+<button class="btn next-btn" data-target="s17">Next →</button>
+</section>
+
+<!-- UNIT 9: Fairness (s17-s18) -->
+<section id="s17">
+<header><h2>Unit 9: Fairness and Equity</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>9.1 Rights</h3>
+<video controls src="video17.mp4"></video><br>
+<div class="note-text" id="n17">
+    <strong>⚖️ Key Concepts:</strong><br>
+    • Fairness - treating people justly<br>
+    • Equality - everyone gets same<br>
+    • Equity - everyone gets what they need<br>
+    • Discrimination - unfair treatment<br>
+    • Human rights - basic rights for all
+</div>
+<button class="btn show-note" data-note="n17">📄 Show</button>
+<button class="btn hide-note" data-note="n17">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s16">← Prev</button>
+<button class="btn next-btn" data-target="s18">Next →</button>
+</section>
+
+<section id="s18">
+<header><h2>Unit 9: Fairness</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>9.2 Passive Voice</h3>
+<video controls src="video18.mp4"></video><br>
+<div class="note-text" id="n18">
+    <strong>📝 Passive Voice:</strong><br>
+    • be + past participle<br>
+    • Use when action more important than doer<br>
+    • Active: "Government protects rights."<br>
+    • Passive: "Rights ARE PROTECTED."<br>
+    • Present: is/am/are + pp<br>
+    • Past: was/were + pp
+</div>
+<button class="btn show-note" data-note="n18">📄 Show</button>
+<button class="btn hide-note" data-note="n18">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s17">← Prev</button>
+<button class="btn next-btn" data-target="s19">Next →</button>
+</section>
+
+<!-- UNIT 10: Internet (s19-s20) -->
+<section id="s19">
+<header><h2>Unit 10: The Internet</h2></header>
+<div class="unit-badge">Vocabulary</div>
+<h3>10.1 Internet Terms</h3>
+<video controls src="video19.mp4"></video><br>
+<div class="note-text" id="n19">
+    <strong>💻 Basic Terms:</strong><br>
+    • Browser - Chrome, Firefox<br>
+    • Website - page on internet<br>
+    • Download - save from internet<br>
+    • Upload - send to internet<br>
+    • Password - secret code<br>
+    • Wi-Fi - wireless internet<br>
+    <br><strong>Safety:</strong> Never share password, don't talk to strangers
+</div>
+<button class="btn show-note" data-note="n19">📄 Show</button>
+<button class="btn hide-note" data-note="n19">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s18">← Prev</button>
+<button class="btn next-btn" data-target="s20">Next →</button>
+</section>
+
+<section id="s20">
+<header><h2>Unit 10: Internet</h2></header>
+<div class="unit-badge">Grammar</div>
+<h3>10.2 Relative Clauses</h3>
+<video controls src="video20.mp4"></video><br>
+<div class="note-text" id="n20">
+    <strong>📝 Relative Clauses:</strong><br>
+    • Who - for people: "The person WHO helped me"<br>
+    • Which/That - for things: "The app THAT I use"<br>
+    • Where - for places: "The cafe WHERE I go"<br>
+    • When - for time: "The day WHEN I started"<br>
+    • Example: "Telegram, WHICH is popular, has many features."
+</div><br>
+<button class="btn show-note" data-note="n20">📄 Show</button>
+<button class="btn hide-note" data-note="n20">📄 Hide</button><br>
+<button class="btn prev-btn" data-target="s19">← Prev</button>
+<button class="btn next-btn" disabled style="opacity:0.5;">End</button>
+</section>
+
+<script>
+// Hide all sections
+function hideAllSections() {
+    document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+}
+
+// Show/hide notes - FIXED VERSION
+document.querySelectorAll('.show-note').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const noteId = this.getAttribute('data-note');
+        const note = document.getElementById(noteId);
+        if(note) note.style.display = 'block';
+    });
+});
+
+document.querySelectorAll('.hide-note').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const noteId = this.getAttribute('data-note');
+        const note = document.getElementById(noteId);
+        if(note) note.style.display = 'none';
+    });
+});
+
+// Navigation
+document.querySelectorAll('.prev-btn:not([disabled]), .next-btn:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        if(targetId) {
+            hideAllSections();
+            document.getElementById(targetId).style.display = 'block';
+        }
+    });
+});
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburgerBtn');
+const sidebar = document.getElementById('sidebar');
+if(hamburger && sidebar) {
+    hamburger.addEventListener('click', () => sidebar.classList.toggle('open'));
+}
+
+// Build menu
+const menuList = document.getElementById('menuList');
+if(menuList) {
+    const sections = [
+        '1.1 Urban Life', '1.2 Grammar', '2.1 Study Skills', '2.2 Tenses',
+        '3.1 Accident', '3.2 Past Continuous', '4.1 Parks', '4.2 Comparatives',
+        '5.1 Farming', '5.2 Imperatives', '6.1 Poverty', '6.2 Cause/Effect',
+        '7.1 Services', '7.2 Modals', '8.1 Diseases', '8.2 Conditionals',
+        '9.1 Rights', '9.2 Passive', '10.1 Internet', '10.2 Relative Clauses'
+    ];
+    
+    sections.forEach((text, index) => {
+        const id = 's' + (index + 1);
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + id;
+        a.textContent = text;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            hideAllSections();
+            document.getElementById(id).style.display = 'block';
+            sidebar.classList.remove('open');
+        });
+        li.appendChild(a);
+        menuList.appendChild(li);
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Economics Grade 9 | DILBER ONLINE EDUCATION</title>
+    <link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #1a472a 0%, #2d5a3b 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .hamburger {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            font-size: 28px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 1100;
+            border: 1px solid #ffaa44;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .hamburger:hover {
+            background: #3a7a4a;
+            transform: scale(1.02);
+            border-color: white;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -310px;
+            width: 300px;
+            height: 100%;
+            background: #0a2f1a;
+            backdrop-filter: blur(2px);
+            color: #f9f3d9;
+            transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 25px 12px 20px 12px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1050;
+            box-shadow: 6px 0 25px rgba(0,0,0,0.6);
+            border-right: 2px solid #ffaa44;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffaa44;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .sidebar ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .sidebar li {
+            margin: 12px 0;
+        }
+        .sidebar a {
+            color: #fff3cf;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #1f4a2a;
+            border-radius: 50px;
+            border-left: 4px solid #ffaa44;
+            transition: 0.2s;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .sidebar a:hover {
+            background: #2e6a3a;
+            padding-left: 20px;
+            border-left-color: #ffcc66;
+            color: white;
+        }
+
+        section {
+            display: none;
+            padding: 25px 18px 45px 18px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeSlide 0.3s ease;
+        }
+        section:first-of-type {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        header {
+            background: #ffaa44;
+            color: #1e3a1e;
+            padding: 18px 20px;
+            border-radius: 48px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+        }
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        h3 {
+            background: #2d6a3a;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px black;
+        }
+
+        /* VIDEO CONTAINER - EXACTLY LIKE FIRST */
+        .video-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        /* VIDEO STYLING - EXACT MATCH TO FIRST EXAMPLE */
+        video {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            border-radius: 24px;
+            border: 3px solid #ffaa44;
+            background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: block;
+        }
+
+        .note-text {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 20px 24px;
+            border-radius: 28px;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 850px;
+            line-height: 1.65;
+            font-size: 1rem;
+            border-left: 8px solid #ffaa44;
+            color: #fef7e0;
+            box-shadow: 0 6px 14px black;
+        }
+
+        .btn {
+            padding: 8px 22px;
+            margin: 6px 8px;
+            border: none;
+            border-radius: 40px;
+            background: #ffaa44;
+            color: #1e2f1e;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background: #ffcc66;
+            transform: scale(0.97);
+            color: black;
+        }
+
+        .nav-group {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-nav {
+            background: #2d6a3a;
+            color: white;
+            padding: 10px 24px;
+            font-size: 1rem;
+        }
+        .btn-nav:hover {
+            background: #3e8a4a;
+            color: #fff;
+        }
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .summary-box, .review-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 20px auto;
+            border-left: 5px solid #ffaa44;
+        }
+        .summary-box h4, .review-box h4 {
+            color: #ffaa44;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 650px) {
+            header h1 { font-size: 1.4rem; }
+            h3 { font-size: 1.2rem; }
+            .note-text { font-size: 0.9rem; padding: 14px; }
+            .btn { padding: 6px 16px; }
+            video { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn" title="Course menu">📘 MENU</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>💰 Economics Grade 9</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ====================== UNIT 1: INTRODUCING ECONOMICS ====================== -->
+<section id="unit1_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 1: Introducing Economics</h2></header>
+    <h3>1.1 Meaning of Economics</h3>
+    <div class="video-container"><video controls src="videos/unit1_1.mp4"><source src="videos/unit1_1.mp4" type="video/mp4"></video></div>
+    <p id="note1_1" class="note-text" style="display:none;"><strong>📖 Meaning of Economics:</strong> Economics is the social science that studies how individuals, businesses, governments, and societies make choices about how to allocate scarce resources to satisfy unlimited wants. It deals with production, distribution, and consumption of goods and services.</p>
+    <button class="btn show-note" data-note="note1_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_5" disabled>◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_2">Next ➔</button></div>
+</section>
+
+<section id="unit1_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 1: Introducing Economics</h2></header>
+    <h3>1.2 Branches of Economics</h3>
+    <div class="video-container"><video controls src="videos/unit1_2.mp4"><source src="videos/unit1_2.mp4" type="video/mp4"></video></div>
+    <p id="note1_2" class="note-text" style="display:none;"><strong>📚 Branches of Economics:</strong> Microeconomics studies individual economic units (households, firms) and their decision-making. Macroeconomics studies the economy as a whole, including inflation, unemployment, GDP, and economic growth.</p>
+    <button class="btn show-note" data-note="note1_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_3">Next ➔</button></div>
+</section>
+
+<section id="unit1_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 1: Introducing Economics</h2></header>
+    <h3>1.3 Methods and Approaches of Studying Economics</h3>
+    <div class="video-container"><video controls src="videos/unit1_3.mp4"><source src="videos/unit1_3.mp4" type="video/mp4"></video></div>
+    <p id="note1_3" class="note-text" style="display:none;"><strong>🔬 Methods of Economics:</strong> Positive economics deals with facts and cause-effect relationships (what is). Normative economics deals with value judgments (what ought to be). Economists use models, graphs, and statistical analysis to study economic phenomena.</p>
+    <button class="btn show-note" data-note="note1_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_4">Next ➔</button></div>
+</section>
+
+<section id="unit1_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 1: Introducing Economics</h2></header>
+    <h3>1.4 Decision Making Units</h3>
+    <div class="video-container"><video controls src="videos/unit1_4.mp4"><source src="videos/unit1_4.mp4" type="video/mp4"></video></div>
+    <p id="note1_4" class="note-text" style="display:none;"><strong>🏠 Decision Making Units:</strong> Three main economic agents: households (consumers), firms (producers), and government. Each makes decisions to maximize their objectives - households maximize utility, firms maximize profit, government aims for social welfare.</p>
+    <button class="btn show-note" data-note="note1_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_5">Next ➔</button></div>
+</section>
+
+<section id="unit1_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 1: Introducing Economics</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 1 Summary</h4><p>Economics studies scarcity and choice. Microeconomics focuses on individual units; macroeconomics on the whole economy. Positive economics describes facts; normative economics involves value judgments. Key decision-makers: households, firms, and government.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_6">Next ➔</button></div>
+</section>
+
+<section id="unit1_6">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 1: Introducing Economics</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define economics and explain its core concepts.<br>2. Differentiate between microeconomics and macroeconomics.<br>3. What is the difference between positive and normative economics?<br>4. Identify the three main decision-making units in an economy.<br>5. Why is scarcity considered the fundamental economic problem?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 2: BASIC ECONOMIC PROBLEMS AND ECONOMIC SYSTEMS ====================== -->
+<section id="unit2_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 2: The Basic Economic Problems and Economic Systems</h2></header>
+    <h3>2.1 Scarcity, Choice, and Opportunity Cost</h3>
+    <div class="video-container"><video controls src="videos/unit2_1.mp4"><source src="videos/unit2_1.mp4" type="video/mp4"></video></div>
+    <p id="note2_1" class="note-text" style="display:none;"><strong>⚠️ Scarcity, Choice, Opportunity Cost:</strong> Scarcity means limited resources relative to unlimited wants. Choice involves selecting among alternatives. Opportunity cost is the value of the next best alternative foregone when making a choice.</p>
+    <button class="btn show-note" data-note="note2_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_2">Next ➔</button></div>
+</section>
+
+<section id="unit2_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 2: The Basic Economic Problems and Economic Systems</h2></header>
+    <h3>2.2 Central Problems of Economies</h3>
+    <div class="video-container"><video controls src="videos/unit2_2.mp4"><source src="videos/unit2_2.mp4" type="video/mp4"></video></div>
+    <p id="note2_2" class="note-text" style="display:none;"><strong>🏭 Central Economic Problems:</strong> What to produce? How to produce? For whom to produce? These three questions must be answered by every economic system due to scarcity of resources.</p>
+    <button class="btn show-note" data-note="note2_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_3">Next ➔</button></div>
+</section>
+
+<section id="unit2_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 2: The Basic Economic Problems and Economic Systems</h2></header>
+    <h3>2.3 Economic Systems</h3>
+    <div class="video-container"><video controls src="videos/unit2_3.mp4"><source src="videos/unit2_3.mp4" type="video/mp4"></video></div>
+    <p id="note2_3" class="note-text" style="display:none;"><strong>🌍 Economic Systems:</strong> Traditional economy (customs and traditions), command economy (central planning), market economy (free markets), and mixed economy (combination of market and government intervention).</p>
+    <button class="btn show-note" data-note="note2_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_4">Next ➔</button></div>
+</section>
+
+<section id="unit2_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 2: The Basic Economic Problems and Economic Systems</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 2 Summary</h4><p>Scarcity forces choices, creating opportunity cost. Every economy answers: what, how, and for whom to produce. Economic systems include traditional, command, market, and mixed economies.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_5">Next ➔</button></div>
+</section>
+
+<section id="unit2_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 2: The Basic Economic Problems and Economic Systems</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Explain the concepts of scarcity, choice, and opportunity cost.<br>2. What are the three central economic questions?<br>3. Compare and contrast market and command economies.<br>4. Give examples of opportunity cost in daily life.<br>5. What is a mixed economy?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 3: ECONOMIC RESOURCES AND MARKETS ====================== -->
+<section id="unit3_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>3.1 Types of Resources and Factor Payments</h3>
+    <div class="video-container"><video controls src="videos/unit3_1.mp4"><source src="videos/unit3_1.mp4" type="video/mp4"></video></div>
+    <p id="note3_1" class="note-text" style="display:none;"><strong>📦 Factors of Production:</strong> Land (natural resources) → rent, Labor (human effort) → wages, Capital (machinery, tools) → interest, Entrepreneurship (management) → profit.</p>
+    <button class="btn show-note" data-note="note3_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_2">Next ➔</button></div>
+</section>
+
+<section id="unit3_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>3.2 Renewable and Non-renewable Resources</h3>
+    <div class="video-container"><video controls src="videos/unit3_2.mp4"><source src="videos/unit3_2.mp4" type="video/mp4"></video></div>
+    <p id="note3_2" class="note-text" style="display:none;"><strong>♻️ Resource Types:</strong> Renewable resources can be replenished (forests, water, solar). Non-renewable resources exist in fixed amounts (oil, coal, minerals). Sustainable management is crucial for long-term economic growth.</p>
+    <button class="btn show-note" data-note="note3_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_3">Next ➔</button></div>
+</section>
+
+<section id="unit3_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>3.3 Types of Markets</h3>
+    <div class="video-container"><video controls src="videos/unit3_3.mp4"><source src="videos/unit3_3.mp4" type="video/mp4"></video></div>
+    <p id="note3_3" class="note-text" style="display:none;"><strong>🏪 Market Types:</strong> Perfect competition (many buyers/sellers, identical products), monopoly (single seller), oligopoly (few sellers), monopolistic competition (many sellers, differentiated products).</p>
+    <button class="btn show-note" data-note="note3_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_4">Next ➔</button></div>
+</section>
+
+<section id="unit3_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>3.4 Circular Flow of Economic Activities</h3>
+    <div class="video-container"><video controls src="videos/unit3_4.mp4"><source src="videos/unit3_4.mp4" type="video/mp4"></video></div>
+    <p id="note3_4" class="note-text" style="display:none;"><strong>🔄 Circular Flow Model:</strong> Shows how money and resources flow between households and firms. Households provide factors of production and receive income; firms produce goods and services and receive revenue.</p>
+    <button class="btn show-note" data-note="note3_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_5">Next ➔</button></div>
+</section>
+
+<section id="unit3_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>3.5 Land as an Economic Resource in Ethiopia</h3>
+    <div class="video-container"><video controls src="videos/unit3_5.mp4"><source src="videos/unit3_5.mp4" type="video/mp4"></video></div>
+    <p id="note3_5" class="note-text" style="display:none;"><strong>🌾 Land in Ethiopia:</strong> Ethiopia's land resources include fertile highlands, diverse agricultural zones, mineral deposits, and water resources. Land tenure system and sustainable management are critical for economic development.</p>
+    <button class="btn show-note" data-note="note3_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_6">Next ➔</button></div>
+</section>
+
+<section id="unit3_6">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 3 Summary</h4><p>Factors of production: land, labor, capital, entrepreneurship. Resources are renewable or non-renewable. Market structures range from perfect competition to monopoly. The circular flow model illustrates economic interactions.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_7">Next ➔</button></div>
+</section>
+
+<section id="unit3_7">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 3: Economic Resources and Markets</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. List the four factors of production and their factor payments.<br>2. Differentiate between renewable and non-renewable resources.<br>3. Describe the four types of market structures.<br>4. Explain the circular flow of economic activities.<br>5. Discuss the importance of land as an economic resource in Ethiopia.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 4: INTRODUCTION TO DEMAND AND SUPPLY ====================== -->
+<section id="unit4_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 4: Introduction to Demand and Supply</h2></header>
+    <h3>4.1 Concept of Demand</h3>
+    <div class="video-container"><video controls src="videos/unit4_1.mp4"><source src="videos/unit4_1.mp4" type="video/mp4"></video></div>
+    <p id="note4_1" class="note-text" style="display:none;"><strong>📉 Demand:</strong> The quantity of a good or service consumers are willing and able to buy at various prices. Law of demand: price and quantity demanded are inversely related (ceteris paribus).</p>
+    <button class="btn show-note" data-note="note4_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_2">Next ➔</button></div>
+</section>
+
+<section id="unit4_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 4: Introduction to Demand and Supply</h2></header>
+    <h3>4.2 Concept of Supply</h3>
+    <div class="video-container"><video controls src="videos/unit4_2.mp4"><source src="videos/unit4_2.mp4" type="video/mp4"></video></div>
+    <p id="note4_2" class="note-text" style="display:none;"><strong>📈 Supply:</strong> The quantity of a good or service producers are willing and able to sell at various prices. Law of supply: price and quantity supplied are directly related (ceteris paribus).</p>
+    <button class="btn show-note" data-note="note4_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_3">Next ➔</button></div>
+</section>
+
+<section id="unit4_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 4: Introduction to Demand and Supply</h2></header>
+    <h3>4.3 Market Equilibrium</h3>
+    <div class="video-container"><video controls src="videos/unit4_3.mp4"><source src="videos/unit4_3.mp4" type="video/mp4"></video></div>
+    <p id="note4_3" class="note-text" style="display:none;"><strong>⚖️ Market Equilibrium:</strong> The point where quantity demanded equals quantity supplied. At equilibrium price, there is no surplus or shortage. Changes in demand or supply shift equilibrium.</p>
+    <button class="btn show-note" data-note="note4_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_4">Next ➔</button></div>
+</section>
+
+<section id="unit4_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 4: Introduction to Demand and Supply</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 4 Summary</h4><p>Demand shows consumer behavior; supply shows producer behavior. The law of demand: inverse relationship; law of supply: direct relationship. Market equilibrium occurs where demand equals supply.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_5">Next ➔</button></div>
+</section>
+
+<section id="unit4_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 4: Introduction to Demand and Supply</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. State the law of demand and give an example.<br>2. State the law of supply and give an example.<br>3. What is market equilibrium?<br>4. What happens when price is above equilibrium?<br>5. List factors that can shift demand and supply curves.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 5: PRODUCTION AND COST ====================== -->
+<section id="unit5_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 5: Introduction to Production and Cost</h2></header>
+    <h3>5.1 Definition of Production, Inputs and Outputs</h3>
+    <div class="video-container"><video controls src="videos/unit5_1.mp4"><source src="videos/unit5_1.mp4" type="video/mp4"></video></div>
+    <p id="note5_1" class="note-text" style="display:none;"><strong>🏭 Production:</strong> The process of transforming inputs (resources) into outputs (goods and services). Inputs include land, labor, capital, and entrepreneurship. Outputs are the final products.</p>
+    <button class="btn show-note" data-note="note5_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_2">Next ➔</button></div>
+</section>
+
+<section id="unit5_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 5: Introduction to Production and Cost</h2></header>
+    <h3>5.2 Periods of Production</h3>
+    <div class="video-container"><video controls src="videos/unit5_2.mp4"><source src="videos/unit5_2.mp4" type="video/mp4"></video></div>
+    <p id="note5_2" class="note-text" style="display:none;"><strong>⏱️ Production Periods:</strong> Short run: at least one fixed input. Long run: all inputs variable. Law of diminishing returns applies in the short run.</p>
+    <button class="btn show-note" data-note="note5_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_3">Next ➔</button></div>
+</section>
+
+<section id="unit5_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 5: Introduction to Production and Cost</h2></header>
+    <h3>5.3 Cost of Production</h3>
+    <div class="video-container"><video controls src="videos/unit5_3.mp4"><source src="videos/unit5_3.mp4" type="video/mp4"></video></div>
+    <p id="note5_3" class="note-text" style="display:none;"><strong>💰 Production Costs:</strong> Fixed costs (do not vary with output), variable costs (vary with output), total cost (FC+VC), average cost (TC/Q), marginal cost (change in TC/change in Q).</p>
+    <button class="btn show-note" data-note="note5_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_4">Next ➔</button></div>
+</section>
+
+<section id="unit5_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 5: Introduction to Production and Cost</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 5 Summary</h4><p>Production transforms inputs into outputs. Short run has fixed inputs; long run has all variable inputs. Costs include fixed, variable, total, average, and marginal costs.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_5">Next ➔</button></div>
+</section>
+
+<section id="unit5_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 5: Introduction to Production and Cost</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define production and identify the inputs.<br>2. Explain the difference between short run and long run.<br>3. Differentiate between fixed and variable costs.<br>4. What is marginal cost?<br>5. How does the law of diminishing returns affect production?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 6: INTRODUCTION TO MONEY ====================== -->
+<section id="unit6_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>6.1 Definition of Money</h3>
+    <div class="video-container"><video controls src="videos/unit6_1.mp4"><source src="videos/unit6_1.mp4" type="video/mp4"></video></div>
+    <p id="note6_1" class="note-text" style="display:none;"><strong>💵 Money:</strong> Anything widely accepted as a medium of exchange, measure of value, and store of value. Money facilitates transactions and eliminates the inefficiencies of barter.</p>
+    <button class="btn show-note" data-note="note6_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_2">Next ➔</button></div>
+</section>
+
+<section id="unit6_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>6.2 Evolution of Money</h3>
+    <div class="video-container"><video controls src="videos/unit6_2.mp4"><source src="videos/unit6_2.mp4" type="video/mp4"></video></div>
+    <p id="note6_2" class="note-text" style="display:none;"><strong>📜 Evolution of Money:</strong> Barter system → commodity money (salt, cattle, shells) → metallic coins → paper money → digital money. Each stage addressed limitations of previous forms.</p>
+    <button class="btn show-note" data-note="note6_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_3">Next ➔</button></div>
+</section>
+
+<section id="unit6_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>6.3 Functions of Money</h3>
+    <div class="video-container"><video controls src="videos/unit6_3.mp4"><source src="videos/unit6_3.mp4" type="video/mp4"></video></div>
+    <p id="note6_3" class="note-text" style="display:none;"><strong>🎯 Functions of Money:</strong> Medium of exchange (facilitates transactions), unit of account (measures value), store of value (preserves purchasing power), standard of deferred payment (used for debts).</p>
+    <button class="btn show-note" data-note="note6_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_4">Next ➔</button></div>
+</section>
+
+<section id="unit6_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>6.4 Demand and Supply of Money</h3>
+    <div class="video-container"><video controls src="videos/unit6_4.mp4"><source src="videos/unit6_4.mp4" type="video/mp4"></video></div>
+    <p id="note6_4" class="note-text" style="display:none;"><strong>📊 Money Market:</strong> Demand for money (transaction, precautionary, speculative motives) and supply of money (controlled by central bank). Equilibrium interest rate balances money demand and supply.</p>
+    <button class="btn show-note" data-note="note6_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_5">Next ➔</button></div>
+</section>
+
+<section id="unit6_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>6.5 Money and Electronic Money (e-money)</h3>
+    <div class="video-container"><video controls src="videos/unit6_5.mp4"><source src="videos/unit6_5.mp4" type="video/mp4"></video></div>
+    <p id="note6_5" class="note-text" style="display:none;"><strong>💳 Electronic Money:</strong> Digital representation of money stored electronically. Includes mobile money (M-Pesa, Telebirr), cryptocurrencies, online banking, and digital wallets. E-money increases financial inclusion and transaction efficiency.</p>
+    <button class="btn show-note" data-note="note6_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_6">Next ➔</button></div>
+</section>
+
+<section id="unit6_6">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 6 Summary</h4><p>Money evolved from barter to digital forms. Functions: medium of exchange, unit of account, store of value, standard of deferred payment. Money demand and supply determine interest rates. E-money is transforming financial transactions.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_7">Next ➔</button></div>
+</section>
+
+<section id="unit6_7">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 6: Introduction to Money</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define money and list its characteristics.<br>2. Describe the evolution of money from barter to modern forms.<br>3. What are the four functions of money?<br>4. Explain the motives for holding money.<br>5. What is electronic money and how is it changing economies?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 7: INTRODUCTION TO MACROECONOMICS ====================== -->
+<section id="unit7_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 7: Introduction to Macroeconomics</h2></header>
+    <h3>7.1 Definition of Macroeconomic Variables</h3>
+    <div class="video-container"><video controls src="videos/unit7_1.mp4"><source src="videos/unit7_1.mp4" type="video/mp4"></video></div>
+    <p id="note7_1" class="note-text" style="display:none;"><strong>📊 Macroeconomic Variables:</strong> GDP (Gross Domestic Product), inflation rate, unemployment rate, interest rates, exchange rates, government budget, trade balance. These measure overall economic performance.</p>
+    <button class="btn show-note" data-note="note7_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_2">Next ➔</button></div>
+</section>
+
+<section id="unit7_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 7: Introduction to Macroeconomics</h2></header>
+    <h3>7.2 Macroeconomic Goals</h3>
+    <div class="video-container"><video controls src="videos/unit7_2.mp4"><source src="videos/unit7_2.mp4" type="video/mp4"></video></div>
+    <p id="note7_2" class="note-text" style="display:none;"><strong>🎯 Macroeconomic Goals:</strong> Economic growth (increasing GDP), price stability (low inflation), full employment (low unemployment), external balance (stable exchange rates and trade), equitable income distribution.</p>
+    <button class="btn show-note" data-note="note7_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_3">Next ➔</button></div>
+</section>
+
+<section id="unit7_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 7: Introduction to Macroeconomics</h2></header>
+    <h3>7.3 Macroeconomic Problems</h3>
+    <div class="video-container"><video controls src="videos/unit7_3.mp4"><source src="videos/unit7_3.mp4" type="video/mp4"></video></div>
+    <p id="note7_3" class="note-text" style="display:none;"><strong>⚠️ Macroeconomic Problems:</strong> Unemployment (cyclical, structural, frictional), inflation (demand-pull, cost-push), recession (declining GDP), balance of payments deficits, income inequality, and economic instability.</p>
+    <button class="btn show-note" data-note="note7_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_4">Next ➔</button></div>
+</section>
+
+<section id="unit7_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 7: Introduction to Macroeconomics</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 7 Summary</h4><p>Macroeconomics studies aggregate economic variables. Key goals: growth, stability, employment, balance. Major problems: unemployment, inflation, recession, inequality. Policymakers use fiscal and monetary tools to address these.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_5">Next ➔</button></div>
+</section>
+
+<section id="unit7_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 7: Introduction to Macroeconomics</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. What are the main macroeconomic variables?<br>2. List and explain the five macroeconomic goals.<br>3. What causes inflation?<br>4. Differentiate between the types of unemployment.<br>5. How does a recession affect the economy?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 8: BASIC ENTREPRENEURSHIP ====================== -->
+<section id="unit8_1">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>8.1 Definition of Enterprise, Entrepreneur and Entrepreneurship</h3>
+    <div class="video-container"><video controls src="videos/unit8_1.mp4"><source src="videos/unit8_1.mp4" type="video/mp4"></video></div>
+    <p id="note8_1" class="note-text" style="display:none;"><strong>👨‍💼 Entrepreneurship:</strong> An entrepreneur is an individual who organizes and operates a business, taking financial risks. Enterprise is the business organization. Entrepreneurship is the process of identifying opportunities and creating value.</p>
+    <button class="btn show-note" data-note="note8_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_2">Next ➔</button></div>
+</section>
+
+<section id="unit8_2">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>8.2 Creativity and Innovation in Solving Local Problems</h3>
+    <div class="video-container"><video controls src="videos/unit8_2.mp4"><source src="videos/unit8_2.mp4" type="video/mp4"></video></div>
+    <p id="note8_2" class="note-text" style="display:none;"><strong>💡 Creativity & Innovation:</strong> Entrepreneurs identify local problems (waste management, water scarcity, unemployment) and create innovative solutions. Creativity generates ideas; innovation implements them into marketable products/services.</p>
+    <button class="btn show-note" data-note="note8_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_3">Next ➔</button></div>
+</section>
+
+<section id="unit8_3">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>8.3 Entrepreneurial Attitudes, Behaviour and Mind-set</h3>
+    <div class="video-container"><video controls src="videos/unit8_3.mp4"><source src="videos/unit8_3.mp4" type="video/mp4"></video></div>
+    <p id="note8_3" class="note-text" style="display:none;"><strong>🧠 Entrepreneurial Mindset:</strong> Key traits: risk-taking, resilience, proactiveness, self-confidence, adaptability, opportunity recognition, problem-solving, and continuous learning. Successful entrepreneurs embrace failure as learning.</p>
+    <button class="btn show-note" data-note="note8_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_4">Next ➔</button></div>
+</section>
+
+<section id="unit8_4">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>8.4 Windows of Entrepreneurial Opportunities</h3>
+    <div class="video-container"><video controls src="videos/unit8_4.mp4"><source src="videos/unit8_4.mp4" type="video/mp4"></video></div>
+    <p id="note8_4" class="note-text" style="display:none;"><strong>🚪 Opportunity Windows:</strong> Times when market conditions are favorable for new ventures. Sources: technological changes, demographic shifts, policy changes, emerging needs, market gaps, and social trends.</p>
+    <button class="btn show-note" data-note="note8_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_5">Next ➔</button></div>
+</section>
+
+<section id="unit8_5">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>8.5 Entrepreneurial Success, Teamwork and Diversity</h3>
+    <div class="video-container"><video controls src="videos/unit8_5.mp4"><source src="videos/unit8_5.mp4" type="video/mp4"></video></div>
+    <p id="note8_5" class="note-text" style="display:none;"><strong>🤝 Teamwork & Diversity:</strong> Successful ventures build diverse teams with complementary skills. Diversity (gender, background, expertise) enhances creativity, problem-solving, and market understanding. Collaboration drives success.</p>
+    <button class="btn show-note" data-note="note8_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_6">Next ➔</button></div>
+</section>
+
+<section id="unit8_6">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>8.6 Finance and Promotion of Entrepreneurship</h3>
+    <div class="video-container"><video controls src="videos/unit8_6.mp4"><source src="videos/unit8_6.mp4" type="video/mp4"></video></div>
+    <p id="note8_6" class="note-text" style="display:none;"><strong>💰 Entrepreneurial Finance:</strong> Funding sources: personal savings, family/friends, bank loans, microfinance, angel investors, venture capital, government grants. Promotion: business incubators, entrepreneurship education, policy support.</p>
+    <button class="btn show-note" data-note="note8_6">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_6">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_7">Next ➔</button></div>
+</section>
+
+<section id="unit8_7">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 8 Summary</h4><p>Entrepreneurship drives economic development. Entrepreneurs identify opportunities, innovate, and take risks. Key traits: resilience, proactiveness, creativity. Success requires teamwork, diverse skills, and access to finance. Government support promotes entrepreneurship.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_8">Next ➔</button></div>
+</section>
+
+<section id="unit8_8">
+    <header><h1>💰 ECONOMICS Grade 9</h1><h2>Unit 8: Basic Entrepreneurship</h2></header>
+    <h3>Review Questions</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define entrepreneur, enterprise, and entrepreneurship.<br>2. How can entrepreneurs solve local problems creatively?<br>3. List five characteristics of a successful entrepreneur.<br>4. What are windows of entrepreneurial opportunity?<br>5. Identify sources of funding for startups.<br>6. Why is teamwork important in entrepreneurship?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_1" disabled>🏁 Course Complete</button></div>
+</section>
+
+<script>
+(function(){
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+    
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    function navHandler(e) {
+        let targetId = this.getAttribute('data-target');
+        if(!targetId || targetId === 'disabled') return;
+        let targetSection = document.getElementById(targetId);
+        if(targetSection) {
+            hideAllSections();
+            targetSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    document.querySelectorAll('.prev-btn, .next-btn').forEach(btn => {
+        btn.addEventListener('click', navHandler);
+    });
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if(hamburger && sidebar){
+        hamburger.addEventListener('click', (e) => { e.stopPropagation(); sidebar.classList.toggle('open'); });
+        document.addEventListener('click', (e) => {
+            if(sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== hamburger) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+    
+    const menuList = document.getElementById('menuList');
+    if(menuList){
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : 'Unit';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : 'Topic';
+            let shortTitle = h2.substring(0, 28) + ' — ' + h3.substring(0, 40);
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#'+id;
+            a.textContent = shortTitle;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+</body>
+</html>

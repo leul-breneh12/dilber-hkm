@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Biology Grade 9 – DILBER ONLINE EDUCATION</title>
+<link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,green,darkgreen);
+    color:white;
+    text-align:center;
+}
+header{
+    background:greenyellow;
+    color:black;
+    padding:15px;
+}
+section{
+    display:none;
+    padding:20px;
+}
+video{
+    width:300px;
+    max-width:95%;
+    border:2px solid white;
+    border-radius:8px;
+}
+.btn{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    background:orange;
+    cursor:pointer;
+    font-weight:bold;
+}
+.btn:hover{
+    background:aqua;
+    color:black;
+}
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    font-size: 28px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 1000;
+    border: 1px solid white;
+    transition:0.2s;
+}
+.hamburger:hover {
+    background: rgba(0,0,0,0.9);
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background: #1e3c13;
+    color: white;
+    transition: 0.3s;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: 2px 0 10px black;
+}
+.sidebar.open {
+    left: 0;
+}
+.sidebar h3 {
+    margin-top: 50px;
+    text-align: center;
+    border-bottom: 2px solid #8bc34a;
+    padding-bottom: 8px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li {
+    margin: 12px 0;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    padding: 10px 12px;
+    background: #2b5e1e;
+    border-radius: 30px;
+    border-left: 4px solid gold;
+    transition:0.2s;
+}
+.sidebar a:hover {
+    background: #3f8c2c;
+    padding-left: 18px;
+}
+/* notes styling - make them readable */
+.note-text {
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: left;
+    margin: 15px auto;
+    max-width: 700px;
+    line-height: 1.6;
+    font-size: 16px;
+    border-left: 5px solid gold;
+}
+</style>
+</head>
+<body>
+
+<!-- Hamburger button -->
+<div class="hamburger" id="hamburgerBtn" title="Course menu">☰</div>
+
+<!-- Sidebar menu (populated by JS) -->
+<div class="sidebar" id="sidebar">
+    <h3>📘 Grade 9 Biology</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ================= UNIT 1 (s1 – s6) ================= -->
+<section id="s1" style="display:block;">
+<header><h1>Biology Grade 9</h1><h2>Unit 1: Introduction to Biology</h2></header>
+<h3>1.1 Definition of Biology</h3>
+<video controls src="perfect biology/s1.mp4"></video><br>
+<p id="n1" class="note-text" style="display:none;"><strong>Definition of Biology:</strong> Biology is the natural science that studies life and living organisms, including their physical structure, chemical processes, molecular interactions, physiological mechanisms, development, and evolution. The term comes from the Greek words "bios" (life) and "logos" (study). Modern biology is a vast field composed of many branches such as botany, zoology, microbiology, genetics, and ecology. It seeks to explain the diversity, functioning, and interconnectedness of all forms of life, from microscopic bacteria to giant sequoias and blue whales. Understanding biology helps us comprehend how organisms grow, reproduce, adapt, and interact within ecosystems, forming the foundation for medicine, agriculture, and conservation.</p>
+<button class="btn show-note" data-note="n1">📄 Show note</button>
+<button class="btn hide-note" data-note="n1">📄 Hide note</button><br>
+<button class="btn prev-btn" disabled style="opacity:0.5;">Previous</button>
+<button class="btn next-btn" data-current="s1" data-target="s2">Next ➔</button>
+</section>
+
+<section id="s2">
+<header><h1>Biology Grade 9</h1><h2>Unit 1: Introduction to Biology</h2></header>
+<h3>1.2 Why do we study Biology?</h3>
+<video controls src="video2.mp4"></video><br>
+<p id="n2" class="note-text" style="display:none;"><strong>Importance of studying Biology:</strong> Studying biology helps us understand ourselves and the living world around us. It explains how our bodies function, how we inherit traits from parents, and how we can fight diseases. Biology is essential for medicine, enabling the development of vaccines, antibiotics, and treatments. It also underpins agriculture, helping improve crop yields and combat pests. Moreover, biology fosters environmental awareness: by learning about ecosystems, climate change, and biodiversity, we become better stewards of the planet. It also satisfies human curiosity about life’s origins and the incredible adaptations of organisms. In short, biology is key to health, food security, conservation, and technological innovation (e.g., genetic engineering).</p>
+<button class="btn show-note" data-note="n2">📄 Show note</button>
+<button class="btn hide-note" data-note="n2">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s2" data-target="s1">◀ Previous</button>
+<button class="btn next-btn" data-current="s2" data-target="s3">Next ➔</button>
+</section>
+
+<section id="s3">
+<header><h1>Biology Grade 9</h1><h2>Unit 1: Introduction to Biology</h2></header>
+<h3>1.3 The Scientific Method</h3>
+<video controls src="perfect biology/s3.mp4"></video><br>
+<p id="n3" class="note-text" style="display:none;"><strong>The Scientific Method:</strong> The scientific method is a systematic approach used to explore observations, answer questions, and test hypotheses. It typically involves the following steps: 1) Make an observation or ask a question about a phenomenon. 2) Conduct background research to understand existing knowledge. 3) Formulate a testable hypothesis (a proposed explanation). 4) Design and perform experiments to test the hypothesis, ensuring controlled conditions and replicability. 5) Collect and analyze data to draw conclusions. 6) Communicate results. If evidence supports the hypothesis, it may become a theory; if not, the hypothesis is revised. This method ensures objectivity and reliability in science, allowing discoveries to be validated by other researchers.</p>
+<button class="btn show-note" data-note="n3">📄 Show note</button>
+<button class="btn hide-note" data-note="n3">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s3" data-target="s2">◀ Previous</button>
+<button class="btn next-btn" data-current="s3" data-target="s4">Next ➔</button>
+</section>
+
+<section id="s4">
+<header><h1>Biology Grade 9</h1><h2>Unit 1: Introduction to Biology</h2></header>
+<h3>1.4 Tools of a Biologist</h3>
+<video controls src="perfect biology/s4.mp4"></video><br>
+<p id="n4" class="note-text" style="display:none;"><strong>Tools of a Biologist:</strong> Biologists use a wide range of tools to investigate life at different levels. Basic tools include magnifying glasses and dissecting kits. The microscope, in various forms (light, electron, fluorescence), is fundamental for observing cells and microorganisms. Lab equipment such as petri dishes, incubators, centrifuges, and spectrophotometers help grow cultures and analyze biochemicals. Field biologists use GPS, binoculars, camera traps, and quadrats for ecological studies. Molecular biologists rely on pipettes, gel electrophoresis apparatus, PCR machines, and DNA sequencers. Additionally, computer software for data analysis, modeling, and bioinformatics is now indispensable. Each tool extends our senses, allowing us to discover the hidden details of life.</p>
+<button class="btn show-note" data-note="n4">📄 Show note</button>
+<button class="btn hide-note" data-note="n4">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s4" data-target="s3">◀ Previous</button>
+<button class="btn next-btn" data-current="s4" data-target="s5">Next ➔</button>
+</section>
+
+<section id="s5">
+<header><h1>Biology Grade 9</h1><h2>Unit 1: Introduction to Biology</h2></header>
+<h3>1.5 The Light Microscope</h3>
+<video controls src="video5.mp4"></video><br>
+<p id="n5" class="note-text" style="display:none;"><strong>The Light Microscope:</strong> The light microscope (or optical microscope) is a fundamental tool that uses visible light and a system of lenses to magnify small specimens. Key parts include the eyepiece (ocular lens), objective lenses (typically 4x, 10x, 40x, 100x), stage, condenser, diaphragm, and light source. Total magnification is calculated by multiplying ocular and objective powers. Resolution (the ability to distinguish two close points) is limited by light’s wavelength to about 200 nm. Proper use involves preparing thin specimens, placing them on a slide, possibly staining for contrast, and focusing with coarse and fine adjustments. The light microscope enables observation of cells, nuclei, mitochondria, and some bacteria, forming the basis of cell biology.</p>
+<button class="btn show-note" data-note="n5">📄 Show note</button>
+<button class="btn hide-note" data-note="n5">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s5" data-target="s4">◀ Previous</button>
+<button class="btn next-btn" data-current="s5" data-target="s6">Next ➔</button>
+</section>
+
+<section id="s6">
+<header><h1>Biology Grade 9</h1><h2>Unit 1: Introduction to Biology</h2></header>
+<h3>1.6 General Laboratory Safety Rules</h3>
+<video controls src="video6.mp4"></video><br>
+<p id="n6" class="note-text" style="display:none;"><strong>General Laboratory Safety Rules:</strong> Safety in the biology lab is paramount. Always wear a lab coat and safety goggles to protect eyes and clothing. Tie back long hair and avoid loose clothing. No eating, drinking, or applying cosmetics in the lab – chemicals and microbes can contaminate. Label all containers clearly and never pipette by mouth; use mechanical pipettes. Handle glassware carefully; report breakages. Know the location of safety equipment: eyewash station, fire extinguisher, first aid kit. When using chemicals, follow instructions; acids should be added to water slowly. Dispose of waste (especially biological materials) in designated containers. Wash hands thoroughly after each lab. In case of spill or accident, inform the teacher immediately. Following these rules prevents injuries and ensures a safe learning environment.</p>
+<button class="btn show-note" data-note="n6">📄 Show note</button>
+<button class="btn hide-note" data-note="n6">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s6" data-target="s5">◀ Previous</button>
+<button class="btn next-btn" data-current="s6" data-target="s7">Next ➔</button>
+</section>
+
+<!-- ================= UNIT 2 (s7 – s13) ================= -->
+<section id="s7">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.1 Characteristics of living things</h3>
+<video controls src="video7.mp4"></video><br>
+<p id="n7" class="note-text" style="display:none;"><strong>Characteristics of living things:</strong> All living organisms share key features: 1) **Organization** – made of one or more cells. 2) **Metabolism** – chemical reactions (e.g., respiration) to obtain energy. 3) **Homeostasis** – maintaining stable internal conditions. 4) **Growth** – increase in size or complexity. 5) **Reproduction** – producing offspring (sexual or asexual). 6) **Response to stimuli** – reacting to environment (e.g., plants grow toward light). 7) **Excretion** – removing waste products. 8) **Nutrition** – obtaining food (autotrophs make their own, heterotrophs consume). 9) **Adaptation** – evolving traits that improve survival. These characteristics distinguish living from non-living; viruses are debated because they only show life inside a host.</p>
+<button class="btn show-note" data-note="n7">📄 Show note</button>
+<button class="btn hide-note" data-note="n7">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s7" data-target="s6">◀ Previous</button>
+<button class="btn next-btn" data-current="s7" data-target="s8">Next ➔</button>
+</section>
+
+<section id="s8">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.2 Taxonomy of living things</h3>
+<video controls src="video8.mp4"></video><br>
+<p id="n8" class="note-text" style="display:none;"><strong>Taxonomy of living things:</strong> Taxonomy is the science of naming, describing, and classifying organisms into hierarchical groups. The modern system, rooted in Linnaean taxonomy, uses eight main ranks: domain, kingdom, phylum, class, order, family, genus, and species. The three domains are Bacteria, Archaea, and Eukarya. Eukarya includes four kingdoms: Protista, Fungi, Plantae, Animalia. Each species is given a unique two-part binomial name (e.g., *Homo sapiens*). Classification is based on evolutionary relationships, using evidence from morphology, genetics, and biochemistry. Taxonomy helps organize biodiversity, predict characteristics, and understand evolutionary history. New species are continually discovered, and classification is updated as knowledge advances.</p>
+<button class="btn show-note" data-note="n8">📄 Show note</button>
+<button class="btn hide-note" data-note="n8">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s8" data-target="s7">◀ Previous</button>
+<button class="btn next-btn" data-current="s8" data-target="s9">Next ➔</button>
+</section>
+
+<section id="s9">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.3 Relevance of classification</h3>
+<video controls src="video9.mp4"></video><br>
+<p id="n9" class="note-text" style="display:none;"><strong>Relevance of classification:</strong> Classification is essential for several reasons: it provides a universal naming system (avoiding confusion from common names), reveals evolutionary relationships, and helps predict characteristics shared by related organisms. In agriculture and medicine, classification helps identify pests, pathogens, and beneficial species. Conservation efforts rely on classification to assess biodiversity and prioritize endangered species. It also forms the basis for organizing biological knowledge – from field guides to databases. For students, classification simplifies the study of millions of species by grouping them into manageable categories. Overall, it is the framework upon which all biology is built.</p>
+<button class="btn show-note" data-note="n9">📄 Show note</button>
+<button class="btn hide-note" data-note="n9">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s9" data-target="s8">◀ Previous</button>
+<button class="btn next-btn" data-current="s9" data-target="s10">Next ➔</button>
+</section>
+
+<section id="s10">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.4 Linnaean system of nomenclature</h3>
+<video controls src="video10.mp4"></video><br>
+<p id="n10" class="note-text" style="display:none;"><strong>Linnaean system of nomenclature:</strong> Developed by Carl Linnaeus in the 18th century, this system assigns each species a two-part Latin name (binomial nomenclature). The first part is the genus (capitalized), the second is the specific epithet (lowercase); both are italicized (e.g., *Panthera leo* for lion). This name is used worldwide, avoiding confusion from regional common names. Linnaeus also grouped species into hierarchical categories based on shared traits. Although modern taxonomy uses evolutionary relationships (phylogenetics), the binomial system remains the standard. It provides stability and precision, with international rules governed by codes like ICZN (zoology) and ICN (plants/fungi).</p>
+<button class="btn show-note" data-note="n10">📄 Show note</button>
+<button class="btn hide-note" data-note="n10">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s10" data-target="s9">◀ Previous</button>
+<button class="btn next-btn" data-current="s10" data-target="s11">Next ➔</button>
+</section>
+
+<section id="s11">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.5 Common Ethiopian animals and plants</h3>
+<video controls src="video11.mp4"></video><br>
+<p id="n11" class="note-text" style="display:none;"><strong>Common Ethiopian animals and plants:</strong> Ethiopia's diverse landscapes host unique wildlife and flora. Mammals include the Ethiopian wolf (*Canis simensis*), Walia ibex (*Capra walie*), mountain nyala (*Tragelaphus buxtoni*), and gelada baboon (*Theropithecus gelada*). Bird species are abundant: wattled ibis, thick-billed raven, and blue-winged goose. Endemic plants include the coffee plant (*Coffea arabica* – originated here), enset (*Ensete ventricosum* – false banana, a staple), and the impressive giant lobelia on highlands. Acacia woodlands and juniper forests are widespread. Many of these species are adapted to the country's varied climates, from afroalpine regions to savannas. Conservation is critical due to habitat loss and climate change.</p>
+<button class="btn show-note" data-note="n11">📄 Show note</button>
+<button class="btn hide-note" data-note="n11">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s11" data-target="s10">◀ Previous</button>
+<button class="btn next-btn" data-current="s11" data-target="s12">Next ➔</button>
+</section>
+
+<section id="s12">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.6 The five-kingdom system of classification</h3>
+<video controls src="video12.mp4"></video><br>
+<p id="n12" class="note-text" style="display:none;"><strong>The five-kingdom system:</strong> Proposed by Robert Whittaker in 1969, this system classifies life into five kingdoms based on cell type, organization, and nutrition: 1) **Monera** (prokaryotes: bacteria) – unicellular, no nucleus. 2) **Protista** (mostly unicellular eukaryotes: algae, protozoa). 3) **Fungi** – heterotrophs with chitin cell walls, absorb nutrients. 4) **Plantae** – multicellular autotrophs with cellulose walls. 5) **Animalia** – multicellular heterotrophs without cell walls. While still taught, modern taxonomy often uses three domains (Bacteria, Archaea, Eukarya) because genetic studies revealed that archaea are distinct from bacteria. The five-kingdom system remains useful for introductory biology.</p>
+<button class="btn show-note" data-note="n12">📄 Show note</button>
+<button class="btn hide-note" data-note="n12">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s12" data-target="s11">◀ Previous</button>
+<button class="btn next-btn" data-current="s12" data-target="s13">Next ➔</button>
+</section>
+
+<section id="s13">
+<header><h1>Biology Grade 9</h1><h2>Unit 2: Characteristics and Classification of Organisms</h2></header>
+<h3>2.7 Renowned Taxonomists in Ethiopia</h3>
+<video controls src="video13.mp4"></video><br>
+<p id="n13" class="note-text" style="display:none;"><strong>Renowned Taxonomists in Ethiopia:</strong> Several Ethiopian scientists have contributed significantly to taxonomy and biodiversity research. Professor Sebsebe Demissew, an eminent botanist, has extensively studied Ethiopian flora, co-authoring volumes on the plants of the Horn of Africa and working on conservation. Dr. Tilahun Gebre-Mariam contributed to entomology and parasitology. Researchers like Ensermu Kelbessa have described many new plant species. Their work helps document Ethiopia's rich biodiversity, supports conservation policies, and provides scientific names and classifications crucial for agriculture, medicine, and ecology. These taxonomists often collaborate internationally, putting Ethiopian biodiversity on the global map.</p>
+<button class="btn show-note" data-note="n13">📄 Show note</button>
+<button class="btn hide-note" data-note="n13">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s13" data-target="s12">◀ Previous</button>
+<button class="btn next-btn" data-current="s13" data-target="s14">Next ➔</button>
+</section>
+
+<!-- ================= UNIT 3 (s14 – s20) ================= -->
+<section id="s14">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.1 Cell theory</h3>
+<video controls src="video14.mp4"></video><br>
+<p id="n14" class="note-text" style="display:none;"><strong>Cell theory:</strong> The cell theory is a fundamental principle of biology stating: 1) All living organisms are composed of one or more cells. 2) The cell is the basic unit of structure and function in organisms. 3) All cells arise from pre-existing cells through cell division. This theory, developed in the 19th century by scientists like Schleiden, Schwann, and Virchow, unified biology. It implies that cells are the building blocks of life, and that all life shares a common origin. Modern additions include that energy flow occurs within cells, and that cells contain hereditary information (DNA) passed during division. Cell theory underpins our understanding of growth, reproduction, and disease.</p>
+<button class="btn show-note" data-note="n14">📄 Show note</button>
+<button class="btn hide-note" data-note="n14">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s14" data-target="s13">◀ Previous</button>
+<button class="btn next-btn" data-current="s14" data-target="s15">Next ➔</button>
+</section>
+
+<section id="s15">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.2 Cell structure and function</h3>
+<video controls src="video15.mp4"></video><br>
+<p id="n15" class="note-text" style="display:none;"><strong>Cell structure and function:</strong> A eukaryotic cell contains various organelles each with specific functions. The **cell membrane** controls entry/exit. The **nucleus** houses DNA and directs activities. **Cytoplasm** is the jelly-like matrix. **Mitochondria** produce ATP (energy) through respiration. **Ribosomes** synthesize proteins. **Endoplasmic reticulum** (rough ER has ribosomes, smooth ER makes lipids). **Golgi apparatus** modifies and packages proteins. **Lysosomes** digest waste. **Cytoskeleton** provides shape. Plant cells additionally have a **cell wall** for rigidity, **chloroplasts** for photosynthesis, and a large **vacuole** for storage. Each organelle works in harmony to keep the cell alive and functional. Understanding these parts is key to grasping how cells carry out life processes.</p>
+<button class="btn show-note" data-note="n15">📄 Show note</button>
+<button class="btn hide-note" data-note="n15">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s15" data-target="s14">◀ Previous</button>
+<button class="btn next-btn" data-current="s15" data-target="s16">Next ➔</button>
+</section>
+
+<section id="s16">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.3 Types of cells</h3>
+<video controls src="video16.mp4"></video><br>
+<p id="n16" class="note-text" style="display:none;"><strong>Types of cells:</strong> There are two primary types: prokaryotic and eukaryotic. **Prokaryotic cells** (bacteria and archaea) lack a nucleus and membrane-bound organelles; their DNA floats in the cytoplasm. They are generally smaller and simpler. **Eukaryotic cells** (plants, animals, fungi, protists) have a true nucleus containing DNA, and various organelles. Eukaryotes are larger and more complex. A further distinction is between plant and animal cells: plants have cell walls, chloroplasts, and large vacuoles; animals have centrioles and lysosomes. All cells share a plasma membrane, cytoplasm, and ribosomes. This classification reflects evolutionary divergence and functional specialization.</p>
+<button class="btn show-note" data-note="n16">📄 Show note</button>
+<button class="btn hide-note" data-note="n16">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s16" data-target="s15">◀ Previous</button>
+<button class="btn next-btn" data-current="s16" data-target="s17">Next ➔</button>
+</section>
+
+<section id="s17">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.4 Animal and plant cells</h3>
+<video controls src="video17.mp4"></video><br>
+<p id="n17" class="note-text" style="display:none;"><strong>Animal and plant cells:</strong> Both are eukaryotic, but they differ in key structures. **Plant cells** have a rigid cell wall made of cellulose outside the cell membrane, providing structural support. They contain chloroplasts (with chlorophyll) for photosynthesis, and a large central vacuole that stores water and maintains turgor pressure. **Animal cells** lack cell walls, chloroplasts, and large vacuoles; they have smaller, temporary vacuoles. Animal cells contain centrioles involved in cell division and lysosomes for digestion. These differences reflect their lifestyles: plants are autotrophic and stationary, animals are heterotrophic and mobile. Both share mitochondria, nucleus, ER, Golgi, etc., emphasizing common ancestry.</p>
+<button class="btn show-note" data-note="n17">📄 Show note</button>
+<button class="btn hide-note" data-note="n17">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s17" data-target="s16">◀ Previous</button>
+<button class="btn next-btn" data-current="s17" data-target="s18">Next ➔</button>
+</section>
+
+<section id="s18">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.5 Observing cells under a microscope</h3>
+<video controls src="video18.mp4"></video><br>
+<p id="n18" class="note-text" style="display:none;"><strong>Observing cells under a microscope:</strong> To observe cells, a microscope and properly prepared slides are needed. Common techniques: **wet mount** – placing specimen in water under a coverslip; **staining** with dyes like iodine or methylene blue to highlight structures (nucleus, cell wall). For plant cells, onion epidermis or elodea leaves are ideal; for animal cells, cheek scrapings. Always start with low power to locate, then increase magnification. Focus carefully using coarse and fine adjustment. Record observations with labeled diagrams. Skills include calculating magnification, estimating cell size, and identifying artifacts. Microscopy reveals the hidden cellular world, confirming cell theory and diversity.</p>
+<button class="btn show-note" data-note="n18">📄 Show note</button>
+<button class="btn hide-note" data-note="n18">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s18" data-target="s17">◀ Previous</button>
+<button class="btn next-btn" data-current="s18" data-target="s19">Next ➔</button>
+</section>
+
+<section id="s19">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.7 The cell and its environment</h3>
+<video controls src="video19.mp4"></video><br>
+<p id="n19" class="note-text" style="display:none;"><strong>The cell and its environment:</strong> Cells interact with their environment through the cell membrane, which is selectively permeable. **Diffusion** is the passive movement of molecules from high to low concentration (e.g., oxygen into cells). **Osmosis** is the diffusion of water across a membrane; in hypotonic solutions, water enters cells (may burst animal cells), in hypertonic, water leaves (cells shrink). **Active transport** moves substances against concentration gradient, requiring energy (ATP) and carrier proteins (e.g., sodium-potassium pump). **Endocytosis** and **exocytosis** transport large particles. These processes maintain homeostasis, allowing cells to take in nutrients, expel wastes, and communicate. Disruptions can lead to cell damage or death.</p>
+<button class="btn show-note" data-note="n19">📄 Show note</button>
+<button class="btn hide-note" data-note="n19">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s19" data-target="s18">◀ Previous</button>
+<button class="btn next-btn" data-current="s19" data-target="s20">Next ➔</button>
+</section>
+
+<section id="s20">
+<header><h1>Biology Grade 9</h1><h2>Unit 3: Cells</h2></header>
+<h3>3.8 Levels of Biological Organization</h3>
+<video controls src="video20.mp4"></video><br>
+<p id="n20" class="note-text" style="display:none;"><strong>Levels of Biological Organization:</strong> Life is organized hierarchically: **atoms** → molecules → **organelles** → **cells** (basic unit) → **tissues** (group of similar cells) → **organs** (structures of multiple tissues) → **organ systems** (cooperating organs) → **organism** (individual living thing) → **population** (same species in an area) → **community** (all populations) → **ecosystem** (community + abiotic factors) → **biome** → **biosphere** (all life on Earth). Each level builds on the previous and exhibits emergent properties. For example, cells form tissues, tissues form organs; a heart (organ) pumps blood. Understanding these levels helps biologists study life from molecular interactions to global ecology.</p>
+<button class="btn show-note" data-note="n20">📄 Show note</button>
+<button class="btn hide-note" data-note="n20">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s20" data-target="s19">◀ Previous</button>
+<button class="btn next-btn" data-current="s20" data-target="s21">Next ➔</button>
+</section>
+
+<!-- ================= UNIT 4 (s21 – s31) ================= -->
+<section id="s21">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.1 Introduction to reproduction</h3>
+<video controls src="video21.mp4"></video><br>
+<p id="n21" class="note-text" style="display:none;"><strong>Introduction to reproduction:</strong> Reproduction is the biological process by which new individual organisms (offspring) are produced from their parents. It is a fundamental feature of all known life; each individual organism exists as the result of reproduction. There are two main forms: **asexual reproduction** (one parent produces genetically identical offspring) and **sexual reproduction** (two parents contribute genetic material, producing genetically unique offspring). Reproduction ensures species continuity, genetic diversity (in sexual reproduction), and evolution through natural selection. In multicellular organisms, reproduction involves complex life cycles, hormonal control, and specialized reproductive organs. Understanding reproduction is essential for medicine, agriculture, and conservation.</p>
+<button class="btn show-note" data-note="n21">📄 Show note</button>
+<button class="btn hide-note" data-note="n21">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s21" data-target="s20">◀ Previous</button>
+<button class="btn next-btn" data-current="s21" data-target="s22">Next ➔</button>
+</section>
+
+<section id="s22">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.2 Asexual reproduction</h3>
+<video controls src="video22.mp4"></video><br>
+<p id="n22" class="note-text" style="display:none;"><strong>Asexual reproduction:</strong> Asexual reproduction involves a single parent and produces offspring that are genetically identical (clones) to the parent. It is common in prokaryotes, protists, fungi, and many plants and invertebrates. Methods include **binary fission** (bacteria splitting), **budding** (yeast, hydra – outgrowth detaches), **fragmentation** (algae, planaria – pieces regenerate), **spore formation** (fungi, ferns), and **vegetative propagation** (runners, tubers, bulbs in plants). Advantages: rapid population growth, no need for a mate, and all individuals are well-adapted if environment stable. Disadvantages: lack of genetic diversity, making populations vulnerable to disease or environmental change.</p>
+<button class="btn show-note" data-note="n22">📄 Show note</button>
+<button class="btn hide-note" data-note="n22">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s22" data-target="s21">◀ Previous</button>
+<button class="btn next-btn" data-current="s22" data-target="s23">Next ➔</button>
+</section>
+
+<section id="s23">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.3 Types of asexual reproduction</h3>
+<video controls src="video23.mp4"></video><br>
+<p id="n23" class="note-text" style="display:none;"><strong>Types of asexual reproduction:</strong> Detailed view: **Binary fission** – DNA replicates, cell splits into two equal cells (prokaryotes). **Budding** – a small outgrowth (bud) forms, grows, and detaches (yeast, hydra). **Fragmentation** – body breaks into fragments, each regenerates into a complete organism (sea stars, planarians, some algae). **Spore formation** – specialized cells (spores) are produced and dispersed; each can grow into a new individual (fungi, mosses, ferns). **Vegetative propagation** – new plants arise from vegetative parts: runners (strawberry), tubers (potato), bulbs (onion), rhizomes (ginger). Each method allows rapid colonization but limited genetic variation.</p>
+<button class="btn show-note" data-note="n23">📄 Show note</button>
+<button class="btn hide-note" data-note="n23">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s23" data-target="s22">◀ Previous</button>
+<button class="btn next-btn" data-current="s23" data-target="s24">Next ➔</button>
+</section>
+
+<section id="s24">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.4 Sexual reproduction in Humans</h3>
+<video controls src="video24.mp4"></video><br>
+<p id="n24" class="note-text" style="display:none;"><strong>Sexual reproduction in Humans:</strong> Humans reproduce sexually, involving the fusion of male sperm and female egg (gametes) during fertilization. The male reproductive system produces sperm in testes; the female system produces eggs in ovaries and supports embryo development. Sexual reproduction generates genetic diversity through meiosis (produces haploid gametes) and recombination. In humans, internal fertilization occurs, and the embryo develops inside the uterus, nourished by the placenta. The process is regulated by hormones (testosterone, estrogen, progesterone). Offspring inherit a mix of traits from both parents, promoting variation and evolution.</p>
+<button class="btn show-note" data-note="n24">📄 Show note</button>
+<button class="btn hide-note" data-note="n24">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s24" data-target="s23">◀ Previous</button>
+<button class="btn next-btn" data-current="s24" data-target="s25">Next ➔</button>
+</section>
+
+<section id="s25">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.5 Primary and secondary sexual characteristics</h3>
+<video controls src="video25.mp4"></video><br>
+<p id="n25" class="note-text" style="display:none;"><strong>Primary and secondary sexual characteristics:</strong> **Primary sexual characteristics** are present at birth and directly involved in reproduction: in males – penis, testes, scrotum, sperm ducts; in females – vagina, uterus, ovaries, fallopian tubes. **Secondary sexual characteristics** appear during puberty under hormonal influence and distinguish the sexes but are not directly reproductive. In males: broader shoulders, facial/body hair, voice deepening, increased muscle mass. In females: breast development, wider hips, pubic hair, onset of menstruation. These changes prepare the body for reproduction and are driven by testosterone in males and estrogen in females.</p>
+<button class="btn show-note" data-note="n25">📄 Show note</button>
+<button class="btn hide-note" data-note="n25">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s25" data-target="s24">◀ Previous</button>
+<button class="btn next-btn" data-current="s25" data-target="s26">Next ➔</button>
+</section>
+
+<section id="s26">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.6 Male reproductive structures</h3>
+<video controls src="video26.mp4"></video><br>
+<p id="n26" class="note-text" style="display:none;"><strong>Male reproductive structures:</strong> The male reproductive system includes: **Testes** – produce sperm and testosterone. **Epididymis** – stores sperm. **Vas deferens** – tube carrying sperm from epididymis. **Seminal vesicles, prostate gland, bulbourethral glands** – secrete fluids that nourish and transport sperm (forming semen). **Urethra** – carries semen and urine out. **Penis** – deposits sperm into female reproductive tract. Sperm production (spermatogenesis) occurs in seminiferous tubules of testes and is continuous after puberty. Hormones (FSH, LH) regulate the process. Each part works together to deliver male gametes for fertilization.</p>
+<button class="btn show-note" data-note="n26">📄 Show note</button>
+<button class="btn hide-note" data-note="n26">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s26" data-target="s25">◀ Previous</button>
+<button class="btn next-btn" data-current="s26" data-target="s27">Next ➔</button>
+</section>
+
+<section id="s27">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.7 Female reproductive structures</h3>
+<video controls src="video27.mp4"></video><br>
+<p id="n27" class="note-text" style="display:none;"><strong>Female reproductive structures:</strong> Key organs: **Ovaries** – produce eggs (ova) and hormones (estrogen, progesterone). **Fallopian tubes (oviducts)** – capture egg after ovulation; site of fertilization. **Uterus** – muscular organ where embryo implants and develops; lining (endometrium) thickens each cycle. **Cervix** – lower part of uterus, opens into vagina. **Vagina** – receives penis during intercourse, birth canal. **External genitalia (vulva)** include labia and clitoris. Oogenesis produces one mature egg per month from puberty to menopause. The female reproductive system also supports pregnancy and childbirth, with complex hormonal feedback (menstrual cycle).</p>
+<button class="btn show-note" data-note="n27">📄 Show note</button>
+<button class="btn hide-note" data-note="n27">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s27" data-target="s26">◀ Previous</button>
+<button class="btn next-btn" data-current="s27" data-target="s28">Next ➔</button>
+</section>
+
+<section id="s28">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.8 The Menstrual cycle</h3>
+<video controls src="video28.mp4"></video><br>
+<p id="n28" class="note-text" style="display:none;"><strong>The Menstrual cycle:</strong> A monthly cycle (approx. 28 days) preparing the female body for pregnancy. It involves hormonal changes and four phases: **Menstruation** (days 1-5) – shedding of uterine lining if no implantation. **Follicular phase** – FSH stimulates follicle growth in ovary, producing estrogen. **Ovulation** (day 14) – LH surge triggers release of mature egg. **Luteal phase** – ruptured follicle becomes corpus luteum, secreting progesterone to thicken endometrium. If fertilization doesn’t occur, corpus luteum degenerates, hormone levels drop, and cycle repeats. Hormonal interplay (hypothalamus-pituitary-ovary) regulates fertility, and disruptions can affect reproduction.</p>
+<button class="btn show-note" data-note="n28">📄 Show note</button>
+<button class="btn hide-note" data-note="n28">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s28" data-target="s27">◀ Previous</button>
+<button class="btn next-btn" data-current="s28" data-target="s29">Next ➔</button>
+</section>
+
+<section id="s29">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.9 Fertilization and pregnancy</h3>
+<video controls src="video29.mp4"></video><br>
+<p id="n29" class="note-text" style="display:none;"><strong>Fertilization and pregnancy:</strong> Fertilization occurs when a sperm fuses with an egg in the fallopian tube, forming a zygote (diploid). The zygote undergoes cleavage (cell division) as it moves toward uterus, becoming a morula then blastocyst. Implantation into the uterine lining occurs ~6-7 days after fertilization. The placenta develops, providing nutrients and oxygen to embryo and removing wastes. Pregnancy (gestation) lasts about 40 weeks, divided into trimesters. Embryonic development includes organ formation (first trimester), growth (second and third). Birth is triggered by hormones (oxytocin). Proper prenatal care, nutrition, and avoiding harmful substances are vital for healthy development.</p>
+<button class="btn show-note" data-note="n29">📄 Show note</button>
+<button class="btn hide-note" data-note="n29">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s29" data-target="s28">◀ Previous</button>
+<button class="btn next-btn" data-current="s29" data-target="s30">Next ➔</button>
+</section>
+
+<section id="s30">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.10 Methods of birth control</h3>
+<video controls src="video30.mp4"></video><br>
+<p id="n30" class="note-text" style="display:none;"><strong>Methods of birth control:</strong> Birth control (contraception) prevents pregnancy. Categories: **Barrier methods** (condoms, diaphragms) block sperm from reaching egg. **Hormonal methods** (pills, patches, implants, IUDs) alter menstrual cycle to prevent ovulation or implantation. **Intrauterine devices (IUDs)** – copper or hormonal, impair sperm movement. **Emergency contraception** (morning-after pill) prevents fertilization/implantation after unprotected sex. **Natural methods** (rhythm, withdrawal) less reliable. **Sterilization** (vasectomy, tubal ligation) permanent. Some methods also protect against STIs (condoms). Choice depends on health, convenience, and effectiveness. Understanding options empowers informed reproductive decisions.</p>
+<button class="btn show-note" data-note="n30">📄 Show note</button>
+<button class="btn hide-note" data-note="n30">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s30" data-target="s29">◀ Previous</button>
+<button class="btn next-btn" data-current="s30" data-target="s31">Next ➔</button>
+</section>
+
+<section id="s31">
+<header><h1>Biology Grade 9</h1><h2>Unit 4: Reproduction</h2></header>
+<h3>4.11 Sexually transmitted infections (STIs): Transmission and prevention</h3>
+<video controls src="video31.mp4"></video><br>
+<p id="n31" class="note-text" style="display:none;"><strong>Sexually transmitted infections (STIs):</strong> STIs are infections spread primarily through sexual contact. Common STIs: **HIV** (attacks immune system, can lead to AIDS), **gonorrhea** and **chlamydia** (bacterial, can cause infertility), **syphilis** (bacterial, progresses through stages), **HPV** (virus, can cause genital warts or cancer), **herpes** (viral, recurrent sores). Transmission occurs via vaginal, anal, or oral sex, and sometimes sharing needles. Prevention: abstinence, consistent condom use, vaccination (HPV, hepatitis B), mutual monogamy with uninfected partner, regular testing, and treatment. Many STIs are curable (bacterial) or manageable (viral). Early detection reduces complications and spread.</p>
+<button class="btn show-note" data-note="n31">📄 Show note</button>
+<button class="btn hide-note" data-note="n31">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s31" data-target="s30">◀ Previous</button>
+<button class="btn next-btn" data-current="s31" data-target="s32">Next ➔</button>
+</section>
+
+<!-- ================= UNIT 5 (s32 – s40) ================= -->
+<section id="s32">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.1 What is food?</h3>
+<video controls src="video32.mp4"></video><br>
+<p id="n32" class="note-text" style="display:none;"><strong>What is food?</strong> Food is any substance consumed to provide nutritional support for an organism. It is usually of plant, animal, or fungal origin, and contains essential nutrients: carbohydrates, proteins, fats, vitamins, and minerals. Food is ingested and assimilated by the body to produce energy, stimulate growth, maintain life, and repair tissues. In humans, a balanced diet includes a variety of foods to meet these needs. Food also has cultural, social, and psychological significance. The study of food and its effects on health is nutrition. Food safety (hygiene, storage) is crucial to prevent foodborne illnesses.</p>
+<button class="btn show-note" data-note="n32">📄 Show note</button>
+<button class="btn hide-note" data-note="n32">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s32" data-target="s31">◀ Previous</button>
+<button class="btn next-btn" data-current="s32" data-target="s33">Next ➔</button>
+</section>
+
+<section id="s33">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.2 Nutrition</h3>
+<video controls src="video33.mp4"></video><br>
+<p id="n33" class="note-text" style="display:none;"><strong>Nutrition:</strong> Nutrition is the process by which organisms obtain and utilize food for energy, growth, and maintenance. It involves ingestion, digestion, absorption, and assimilation of nutrients. Human nutrition is divided into macronutrients (carbohydrates, proteins, fats) needed in large amounts, and micronutrients (vitamins, minerals) needed in small amounts. Good nutrition means consuming a balanced diet appropriate to age, gender, activity level, and health. Malnutrition (under- or over-nutrition) leads to diseases. Nutrition science also studies how diet affects health, disease prevention, and the role of nutrients at molecular levels. It is key to public health and well-being.</p>
+<button class="btn show-note" data-note="n33">📄 Show note</button>
+<button class="btn hide-note" data-note="n33">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s33" data-target="s32">◀ Previous</button>
+<button class="btn next-btn" data-current="s33" data-target="s34">Next ➔</button>
+</section>
+
+<section id="s34">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.3 Nutrients</h3>
+<video controls src="video34.mp4"></video><br>
+<p id="n34" class="note-text" style="display:none;"><strong>Nutrients:</strong> Nutrients are chemical compounds in food that support life. **Carbohydrates** (sugars, starches, fiber) provide energy. **Proteins** (amino acids) build and repair tissues. **Fats** (lipids) store energy, insulate, and protect organs. **Vitamins** (e.g., A, B, C, D) regulate body processes; deficiencies cause specific diseases. **Minerals** (calcium, iron, potassium) are essential for bones, blood, etc. **Water** is crucial for all cellular functions. Each nutrient has specific roles; they must be obtained from diet because the body either cannot synthesize them or not in sufficient amounts. Understanding nutrients helps plan healthy meals and prevent deficiencies.</p>
+<button class="btn show-note" data-note="n34">📄 Show note</button>
+<button class="btn hide-note" data-note="n34">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s34" data-target="s33">◀ Previous</button>
+<button class="btn next-btn" data-current="s34" data-target="s35">Next ➔</button>
+</section>
+
+<section id="s35">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.4 Balanced diets</h3>
+<video controls src="video35.mp4"></video><br>
+<p id="n35" class="note-text" style="display:none;"><strong>Balanced diets:</strong> A balanced diet contains adequate amounts of all necessary nutrients in correct proportions for an individual’s needs. It typically includes fruits, vegetables, grains, protein sources (meat, beans), and dairy. Recommendations vary by age, sex, activity level, and health conditions (e.g., pregnancy). The concept of a balanced diet also involves limiting sugar, salt, and unhealthy fats. Eating a variety ensures intake of different vitamins and minerals. A balanced diet promotes growth, maintains healthy weight, reduces risk of chronic diseases (diabetes, heart disease), and supports mental and physical well-being. Dietary guidelines (e.g., food pyramids) help people make informed choices.</p>
+<button class="btn show-note" data-note="n35">📄 Show note</button>
+<button class="btn hide-note" data-note="n35">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s35" data-target="s34">◀ Previous</button>
+<button class="btn next-btn" data-current="s35" data-target="s36">Next ➔</button>
+</section>
+
+<section id="s36">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.5 Deficiency diseases</h3>
+<video controls src="video36.mp4"></video><br>
+<p id="n36" class="note-text" style="display:none;"><strong>Deficiency diseases:</strong> Deficiency diseases result from lack of specific nutrients. Examples: **Vitamin A deficiency** – night blindness, dry eyes. **Vitamin B1 (thiamine)** – beriberi (nerve, heart problems). **Vitamin C** – scurvy (bleeding gums, weak connective tissue). **Vitamin D** – rickets (soft bones in children), osteomalacia in adults. **Iron deficiency** – anemia (fatigue, pale skin). **Iodine deficiency** – goiter (enlarged thyroid), cretinism. **Calcium deficiency** – osteoporosis. These are preventable through adequate dietary intake or supplementation. Public health measures like food fortification (iodized salt, fortified flour) have reduced prevalence. Recognizing symptoms early allows treatment.</p>
+<button class="btn show-note" data-note="n36">📄 Show note</button>
+<button class="btn hide-note" data-note="n36">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s36" data-target="s35">◀ Previous</button>
+<button class="btn next-btn" data-current="s36" data-target="s37">Next ➔</button>
+</section>
+
+<section id="s37">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.6 Malnutrition</h3>
+<video controls src="video37.mp4"></video><br>
+<p id="n37" class="note-text" style="display:none;"><strong>Malnutrition:</strong> Malnutrition refers to deficiencies, excesses, or imbalances in a person’s intake of energy and/or nutrients. It includes undernutrition (wasting, stunting, underweight) and overnutrition (overweight, obesity). Causes include poverty, food insecurity, poor dietary choices, digestive disorders, and lack of breastfeeding. Undernutrition weakens immunity, increases infection risk, and impairs development. Overnutrition leads to noncommunicable diseases (type 2 diabetes, cardiovascular diseases). Malnutrition affects all ages but is most critical in children and pregnant women. Addressing malnutrition involves improving food access, nutrition education, supplementation, and treating underlying diseases.</p>
+<button class="btn show-note" data-note="n37">📄 Show note</button>
+<button class="btn hide-note" data-note="n37">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s37" data-target="s36">◀ Previous</button>
+<button class="btn next-btn" data-current="s37" data-target="s38">Next ➔</button>
+</section>
+
+<section id="s38">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.7 Substance abuse</h3>
+<video controls src="video38.mp4"></video><br>
+<p id="n38" class="note-text" style="display:none;"><strong>Substance abuse:</strong> Substance abuse is the harmful or hazardous use of psychoactive substances, including alcohol, tobacco, and illicit drugs (cannabis, cocaine, heroin, etc.). It can lead to dependence, health problems, and social issues. Effects on the body: liver damage (alcohol), lung cancer (tobacco), brain impairment, infectious diseases (needle sharing). Substance abuse during pregnancy can harm the fetus. Prevention involves education, healthy coping strategies, and supportive environments. Treatment includes counseling, medication, and rehabilitation. Addressing substance abuse is vital for individual and public health, as it contributes to accidents, violence, and chronic diseases.</p>
+<button class="btn show-note" data-note="n38">📄 Show note</button>
+<button class="btn hide-note" data-note="n38">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s38" data-target="s37">◀ Previous</button>
+<button class="btn next-btn" data-current="s38" data-target="s39">Next ➔</button>
+</section>
+
+<section id="s39">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.8 Infectious and noninfectious diseases</h3>
+<video controls src="video39.mp4"></video><br>
+<p id="n39" class="note-text" style="display:none;"><strong>Infectious and noninfectious diseases:</strong> **Infectious diseases** are caused by pathogens (bacteria, viruses, fungi, parasites) and can be transmitted between people. Examples: influenza, tuberculosis, malaria, COVID-19. Prevention includes hygiene, vaccination, and antibiotics/antivirals. **Noninfectious diseases** are not contagious and result from genetics, lifestyle, or environment. Examples: heart disease, diabetes, cancer, autoimmune disorders. They are often chronic and managed through lifestyle changes and medication. Many diseases have both genetic and environmental components. Public health addresses both types through prevention, early detection, and treatment strategies.</p>
+<button class="btn show-note" data-note="n39">📄 Show note</button>
+<button class="btn hide-note" data-note="n39">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s39" data-target="s38">◀ Previous</button>
+<button class="btn next-btn" data-current="s39" data-target="s40">Next ➔</button>
+</section>
+
+<section id="s40">
+<header><h1>Biology Grade 9</h1><h2>Unit 5: Human Health, Nutrition, and Disease</h2></header>
+<h3>5.9 Renowned Nutritionists in Ethiopia</h3>
+<video controls src="video40.mp4"></video><br>
+<p id="n40" class="note-text" style="display:none;"><strong>Renowned Nutritionists in Ethiopia:</strong> Ethiopia has produced influential nutrition scientists working on food security and public health. Dr. Tewolde Berhan Gebre Egziabher (also an environmentalist) contributed to biodiversity and food sovereignty. Dr. Mesfin Wolde-Mariam researched famine and food policy. Dr. Selma H. Ahmed has worked on maternal and child nutrition. Organizations like the Ethiopian Public Health Institute (EPHI) conduct nutrition surveys and interventions. These experts have shaped policies to combat malnutrition, promote breastfeeding, fortify foods (e.g., iodized salt), and improve agricultural practices. Their efforts are crucial in a country facing both undernutrition and emerging diet-related diseases.</p>
+<button class="btn show-note" data-note="n40">📄 Show note</button>
+<button class="btn hide-note" data-note="n40">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s40" data-target="s39">◀ Previous</button>
+<button class="btn next-btn" data-current="s40" data-target="s41">Next ➔</button>
+</section>
+
+<!-- ================= UNIT 6 (s41 – s42) ================= -->
+<section id="s41">
+<header><h1>Biology Grade 9</h1><h2>Unit 6: Ecology</h2></header>
+<h3>6.1 Ecology</h3>
+<video controls src="perfect biology/s43.mp4"></video><br>
+<p id="n41" class="note-text" style="display:none;"><strong>Ecology:</strong> Ecology is the scientific study of interactions among organisms and between organisms and their physical environment. It explores how organisms adapt to their surroundings, how energy flows through food webs, and how nutrients cycle. Subfields include population ecology, community ecology, ecosystem ecology, and behavioral ecology. Ecologists study levels from individuals to biosphere. Key concepts: biodiversity, carrying capacity, symbiotic relationships, succession, and biogeochemical cycles (carbon, nitrogen). Ecology informs conservation, natural resource management, and understanding global issues like climate change and habitat loss. It reveals the interconnectedness of life.</p>
+<button class="btn show-note" data-note="n41">📄 Show note</button>
+<button class="btn hide-note" data-note="n41">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s41" data-target="s40">◀ Previous</button>
+<button class="btn next-btn" data-current="s41" data-target="s42">Next ➔</button>
+</section>
+
+<section id="s42">
+<header><h1>Biology Grade 9</h1><h2>Unit 6: Ecology</h2></header>
+<h3>6.2 Ecological relationships</h3>
+<video controls src="perfect biology/biology s43.mp4"></video><br>
+<p id="n42" class="note-text" style="display:none;"><strong>Ecological relationships:</strong> Organisms interact in various ways within communities. **Predation** – one organism (predator) eats another (prey). **Competition** – organisms compete for limited resources (food, space) – can be intraspecific or interspecific. **Symbiosis** includes mutualism (both benefit, e.g., lichens – fungus + algae), commensalism (one benefits, other unaffected, e.g., barnacles on whales), and parasitism (one benefits, host harmed, e.g., tapeworms). These interactions shape population dynamics, evolution, and community structure. Understanding them is key to ecosystem management, agriculture, and conservation (e.g., controlling invasive species).</p>
+<button class="btn show-note" data-note="n42">📄 Show note</button>
+<button class="btn hide-note" data-note="n42">📄 Hide note</button><br>
+<button class="btn prev-btn" data-current="s42" data-target="s41">◀ Previous</button>
+<button class="btn next-btn" disabled style="opacity:0.5;">End</button>
+</section>
+
+<script>
+(function() {
+    // Hide all sections helper
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+
+    // Show/hide notes (with class note-text)
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const noteId = this.dataset.note;
+            if (noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const noteId = this.dataset.note;
+            if (noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    // Navigation previous/next
+    document.querySelectorAll('.prev-btn:not([disabled]), .next-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const targetId = this.dataset.target;
+            if (!targetId) return;
+            hideAllSections();
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) targetSection.style.display = 'block';
+        });
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (hamburger && sidebar) {
+        hamburger.addEventListener('click', function() {
+            sidebar.classList.toggle('open');
+        });
+        window.addEventListener('click', function(e) {
+            if (!sidebar.contains(e.target) && !hamburger.contains(e.target) && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+
+    // Build sidebar menu from sections (s1 to s42)
+    const menuList = document.getElementById('menuList');
+    if (menuList) {
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : '';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : '';
+            const listItem = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = '#' + id;
+            link.textContent = h2 + ' — ' + h3;
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                hideAllSections();
+                const target = document.getElementById(id);
+                if (target) target.style.display = 'block';
+                sidebar.classList.remove('open');
+            });
+            listItem.appendChild(link);
+            menuList.appendChild(listItem);
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

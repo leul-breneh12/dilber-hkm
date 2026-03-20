@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>History Grade 9 | DILBER ONLINE EDUCATION</title>
+    <link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #1e2a3a 0%, #0f1a24 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .hamburger {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            font-size: 28px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 1100;
+            border: 1px solid #ffb347;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .hamburger:hover {
+            background: #c97e2a;
+            transform: scale(1.02);
+            border-color: white;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -310px;
+            width: 300px;
+            height: 100%;
+            background: #1e2f3a;
+            backdrop-filter: blur(2px);
+            color: #f9f3d9;
+            transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 25px 12px 20px 12px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1050;
+            box-shadow: 6px 0 25px rgba(0,0,0,0.6);
+            border-right: 2px solid #ffb347;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffb347;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .sidebar ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .sidebar li {
+            margin: 12px 0;
+        }
+        .sidebar a {
+            color: #fff3cf;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #2c4150;
+            border-radius: 50px;
+            border-left: 4px solid #ffb347;
+            transition: 0.2s;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .sidebar a:hover {
+            background: #3e5f73;
+            padding-left: 20px;
+            border-left-color: #ffcc88;
+            color: white;
+        }
+
+        section {
+            display: none;
+            padding: 25px 18px 45px 18px;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeSlide 0.3s ease;
+        }
+        section:first-of-type {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        
+        header {
+            background: #ffb347;
+            color: #1e2a3a;
+            padding: 18px 20px;
+            border-radius: 48px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+        }
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        h3 {
+            background: #2c4150;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px black;
+        }
+        
+        .video-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        video {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            border-radius: 24px;
+            border: 3px solid #ffb347;
+            background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: block;
+        }
+        .video-placeholder {
+            width: 100%;
+            max-width: 720px;
+            background: #2c2c2c;
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 3px dashed #ffb347;
+            color: #ffb347;
+            font-size: 1rem;
+        }
+        
+        .note-text {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 20px 24px;
+            border-radius: 28px;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 800px;
+            line-height: 1.65;
+            font-size: 1rem;
+            border-left: 8px solid #ffb347;
+            color: #fef7e0;
+            box-shadow: 0 6px 14px black;
+        }
+        
+        .btn {
+            padding: 8px 22px;
+            margin: 6px 8px;
+            border: none;
+            border-radius: 40px;
+            background: #ffa559;
+            color: #1e2f1e;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background: #ffcf7a;
+            transform: scale(0.97);
+            color: black;
+        }
+        
+        .nav-group {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-nav {
+            background: #2c6e2c;
+            color: white;
+            padding: 10px 24px;
+            font-size: 1rem;
+        }
+        .btn-nav:hover {
+            background: #4cae4c;
+            color: #111;
+        }
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        @media (max-width: 650px) {
+            header h1 { font-size: 1.4rem; }
+            h3 { font-size: 1.2rem; }
+            .note-text { font-size: 0.9rem; padding: 14px; }
+            .btn { padding: 6px 16px; }
+            video { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn" title="Course menu">📘 MENU</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>📜 Grade 9 HISTORY</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ====================== UNIT 1 ====================== -->
+<section id="unit1_1"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.1 Meaning of Prehistory and History</h3><div class="video-container"><video controls src="videos/unit1_1.mp4"><source src="videos/unit1_1.mp4" type="video/mp4"></video><div class="video-placeholder" style="display:none;">🎬 Video: Prehistory vs History</div></div><p id="note1_1" class="note-text" style="display:none;"><strong>Prehistory vs History:</strong> Prehistory refers to the period before written records, studied through archaeology, fossils, and artifacts. History begins with the invention of writing (c. 3000 BCE), allowing recorded accounts of events.</p><button class="btn show-note" data-note="note1_1">📄 Show note</button><button class="btn hide-note" data-note="note1_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit9_5" disabled>◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_2">Next ➔</button></div></section>
+<section id="unit1_2"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.2 The Discipline of History</h3><div class="video-container"><video controls src="videos/unit1_2.mp4"><source src="videos/unit1_2.mp4" type="video/mp4"></video></div><p id="note1_2" class="note-text" style="display:none;"><strong>History as a discipline:</strong> History is the systematic study of past events, using critical analysis of sources to interpret cause and effect. Historians rely on evidence, context, and multiple perspectives.</p><button class="btn show-note" data-note="note1_2">📄 Show note</button><button class="btn hide-note" data-note="note1_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_3">Next ➔</button></div></section>
+<section id="unit1_3"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.2.1 The Importance of History</h3><div class="video-container"><video controls src="videos/unit1_3.mp4"><source src="videos/unit1_3.mp4" type="video/mp4"></video></div><p id="note1_3" class="note-text" style="display:none;"><strong>Why study history?</strong> History provides identity, fosters critical thinking, preserves cultural heritage, inspires citizenship, and equips us to understand present societies through their roots.</p><button class="btn show-note" data-note="note1_3">📄 Show note</button><button class="btn hide-note" data-note="note1_3">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_4">Next ➔</button></div></section>
+<section id="unit1_4"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.2.2 Historiography and Historical Interpretations</h3><div class="video-container"><video controls src="videos/unit1_4.mp4"><source src="videos/unit1_4.mp4" type="video/mp4"></video></div><p id="note1_4" class="note-text" style="display:none;"><strong>Historiography:</strong> The study of how history is written and how interpretations change over time. Historians' perspectives, available sources, and cultural contexts influence narratives.</p><button class="btn show-note" data-note="note1_4">📄 Show note</button><button class="btn hide-note" data-note="note1_4">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_5">Next ➔</button></div></section>
+<section id="unit1_5"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.2.3 Sources of History</h3><div class="video-container"><video controls src="videos/unit1_5.mp4"><source src="videos/unit1_5.mp4" type="video/mp4"></video></div><p id="note1_5" class="note-text" style="display:none;"><strong>Primary & Secondary Sources:</strong> Primary sources are original materials (letters, artifacts). Secondary sources are later analyses (books, documentaries). Both are essential for accurate historical research.</p><button class="btn show-note" data-note="note1_5">📄 Show note</button><button class="btn hide-note" data-note="note1_5">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_6">Next ➔</button></div></section>
+<section id="unit1_6"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.2.4 Dating in History</h3><div class="video-container"><video controls src="videos/unit1_6.mp4"><source src="videos/unit1_6.mp4" type="video/mp4"></video></div><p id="note1_6" class="note-text" style="display:none;"><strong>Chronology methods:</strong> Historians use BCE/CE, radiocarbon dating, dendrochronology. Accurate dating is crucial for understanding sequence and causality.</p><button class="btn show-note" data-note="note1_6">📄 Show note</button><button class="btn hide-note" data-note="note1_6">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_7">Next ➔</button></div></section>
+<section id="unit1_7"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.3 The Evolution of Human Beings</h3><div class="video-container"><video controls src="videos/unit1_7.mp4"><source src="videos/unit1_7.mp4" type="video/mp4"></video></div><p id="note1_7" class="note-text" style="display:none;"><strong>Human evolution:</strong> The process by which modern humans developed from ape‑like ancestors. Key stages: Australopithecus, Homo habilis, Homo erectus, Homo sapiens.</p><button class="btn show-note" data-note="note1_7">📄 Show note</button><button class="btn hide-note" data-note="note1_7">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_8">Next ➔</button></div></section>
+<section id="unit1_8"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.3.1 Theories of Human Evolution</h3><div class="video-container"><video controls src="videos/unit1_8.mp4"><source src="videos/unit1_8.mp4" type="video/mp4"></video></div><p id="note1_8" class="note-text" style="display:none;"><strong>Darwin & modern synthesis:</strong> Natural selection explains adaptation. "Out of Africa" theory posits modern humans originated in Africa and migrated worldwide.</p><button class="btn show-note" data-note="note1_8">📄 Show note</button><button class="btn hide-note" data-note="note1_8">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_9">Next ➔</button></div></section>
+<section id="unit1_9"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.3.2 Africa and Human Evolution</h3><div class="video-container"><video controls src="videos/unit1_9.mp4"><source src="videos/unit1_9.mp4" type="video/mp4"></video></div><p id="note1_9" class="note-text" style="display:none;"><strong>Cradle of Humankind:</strong> Africa holds oldest hominid fossils (Lucy in Ethiopia, 3.2 million years). The continent's diverse environments drove adaptation and migration.</p><button class="btn show-note" data-note="note1_9">📄 Show note</button><button class="btn hide-note" data-note="note1_9">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_8">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_10">Next ➔</button></div></section>
+<section id="unit1_10"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.4 The Stone Age</h3><div class="video-container"><video controls src="videos/unit1_10.mp4"><source src="videos/unit1_10.mp4" type="video/mp4"></video></div><p id="note1_10" class="note-text" style="display:none;"><strong>Paleolithic, Mesolithic, Neolithic:</strong> The Stone Age covers most of human prehistory. Early humans used simple stone tools, later developed agriculture, permanent settlements.</p><button class="btn show-note" data-note="note1_10">📄 Show note</button><button class="btn hide-note" data-note="note1_10">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_9">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_11">Next ➔</button></div></section>
+<section id="unit1_11"><header><h1>📜 HISTORY Grade 9</h1><h2>Unit 1: The Discipline of History and Human Evolution</h2></header><h3>1.5 The Emergence of States</h3><div class="video-container"><video controls src="videos/unit1_11.mp4"><source src="videos/unit1_11.mp4" type="video/mp4"></video></div><p id="note1_11" class="note-text" style="display:none;"><strong>From tribes to states:</strong> With agriculture, surplus led to social stratification, cities, and organized governments. Early states appeared in Mesopotamia, Egypt, Indus Valley, China.</p><button class="btn show-note" data-note="note1_11">📄 Show note</button><button class="btn hide-note" data-note="note1_11">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_10">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 2 ====================== -->
+<section id="unit2_1"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.1 Ancient Civilizations of Africa</h3><div class="video-container"><video controls src="videos/unit2_1.mp4"><source src="videos/unit2_1.mp4" type="video/mp4"></video></div><p id="note2_1" class="note-text" style="display:none;"><strong>African civilizations:</strong> Egypt, Nubia, Carthage, Axum. These civilizations developed writing, monumental architecture, complex societies, and extensive trade networks.</p><button class="btn show-note" data-note="note2_1">📄 Show note</button><button class="btn hide-note" data-note="note2_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_11">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_2">Next ➔</button></div></section>
+<section id="unit2_2"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.1.1 Ancient Egypt</h3><div class="video-container"><video controls src="videos/unit2_2.mp4"><source src="videos/unit2_2.mp4" type="video/mp4"></video></div><p id="note2_2" class="note-text" style="display:none;"><strong>Ancient Egypt:</strong> Flourished along the Nile River (c. 3100 BCE). Known for pyramids, hieroglyphics, pharaohs, and advanced medicine, mathematics, and engineering.</p><button class="btn show-note" data-note="note2_2">📄 Show note</button><button class="btn hide-note" data-note="note2_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_3">Next ➔</button></div></section>
+<section id="unit2_3"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.1.2 Nubia</h3><div class="video-container"><video controls src="videos/unit2_3.mp4"><source src="videos/unit2_3.mp4" type="video/mp4"></video></div><p id="note2_3" class="note-text" style="display:none;"><strong>Kingdom of Kush:</strong> Located south of Egypt, with capitals at Kerma, Napata, and Meroë. Known for pyramids, ironworking, and powerful queens (Kandakes).</p><button class="btn show-note" data-note="note2_3">📄 Show note</button><button class="btn hide-note" data-note="note2_3">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_4">Next ➔</button></div></section>
+<section id="unit2_4"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.2 Civilizations in Asia</h3><div class="video-container"><video controls src="videos/unit2_4.mp4"><source src="videos/unit2_4.mp4" type="video/mp4"></video></div><p id="note2_4" class="note-text" style="display:none;"><strong>Asian civilizations:</strong> Mesopotamia, Persia, India, China. These developed writing systems, codified laws, philosophy, and advanced urban centers.</p><button class="btn show-note" data-note="note2_4">📄 Show note</button><button class="btn hide-note" data-note="note2_4">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_5">Next ➔</button></div></section>
+<section id="unit2_5"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.2.1 Mesopotamia</h3><div class="video-container"><video controls src="videos/unit2_5.mp4"><source src="videos/unit2_5.mp4" type="video/mp4"></video></div><p id="note2_5" class="note-text" style="display:none;"><strong>Mesopotamia:</strong> "Land between rivers" (Tigris & Euphrates). Sumerians invented cuneiform, wheel, and city-states. Babylon gave us Hammurabi's Code.</p><button class="btn show-note" data-note="note2_5">📄 Show note</button><button class="btn hide-note" data-note="note2_5">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_6">Next ➔</button></div></section>
+<section id="unit2_6"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.2.2 Persia</h3><div class="video-container"><video controls src="videos/unit2_6.mp4"><source src="videos/unit2_6.mp4" type="video/mp4"></video></div><p id="note2_6" class="note-text" style="display:none;"><strong>Achaemenid Empire:</strong> United by Cyrus the Great, known for royal road, satrapy system, religious tolerance, and Zoroastrianism.</p><button class="btn show-note" data-note="note2_6">📄 Show note</button><button class="btn hide-note" data-note="note2_6">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_7">Next ➔</button></div></section>
+<section id="unit2_7"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.2.3 India</h3><div class="video-container"><video controls src="videos/unit2_7.mp4"><source src="videos/unit2_7.mp4" type="video/mp4"></video></div><p id="note2_7" class="note-text" style="display:none;"><strong>Indus Valley & Vedic Period:</strong> Harappa and Mohenjo-Daro had urban planning. Later, Mauryan and Gupta empires advanced mathematics, astronomy, and Hinduism/Buddhism.</p><button class="btn show-note" data-note="note2_7">📄 Show note</button><button class="btn hide-note" data-note="note2_7">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_8">Next ➔</button></div></section>
+<section id="unit2_8"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.2.4 China</h3><div class="video-container"><video controls src="videos/unit2_8.mp4"><source src="videos/unit2_8.mp4" type="video/mp4"></video></div><p id="note2_8" class="note-text" style="display:none;"><strong>Ancient China:</strong> Shang, Zhou, Qin, Han dynasties. Inventions: paper, silk, gunpowder. Confucianism and Daoism shaped philosophy and governance.</p><button class="btn show-note" data-note="note2_8">📄 Show note</button><button class="btn hide-note" data-note="note2_8">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_9">Next ➔</button></div></section>
+<section id="unit2_9"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.3 Ancient Civilization of Latin America</h3><div class="video-container"><video controls src="videos/unit2_9.mp4"><source src="videos/unit2_9.mp4" type="video/mp4"></video></div><p id="note2_9" class="note-text" style="display:none;"><strong>Pre-Columbian civilizations:</strong> Maya, Inca, Aztecs developed advanced astronomy, mathematics, and monumental architecture without contact with Old World.</p><button class="btn show-note" data-note="note2_9">📄 Show note</button><button class="btn hide-note" data-note="note2_9">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_8">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_10">Next ➔</button></div></section>
+<section id="unit2_10"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.3.1 Maya</h3><div class="video-container"><video controls src="videos/unit2_10.mp4"><source src="videos/unit2_10.mp4" type="video/mp4"></video></div><p id="note2_10" class="note-text" style="display:none;"><strong>Maya Civilization:</strong> Known for hieroglyphic writing, calendar system, pyramids, and advanced mathematics (concept of zero).</p><button class="btn show-note" data-note="note2_10">📄 Show note</button><button class="btn hide-note" data-note="note2_10">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_9">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_11">Next ➔</button></div></section>
+<section id="unit2_11"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.3.2 Inca</h3><div class="video-container"><video controls src="videos/unit2_11.mp4"><source src="videos/unit2_11.mp4" type="video/mp4"></video></div><p id="note2_11" class="note-text" style="display:none;"><strong>Inca Empire:</strong> Andean civilization with vast road network, terrace farming, quipu record-keeping, and centralized administration.</p><button class="btn show-note" data-note="note2_11">📄 Show note</button><button class="btn hide-note" data-note="note2_11">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_10">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_12">Next ➔</button></div></section>
+<section id="unit2_12"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.3.3 Aztecs</h3><div class="video-container"><video controls src="videos/unit2_12.mp4"><source src="videos/unit2_12.mp4" type="video/mp4"></video></div><p id="note2_12" class="note-text" style="display:none;"><strong>Aztec Empire:</strong> Central Mexico, capital Tenochtitlan. Known for chinampas, tribute system, and complex religious practices.</p><button class="btn show-note" data-note="note2_12">📄 Show note</button><button class="btn hide-note" data-note="note2_12">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_11">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_13">Next ➔</button></div></section>
+<section id="unit2_13"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.4 Civilizations in Europe</h3><div class="video-container"><video controls src="videos/unit2_13.mp4"><source src="videos/unit2_13.mp4" type="video/mp4"></video></div><p id="note2_13" class="note-text" style="display:none;"><strong>European civilizations:</strong> Ancient Greece and Rome shaped Western philosophy, law, democracy, engineering, and language.</p><button class="btn show-note" data-note="note2_13">📄 Show note</button><button class="btn hide-note" data-note="note2_13">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_12">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_14">Next ➔</button></div></section>
+<section id="unit2_14"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.4.1 Ancient Greek Civilization</h3><div class="video-container"><video controls src="videos/unit2_14.mp4"><source src="videos/unit2_14.mp4" type="video/mp4"></video></div><p id="note2_14" class="note-text" style="display:none;"><strong>Ancient Greece:</strong> City-states (Athens democracy, Sparta military). Philosophers: Socrates, Plato, Aristotle. Contributions: theater, Olympics, architecture.</p><button class="btn show-note" data-note="note2_14">📄 Show note</button><button class="btn hide-note" data-note="note2_14">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_13">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_15">Next ➔</button></div></section>
+<section id="unit2_15"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.4.2 Ancient Roman Civilization</h3><div class="video-container"><video controls src="videos/unit2_15.mp4"><source src="videos/unit2_15.mp4" type="video/mp4"></video></div><p id="note2_15" class="note-text" style="display:none;"><strong>Ancient Rome:</strong> Republic then Empire. Innovations: concrete, aqueducts, Roman law, Latin language. Spread Christianity and influenced Western governance.</p><button class="btn show-note" data-note="note2_15">📄 Show note</button><button class="btn hide-note" data-note="note2_15">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_14">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_16">Next ➔</button></div></section>
+<section id="unit2_16"><header><h1>🏛️ HISTORY Grade 9</h1><h2>Unit 2: Ancient World Civilizations up to c. 500 AD</h2></header><h3>2.5 Rise and spread of Christianity</h3><div class="video-container"><video controls src="videos/unit2_16.mp4"><source src="videos/unit2_16.mp4" type="video/mp4"></video></div><p id="note2_16" class="note-text" style="display:none;"><strong>Christianity:</strong> Originated in Judea with Jesus of Nazareth. Spread through Roman Empire, became state religion under Constantine, influencing medieval Europe.</p><button class="btn show-note" data-note="note2_16">📄 Show note</button><button class="btn hide-note" data-note="note2_16">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_15">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 3 ====================== -->
+<section id="unit3_1"><header><h1>🇪🇹 HISTORY Grade 9</h1><h2>Unit 3: Peoples and States in Ethiopia and the Horn to the end of 13th C.</h2></header><h3>3.1 Languages, Religions and Peoples of Ethiopia and the Horn</h3><div class="video-container"><video controls src="videos/unit3_1.mp4"><source src="videos/unit3_1.mp4" type="video/mp4"></video></div><p id="note3_1" class="note-text" style="display:none;"><strong>Ethnic & linguistic diversity:</strong> Afroasiatic (Semitic, Cushitic, Omotic) and Nilo-Saharan language families. Indigenous religions, Judaism, Christianity, Islam coexisted.</p><button class="btn show-note" data-note="note3_1">📄 Show note</button><button class="btn hide-note" data-note="note3_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_16">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_2">Next ➔</button></div></section>
+<section id="unit3_2"><header><h1>🇪🇹 HISTORY Grade 9</h1><h2>Unit 3: Peoples and States in Ethiopia and the Horn to the end of 13th C.</h2></header><h3>3.2 Pre-Aksumite States and their Geographical Setting</h3><div class="video-container"><video controls src="videos/unit3_2.mp4"><source src="videos/unit3_2.mp4" type="video/mp4"></video></div><p id="note3_2" class="note-text" style="display:none;"><strong>Dʿmt and other polities:</strong> Early states in northern Ethiopia and Eritrea (c. 1000 BCE). Developed agriculture, trade with South Arabia, and monumental architecture.</p><button class="btn show-note" data-note="note3_2">📄 Show note</button><button class="btn hide-note" data-note="note3_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_3">Next ➔</button></div></section>
+<section id="unit3_3"><header><h1>🇪🇹 HISTORY Grade 9</h1><h2>Unit 3: Peoples and States in Ethiopia and the Horn to the end of 13th C.</h2></header><h3>3.4 Aksumite Kingdom</h3><div class="video-container"><video controls src="videos/unit3_3.mp4"><source src="videos/unit3_3.mp4" type="video/mp4"></video></div><p id="note3_3" class="note-text" style="display:none;"><strong>Kingdom of Aksum:</strong> Flourished 1st–7th c. AD. Major trading empire, adopted Christianity (4th c.), developed Ge'ez script, famous obelisks.</p><button class="btn show-note" data-note="note3_3">📄 Show note</button><button class="btn hide-note" data-note="note3_3">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_4">Next ➔</button></div></section>
+<section id="unit3_4"><header><h1>🇪🇹 HISTORY Grade 9</h1><h2>Unit 3: Peoples and States in Ethiopia and the Horn to the end of 13th C.</h2></header><h3>3.5 Zagwe Dynasty</h3><div class="video-container"><video controls src="videos/unit3_4.mp4"><source src="videos/unit3_4.mp4" type="video/mp4"></video></div><p id="note3_4" class="note-text" style="display:none;"><strong>Zagwe Dynasty (c. 900–1270):</strong> Capital at Roha (Lalibela). Famous for rock-hewn churches. Ruled after Aksum's decline until Solomonic restoration.</p><button class="btn show-note" data-note="note3_4">📄 Show note</button><button class="btn hide-note" data-note="note3_4">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_5">Next ➔</button></div></section>
+<section id="unit3_5"><header><h1>🇪🇹 HISTORY Grade 9</h1><h2>Unit 3: Peoples and States in Ethiopia and the Horn to the end of 13th C.</h2></header><h3>3.6 The Sultanate of Shewa</h3><div class="video-container"><video controls src="videos/unit3_5.mp4"><source src="videos/unit3_5.mp4" type="video/mp4"></video></div><p id="note3_5" class="note-text" style="display:none;"><strong>Islamic Sultanates:</strong> Shewa and other Muslim polities emerged in eastern Ethiopia, engaged in trade and occasional conflict with Christian kingdom.</p><button class="btn show-note" data-note="note3_5">📄 Show note</button><button class="btn hide-note" data-note="note3_5">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 4 ====================== -->
+<section id="unit4_1"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.1 The Middle Ages in Europe</h3><div class="video-container"><video controls src="videos/unit4_1.mp4"><source src="videos/unit4_1.mp4" type="video/mp4"></video></div><p id="note4_1" class="note-text" style="display:none;"><strong>Medieval Europe:</strong> Period between fall of Rome (476) and Renaissance. Characterized by feudalism, manorialism, and Catholic Church dominance.</p><button class="btn show-note" data-note="note4_1">📄 Show note</button><button class="btn hide-note" data-note="note4_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_2">Next ➔</button></div></section>
+<section id="unit4_2"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.1.2 Feudal Society</h3><div class="video-container"><video controls src="videos/unit4_2.mp4"><source src="videos/unit4_2.mp4" type="video/mp4"></video></div><p id="note4_2" class="note-text" style="display:none;"><strong>Feudalism:</strong> Hierarchical system: king → nobles → knights → peasants (serfs). Based on land tenure and loyalty. Manorial system provided self-sufficiency.</p><button class="btn show-note" data-note="note4_2">📄 Show note</button><button class="btn hide-note" data-note="note4_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_3">Next ➔</button></div></section>
+<section id="unit4_3"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.1.3 Byzantine Empire</h3><div class="video-container"><video controls src="videos/unit4_3.mp4"><source src="videos/unit4_3.mp4" type="video/mp4"></video></div><p id="note4_3" class="note-text" style="display:none;"><strong>Byzantine Empire:</strong> Eastern Roman Empire, capital Constantinople. Preserved Greco-Roman culture, Orthodox Christianity, Justinian's Code.</p><button class="btn show-note" data-note="note4_3">📄 Show note</button><button class="btn hide-note" data-note="note4_3">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_4">Next ➔</button></div></section>
+<section id="unit4_4"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.2 The Middle Ages in Asia</h3><div class="video-container"><video controls src="videos/unit4_4.mp4"><source src="videos/unit4_4.mp4" type="video/mp4"></video></div><p id="note4_4" class="note-text" style="display:none;"><strong>Islamic Golden Age:</strong> Abbasid Caliphate advanced science, mathematics, medicine. Trade networks connected Africa, Asia, Europe.</p><button class="btn show-note" data-note="note4_4">📄 Show note</button><button class="btn hide-note" data-note="note4_4">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_5">Next ➔</button></div></section>
+<section id="unit4_5"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.2.1 The Rise and Expansion of Islam</h3><div class="video-container"><video controls src="videos/unit4_5.mp4"><source src="videos/unit4_5.mp4" type="video/mp4"></video></div><p id="note4_5" class="note-text" style="display:none;"><strong>Islam:</strong> Founded by Prophet Muhammad in 7th c. Arabia. Rapid expansion across Middle East, North Africa, Spain, Central Asia. Established caliphates.</p><button class="btn show-note" data-note="note4_5">📄 Show note</button><button class="btn hide-note" data-note="note4_5">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_6">Next ➔</button></div></section>
+<section id="unit4_6"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.2.2 The Expansion of the Ottoman Empire</h3><div class="video-container"><video controls src="videos/unit4_6.mp4"><source src="videos/unit4_6.mp4" type="video/mp4"></video></div><p id="note4_6" class="note-text" style="display:none;"><strong>Ottoman Empire:</strong> Founded c. 1300, conquered Constantinople (1453). Controlled SE Europe, Middle East, North Africa. Lasted until 1922.</p><button class="btn show-note" data-note="note4_6">📄 Show note</button><button class="btn hide-note" data-note="note4_6">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_7">Next ➔</button></div></section>
+<section id="unit4_7"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.3 Development of Early Capitalism</h3><div class="video-container"><video controls src="videos/unit4_7.mp4"><source src="videos/unit4_7.mp4" type="video/mp4"></video></div><p id="note4_7" class="note-text" style="display:none;"><strong>Commercial Revolution:</strong> Growth of trade, banking, joint-stock companies. Shift from feudalism to market economies, fueled by exploration and colonization.</p><button class="btn show-note" data-note="note4_7">📄 Show note</button><button class="btn hide-note" data-note="note4_7">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_8">Next ➔</button></div></section>
+<section id="unit4_8"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.4 The Age of Explorations and Discoveries</h3><div class="video-container"><video controls src="videos/unit4_8.mp4"><source src="videos/unit4_8.mp4" type="video/mp4"></video></div><p id="note4_8" class="note-text" style="display:none;"><strong>European exploration:</strong> Portuguese and Spanish voyages (Vasco da Gama, Columbus) opened sea routes to Asia, Africa, Americas. Led to colonialism.</p><button class="btn show-note" data-note="note4_8">📄 Show note</button><button class="btn hide-note" data-note="note4_8">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_9">Next ➔</button></div></section>
+<section id="unit4_9"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.5 The Renaissance</h3><div class="video-container"><video controls src="videos/unit4_9.mp4"><source src="videos/unit4_9.mp4" type="video/mp4"></video></div><p id="note4_9" class="note-text" style="display:none;"><strong>Renaissance (14th–17th c.):</strong> Cultural rebirth in Europe. Humanism, art (da Vinci, Michelangelo), science (Copernicus, Galileo). Shift from medieval to modern.</p><button class="btn show-note" data-note="note4_9">📄 Show note</button><button class="btn hide-note" data-note="note4_9">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_8">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_10">Next ➔</button></div></section>
+<section id="unit4_10"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.6 The Reformation</h3><div class="video-container"><video controls src="videos/unit4_10.mp4"><source src="videos/unit4_10.mp4" type="video/mp4"></video></div><p id="note4_10" class="note-text" style="display:none;"><strong>Protestant Reformation:</strong> Led by Martin Luther (1517), challenged Catholic Church authority. Led to religious wars, new denominations, and Counter-Reformation.</p><button class="btn show-note" data-note="note4_10">📄 Show note</button><button class="btn hide-note" data-note="note4_10">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_9">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_11">Next ➔</button></div></section>
+<section id="unit4_11"><header><h1>⚔️ HISTORY Grade 9</h1><h2>Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s</h2></header><h3>4.7 Industrial Revolution</h3><div class="video-container"><video controls src="videos/unit4_11.mp4"><source src="videos/unit4_11.mp4" type="video/mp4"></video></div><p id="note4_11" class="note-text" style="display:none;"><strong>Industrial Revolution (1760s–1840s):</strong> Shift from agrarian to industrial economies. Inventions: steam engine, textile machines. Led to urbanization, capitalism, social changes.</p><button class="btn show-note" data-note="note4_11">📄 Show note</button><button class="btn hide-note" data-note="note4_11">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_10">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 5 ====================== -->
+<section id="unit5_1"><header><h1>🌍 HISTORY Grade 9</h1><h2>Unit 5: People and States of Africa to 1500</h2></header><h3>5.1 Languages and Peoples of Africa</h3><div class="video-container"><video controls src="videos/unit5_1.mp4"><source src="videos/unit5_1.mp4" type="video/mp4"></video></div><p id="note5_1" class="note-text" style="display:none;"><strong>African language families:</strong> Afroasiatic, Niger-Congo, Nilo-Saharan, Khoisan. Diverse ethnic groups with rich oral traditions, migrations, and state formation.</p><button class="btn show-note" data-note="note5_1">📄 Show note</button><button class="btn hide-note" data-note="note5_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_11">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_2">Next ➔</button></div></section>
+<section id="unit5_2"><header><h1>🌍 HISTORY Grade 9</h1><h2>Unit 5: People and States of Africa to 1500</h2></header><h3>5.3 Spread of Islam and its Impact in West Africa</h3><div class="video-container"><video controls src="videos/unit5_2.mp4"><source src="videos/unit5_2.mp4" type="video/mp4"></video></div><p id="note5_2" class="note-text" style="display:none;"><strong>Islam in West Africa:</strong> Trans-Saharan trade brought Islam. Ghana, Mali, Songhai empires adopted Islam, blending with local traditions. Timbuktu became learning center.</p><button class="btn show-note" data-note="note5_2">📄 Show note</button><button class="btn hide-note" data-note="note5_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_3">Next ➔</button></div></section>
+<section id="unit5_3"><header><h1>🌍 HISTORY Grade 9</h1><h2>Unit 5: People and States of Africa to 1500</h2></header><h3>5.4 States in Western Africa</h3><div class="video-container"><video controls src="videos/unit5_3.mp4"><source src="videos/unit5_3.mp4" type="video/mp4"></video></div><p id="note5_3" class="note-text" style="display:none;"><strong>West African empires:</strong> Ghana (gold-salt trade), Mali (Mansa Musa), Songhai (Sunni Ali, Askia Muhammad). Advanced administration and trade networks.</p><button class="btn show-note" data-note="note5_3">📄 Show note</button><button class="btn hide-note" data-note="note5_3">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_4">Next ➔</button></div></section>
+<section id="unit5_4"><header><h1>🌍 HISTORY Grade 9</h1><h2>Unit 5: People and States of Africa to 1500</h2></header><h3>5.9 Early Contacts with the Outside World</h3><div class="video-container"><video controls src="videos/unit5_4.mp4"><source src="videos/unit5_4.mp4" type="video/mp4"></video></div><p id="note5_4" class="note-text" style="display:none;"><strong>External contacts:</strong> Trans-Saharan trade, East African coast (Swahili city-states), Indian Ocean trade. Africa connected to Arabia, India, Europe.</p><button class="btn show-note" data-note="note5_4">📄 Show note</button><button class="btn hide-note" data-note="note5_4">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 6 ====================== -->
+<section id="unit6_1"><header><h1>⛓️ HISTORY Grade 9</h1><h2>Unit 6: Africa and the Outside World 1500-1800</h2></header><h3>6.2 Slavery</h3><div class="video-container"><video controls src="videos/unit6_1.mp4"><source src="videos/unit6_1.mp4" type="video/mp4"></video></div><p id="note6_1" class="note-text" style="display:none;"><strong>Transatlantic Slave Trade:</strong> Millions of Africans forcibly transported to Americas. Devastating demographic, economic, and social impacts on African societies.</p><button class="btn show-note" data-note="note6_1">📄 Show note</button><button class="btn hide-note" data-note="note6_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_2">Next ➔</button></div></section>
+<section id="unit6_2"><header><h1>⛓️ HISTORY Grade 9</h1><h2>Unit 6: Africa and the Outside World 1500-1800</h2></header><h3>6.4 The White Settlement in South Africa</h3><div class="video-container"><video controls src="videos/unit6_2.mp4"><source src="videos/unit6_2.mp4" type="video/mp4"></video></div><p id="note6_2" class="note-text" style="display:none;"><strong>Dutch and British colonization:</strong> 1652 Dutch East India Company at Cape. Boer expansion, conflict with indigenous peoples, British takeover (1806).</p><button class="btn show-note" data-note="note6_2">📄 Show note</button><button class="btn hide-note" data-note="note6_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 7 ====================== -->
+<section id="unit7_1"><header><h1>🏰 HISTORY Grade 9</h1><h2>Unit 7: States, Principalities, Population Movements & Interactions in Ethiopia 13th to Mid-16th C.</h2></header><h3>7.1 The "Solomonic" Dynasty & the Christian Kingdom, 13th - 16th C.</h3><div class="video-container"><video controls src="videos/unit7_1.mp4"><source src="videos/unit7_1.mp4" type="video/mp4"></video></div><p id="note7_1" class="note-text" style="display:none;"><strong>Solomonic restoration (1270):</strong> Yekuno Amlak overthrew Zagwe. Expanded territory, built churches, centralized power. Emperors like Amda Seyon, Zara Yaqob.</p><button class="btn show-note" data-note="note7_1">📄 Show note</button><button class="btn hide-note" data-note="note7_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_2">Next ➔</button></div></section>
+<section id="unit7_2"><header><h1>🏰 HISTORY Grade 9</h1><h2>Unit 7: States, Principalities, Population Movements & Interactions in Ethiopia 13th to Mid-16th C.</h2></header><h3>7.6 Gadaa System of the Oromo</h3><div class="video-container"><video controls src="videos/unit7_2.mp4"><source src="videos/unit7_2.mp4" type="video/mp4"></video></div><p id="note7_2" class="note-text" style="display:none;"><strong>Gadaa:</strong> Indigenous Oromo governance system based on age sets (8-year cycles). Democratic principles, checks and balances. UNESCO Intangible Heritage.</p><button class="btn show-note" data-note="note7_2">📄 Show note</button><button class="btn hide-note" data-note="note7_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 8 ====================== -->
+<section id="unit8_1"><header><h1>👑 HISTORY Grade 9</h1><h2>Unit 8: Political, Social and Economic Processes in Ethiopia Mid-16th to Mid-19th C.</h2></header><h3>8.2 Gondarine Period</h3><div class="video-container"><video controls src="videos/unit8_1.mp4"><source src="videos/unit8_1.mp4" type="video/mp4"></video></div><p id="note8_1" class="note-text" style="display:none;"><strong>Gondar (17th–18th c.):</strong> Emperor Fasilides established capital at Gondar. Known for castles, arts, and relative stability. Decline due to regional lords.</p><button class="btn show-note" data-note="note8_1">📄 Show note</button><button class="btn hide-note" data-note="note8_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_2">Next ➔</button></div></section>
+<section id="unit8_2"><header><h1>👑 HISTORY Grade 9</h1><h2>Unit 8: Political, Social and Economic Processes in Ethiopia Mid-16th to Mid-19th C.</h2></header><h3>8.3 The Zemene-Mesafint (The Era of Warlords)</h3><div class="video-container"><video controls src="videos/unit8_2.mp4"><source src="videos/unit8_2.mp4" type="video/mp4"></video></div><p id="note8_2" class="note-text" style="display:none;"><strong>Zemene Mesafint (1769–1855):</strong> Era of princes, weak emperors controlled by regional warlords. Decentralized power, constant conflicts. Ended with Tewodros II.</p><button class="btn show-note" data-note="note8_2">📄 Show note</button><button class="btn hide-note" data-note="note8_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit9_1">Next ➔</button></div></section>
+
+<!-- ====================== UNIT 9 ====================== -->
+<section id="unit9_1"><header><h1>⚙️ HISTORY Grade 9</h1><h2>Unit 9: The Age of Revolution 1750s to 1815</h2></header><h3>9.1 Industrial Capitalism in Europe</h3><div class="video-container"><video controls src="videos/unit9_1.mp4"><source src="videos/unit9_1.mp4" type="video/mp4"></video></div><p id="note9_1" class="note-text" style="display:none;"><strong>Industrial Capitalism:</strong> Factory system, wage labor, urban growth. New social classes: bourgeoisie and proletariat. Economic inequalities sparked reform movements.</p><button class="btn show-note" data-note="note9_1">📄 Show note</button><button class="btn hide-note" data-note="note9_1">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit9_2">Next ➔</button></div></section>
+<section id="unit9_2"><header><h1>⚙️ HISTORY Grade 9</h1><h2>Unit 9: The Age of Revolution 1750s to 1815</h2></header><h3>9.2 French Revolution</h3><div class="video-container"><video controls src="videos/unit9_2.mp4"><source src="videos/unit9_2.mp4" type="video/mp4"></video></div><p id="note9_2" class="note-text" style="display:none;"><strong>French Revolution (1789–1799):</strong> Overthrew monarchy, established republic. Declared "Liberty, Equality, Fraternity." Influenced modern democracy and nationalism.</p><button class="btn show-note" data-note="note9_2">📄 Show note</button><button class="btn hide-note" data-note="note9_2">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit9_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit9_3">Next ➔</button></div></section>
+<section id="unit9_3"><header><h1>⚙️ HISTORY Grade 9</h1><h2>Unit 9: The Age of Revolution 1750s to 1815</h2></header><h3>9.3 Napoleonic Era</h3><div class="video-container"><video controls src="videos/unit9_3.mp4"><source src="videos/unit9_3.mp4" type="video/mp4"></video></div><p id="note9_3" class="note-text" style="display:none;"><strong>Napoleon Bonaparte:</strong> Military leader, Emperor of French. Spread revolutionary ideals, Napoleonic Code. Defeated at Waterloo (1815).</p><button class="btn show-note" data-note="note9_3">📄 Show note</button><button class="btn hide-note" data-note="note9_3">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit9_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit9_4">Next ➔</button></div></section>
+<section id="unit9_4"><header><h1>⚙️ HISTORY Grade 9</h1><h2>Unit 9: The Age of Revolution 1750s to 1815</h2></header><h3>9.4 American War of Independence</h3><div class="video-container"><video controls src="videos/unit9_4.mp4"><source src="videos/unit9_4.mp4" type="video/mp4"></video></div><p id="note9_4" class="note-text" style="display:none;"><strong>American Revolution (1775–1783):</strong> 13 colonies declared independence from Britain. Established constitutional republic, inspired global democratic movements.</p><button class="btn show-note" data-note="note9_4">📄 Show note</button><button class="btn hide-note" data-note="note9_4">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit9_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit9_5">Next ➔</button></div></section>
+<section id="unit9_5"><header><h1>⚙️ HISTORY Grade 9</h1><h2>Unit 9: The Age of Revolution 1750s to 1815</h2></header><h3>9.5 The Congress of Vienna</h3><div class="video-container"><video controls src="videos/unit9_5.mp4"><source src="videos/unit9_5.mp4" type="video/mp4"></video></div><p id="note9_5" class="note-text" style="display:none;"><strong>Congress of Vienna (1814–1815):</strong> Redrew European map after Napoleon. Aimed to restore balance of power, conservatism, and monarchies.</p><button class="btn show-note" data-note="note9_5">📄 Show note</button><button class="btn hide-note" data-note="note9_5">📄 Hide note</button><div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit9_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_1" disabled>🏁 Course End</button></div></section>
+
+<script>
+(function(){
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+    
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    function navHandler(e) {
+        let targetId = this.getAttribute('data-target');
+        if(!targetId || targetId === 'disabled') return;
+        let targetSection = document.getElementById(targetId);
+        if(targetSection) {
+            hideAllSections();
+            targetSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    document.querySelectorAll('.prev-btn, .next-btn').forEach(btn => {
+        btn.addEventListener('click', navHandler);
+    });
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if(hamburger && sidebar){
+        hamburger.addEventListener('click', (e) => { e.stopPropagation(); sidebar.classList.toggle('open'); });
+        document.addEventListener('click', (e) => {
+            if(sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== hamburger) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+    
+    const menuList = document.getElementById('menuList');
+    if(menuList){
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : 'Unit';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : 'Topic';
+            let shortTitle = h2.substring(0, 28) + ' — ' + h3.substring(0, 40);
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#'+id;
+            a.textContent = shortTitle;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ICT Grade 9 | DILBER ONLINE EDUCATION</title>
+    <link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0a2e5a 0%, #0a4c6e 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .hamburger {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            font-size: 28px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 1100;
+            border: 1px solid #ffaa44;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .hamburger:hover {
+            background: #1e6f5c;
+            transform: scale(1.02);
+            border-color: white;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -310px;
+            width: 300px;
+            height: 100%;
+            background: #05203b;
+            backdrop-filter: blur(2px);
+            color: #f9f3d9;
+            transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 25px 12px 20px 12px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1050;
+            box-shadow: 6px 0 25px rgba(0,0,0,0.6);
+            border-right: 2px solid #ffaa44;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffaa44;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .sidebar ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .sidebar li {
+            margin: 12px 0;
+        }
+        .sidebar a {
+            color: #fff3cf;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #0a3a5a;
+            border-radius: 50px;
+            border-left: 4px solid #ffaa44;
+            transition: 0.2s;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .sidebar a:hover {
+            background: #1e6f8a;
+            padding-left: 20px;
+            border-left-color: #ffcc66;
+            color: white;
+        }
+
+        section {
+            display: none;
+            padding: 25px 18px 45px 18px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeSlide 0.3s ease;
+        }
+        section:first-of-type {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        header {
+            background: #ffaa44;
+            color: #1e3a3a;
+            padding: 18px 20px;
+            border-radius: 48px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+        }
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        h3 {
+            background: #1e6f5c;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px black;
+        }
+
+        /* VIDEO CONTAINER - EXACTLY LIKE FIRST */
+        .video-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        /* VIDEO STYLING - EXACT MATCH TO FIRST EXAMPLE */
+        video {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            border-radius: 24px;
+            border: 3px solid #ffaa44;
+            background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: block;
+        }
+
+        .note-text {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 20px 24px;
+            border-radius: 28px;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 850px;
+            line-height: 1.65;
+            font-size: 1rem;
+            border-left: 8px solid #ffaa44;
+            color: #fef7e0;
+            box-shadow: 0 6px 14px black;
+        }
+
+        .btn {
+            padding: 8px 22px;
+            margin: 6px 8px;
+            border: none;
+            border-radius: 40px;
+            background: #ffaa44;
+            color: #1e2f2f;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background: #ffcc66;
+            transform: scale(0.97);
+            color: black;
+        }
+
+        .nav-group {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-nav {
+            background: #1e6f5c;
+            color: white;
+            padding: 10px 24px;
+            font-size: 1rem;
+        }
+        .btn-nav:hover {
+            background: #2e9a80;
+            color: #fff;
+        }
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .summary-box, .review-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 20px auto;
+            border-left: 5px solid #ffaa44;
+        }
+        .summary-box h4, .review-box h4 {
+            color: #ffaa44;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 650px) {
+            header h1 { font-size: 1.4rem; }
+            h3 { font-size: 1.2rem; }
+            .note-text { font-size: 0.9rem; padding: 14px; }
+            .btn { padding: 6px 16px; }
+            video { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn" title="Course menu">📘 MENU</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>💻 ICT Grade 9</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ====================== UNIT 1: ORGANIZATION OF FILES ====================== -->
+<section id="unit1_1">
+    <header><h1>📁 ICT Grade 9</h1><h2>Unit 1: Organization of Files</h2></header>
+    <h3>1.1 Basics of Files and Folders</h3>
+    <div class="video-container"><video controls src="videos/unit1_1.mp4"><source src="videos/unit1_1.mp4" type="video/mp4"></video></div>
+    <p id="note1_1" class="note-text" style="display:none;"><strong>📄 Files and Folders:</strong> A file is a collection of data stored on a computer (documents, images, programs). A folder (directory) is a container that holds files and other folders. Files have extensions (.txt, .jpg, .exe) indicating type. Proper organization improves efficiency.</p>
+    <button class="btn show-note" data-note="note1_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_6" disabled>◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_2">Next ➔</button></div>
+</section>
+
+<section id="unit1_2">
+    <header><h1>📁 ICT Grade 9</h1><h2>Unit 1: Organization of Files</h2></header>
+    <h3>1.2 Managing Files and Folders</h3>
+    <div class="video-container"><video controls src="videos/unit1_2.mp4"><source src="videos/unit1_2.mp4" type="video/mp4"></video></div>
+    <p id="note1_2" class="note-text" style="display:none;"><strong>🗂️ File Management:</strong> Operations include creating, renaming, moving, copying, deleting, and searching. Use File Explorer (Windows) or Finder (Mac). Best practices: use meaningful names, organize hierarchically, backup regularly.</p>
+    <button class="btn show-note" data-note="note1_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_3">Next ➔</button></div>
+</section>
+
+<section id="unit1_3">
+    <header><h1>📁 ICT Grade 9</h1><h2>Unit 1: Organization of Files</h2></header>
+    <h3>1.3 Computer Drives</h3>
+    <div class="video-container"><video controls src="videos/unit1_3.mp4"><source src="videos/unit1_3.mp4" type="video/mp4"></video></div>
+    <p id="note1_3" class="note-text" style="display:none;"><strong>💾 Drives:</strong> Storage devices: Hard Disk Drives (HDD), Solid State Drives (SSD), USB flash drives. Drives are labeled (C:, D:, etc.). Partitions divide physical drives. Cloud drives (Google Drive, OneDrive) offer remote storage.</p>
+    <button class="btn show-note" data-note="note1_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_4">Next ➔</button></div>
+</section>
+
+<section id="unit1_4">
+    <header><h1>📁 ICT Grade 9</h1><h2>Unit 1: Organization of Files</h2></header>
+    <h3>1.4 Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 1 Summary</h4><p>Files store data; folders organize them. Effective management includes naming conventions, hierarchical structure, and regular backups. Drives (local and cloud) provide storage media. Understanding file extensions and paths is essential for computer literacy.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_5">Next ➔</button></div>
+</section>
+
+<section id="unit1_5">
+    <header><h1>📁 ICT Grade 9</h1><h2>Unit 1: Organization of Files</h2></header>
+    <h3>1.5 Unit Review Exercise</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. What is the difference between a file and a folder?<br>2. List three common file extensions and their associated applications.<br>3. Explain the steps to rename a folder in Windows.<br>4. What are the advantages of cloud storage?<br>5. Why is it important to organize files systematically?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 2: COMPUTER NETWORK ====================== -->
+<section id="unit2_1">
+    <header><h1>🌐 ICT Grade 9</h1><h2>Unit 2: Computer Network</h2></header>
+    <h3>2.1 Definition of Network</h3>
+    <div class="video-container"><video controls src="videos/unit2_1.mp4"><source src="videos/unit2_1.mp4" type="video/mp4"></video></div>
+    <p id="note2_1" class="note-text" style="display:none;"><strong>🌍 Network:</strong> A computer network connects two or more devices to share resources (files, printers, internet). Networks enable communication, collaboration, and centralized management.</p>
+    <button class="btn show-note" data-note="note2_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_2">Next ➔</button></div>
+</section>
+
+<section id="unit2_2">
+    <header><h1>🌐 ICT Grade 9</h1><h2>Unit 2: Computer Network</h2></header>
+    <h3>2.2 Fundamental Elements of Network</h3>
+    <div class="video-container"><video controls src="videos/unit2_2.mp4"><source src="videos/unit2_2.mp4" type="video/mp4"></video></div>
+    <p id="note2_2" class="note-text" style="display:none;"><strong>🔧 Key Elements:</strong> Nodes (devices), transmission media (wired/wireless), network devices (router, switch, hub), protocols (TCP/IP, HTTP), and services (email, web).</p>
+    <button class="btn show-note" data-note="note2_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_3">Next ➔</button></div>
+</section>
+
+<section id="unit2_3">
+    <header><h1>🌐 ICT Grade 9</h1><h2>Unit 2: Computer Network</h2></header>
+    <h3>2.3 Types of Networks</h3>
+    <div class="video-container"><video controls src="videos/unit2_3.mp4"><source src="videos/unit2_3.mp4" type="video/mp4"></video></div>
+    <p id="note2_3" class="note-text" style="display:none;"><strong>📡 Network Types:</strong> LAN (Local Area Network - small area), WAN (Wide Area Network - large geographic), MAN (Metropolitan), PAN (Personal), WLAN (Wireless LAN). Internet is a global WAN.</p>
+    <button class="btn show-note" data-note="note2_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_4">Next ➔</button></div>
+</section>
+
+<section id="unit2_4">
+    <header><h1>🌐 ICT Grade 9</h1><h2>Unit 2: Computer Network</h2></header>
+    <h3>2.4 Advantages and Disadvantages of Network</h3>
+    <div class="video-container"><video controls src="videos/unit2_4.mp4"><source src="videos/unit2_4.mp4" type="video/mp4"></video></div>
+    <p id="note2_4" class="note-text" style="display:none;"><strong>✅ Advantages:</strong> Resource sharing, communication, central management, scalability. ❌ Disadvantages: Security risks, malware spread, cost, dependency, complexity.</p>
+    <button class="btn show-note" data-note="note2_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_5">Next ➔</button></div>
+</section>
+
+<section id="unit2_5">
+    <header><h1>🌐 ICT Grade 9</h1><h2>Unit 2: Computer Network</h2></header>
+    <h3>2.5 Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 2 Summary</h4><p>A network connects devices for resource sharing. Key elements: nodes, media, devices, protocols. Types include LAN, WAN, MAN. Benefits: collaboration, cost efficiency; drawbacks: security threats, management overhead.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_6">Next ➔</button></div>
+</section>
+
+<section id="unit2_6">
+    <header><h1>🌐 ICT Grade 9</h1><h2>Unit 2: Computer Network</h2></header>
+    <h3>2.6 Unit Review Exercise</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define computer network and give two examples.<br>2. Differentiate between LAN and WAN.<br>3. List three network devices and their functions.<br>4. What are two advantages and two disadvantages of networking?<br>5. Explain the role of protocols in networking.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 3: APPLICATION SOFTWARE ====================== -->
+<section id="unit3_1">
+    <header><h1>📱 ICT Grade 9</h1><h2>Unit 3: Application Software</h2></header>
+    <h3>3.1 Using Application Software</h3>
+    <div class="video-container"><video controls src="videos/unit3_1.mp4"><source src="videos/unit3_1.mp4" type="video/mp4"></video></div>
+    <p id="note3_1" class="note-text" style="display:none;"><strong>💻 Application Software:</strong> Programs designed for end-users: word processors, spreadsheets, browsers, media players. Types: productivity, business, educational, entertainment.</p>
+    <button class="btn show-note" data-note="note3_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_2">Next ➔</button></div>
+</section>
+
+<section id="unit3_2">
+    <header><h1>📱 ICT Grade 9</h1><h2>Unit 3: Application Software</h2></header>
+    <h3>3.2 Word Processing</h3>
+    <div class="video-container"><video controls src="videos/unit3_2.mp4"><source src="videos/unit3_2.mp4" type="video/mp4"></video></div>
+    <p id="note3_2" class="note-text" style="display:none;"><strong>📝 Word Processing:</strong> Create, edit, format text documents. Features: fonts, styles, tables, images, spell check, mail merge. Popular: MS Word, Google Docs, LibreOffice Writer.</p>
+    <button class="btn show-note" data-note="note3_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_3">Next ➔</button></div>
+</section>
+
+<section id="unit3_3">
+    <header><h1>📱 ICT Grade 9</h1><h2>Unit 3: Application Software</h2></header>
+    <h3>3.3 Manipulating Data in Spreadsheet</h3>
+    <div class="video-container"><video controls src="videos/unit3_3.mp4"><source src="videos/unit3_3.mp4" type="video/mp4"></video></div>
+    <p id="note3_3" class="note-text" style="display:none;"><strong>📊 Spreadsheets:</strong> Organize data in rows/columns. Functions: SUM, AVERAGE, IF, VLOOKUP. Create charts, pivot tables. Used for budgeting, analysis, tracking. Popular: Excel, Google Sheets.</p>
+    <button class="btn show-note" data-note="note3_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_4">Next ➔</button></div>
+</section>
+
+<section id="unit3_4">
+    <header><h1>📱 ICT Grade 9</h1><h2>Unit 3: Application Software</h2></header>
+    <h3>3.4 Creating Presentation</h3>
+    <div class="video-container"><video controls src="videos/unit3_4.mp4"><source src="videos/unit3_4.mp4" type="video/mp4"></video></div>
+    <p id="note3_4" class="note-text" style="display:none;"><strong>🎤 Presentations:</strong> Slide-based software for visual communication. Features: themes, transitions, animations, multimedia embedding. Best practices: clear structure, minimal text, engaging visuals. Tools: PowerPoint, Google Slides, Prezi.</p>
+    <button class="btn show-note" data-note="note3_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_5">Next ➔</button></div>
+</section>
+
+<section id="unit3_5">
+    <header><h1>📱 ICT Grade 9</h1><h2>Unit 3: Application Software</h2></header>
+    <h3>3.5 Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 3 Summary</h4><p>Application software enables specific tasks: word processing, spreadsheets, presentations. Word processors handle text; spreadsheets manage numeric data; presentation tools create visual aids. Mastery of these boosts productivity.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_6">Next ➔</button></div>
+</section>
+
+<section id="unit3_6">
+    <header><h1>📱 ICT Grade 9</h1><h2>Unit 3: Application Software</h2></header>
+    <h3>3.6 Unit Review Exercise</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. List three examples of application software.<br>2. What are the main features of a word processor?<br>3. Write a formula to calculate the average of cells A1 to A10.<br>4. How can you add animations to a PowerPoint slide?<br>5. Explain the difference between system software and application software.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 4: IMAGE PROCESSING AND MULTIMEDIA ====================== -->
+<section id="unit4_1">
+    <header><h1>🖼️ ICT Grade 9</h1><h2>Unit 4: Image Processing and Multimedia</h2></header>
+    <h3>4.1 Image</h3>
+    <div class="video-container"><video controls src="videos/unit4_1.mp4"><source src="videos/unit4_1.mp4" type="video/mp4"></video></div>
+    <p id="note4_1" class="note-text" style="display:none;"><strong>🖼️ Digital Images:</strong> Raster (pixel-based: JPG, PNG) and Vector (mathematical: SVG, AI). Resolution (DPI/PPI) affects quality. Common formats: JPEG (photos), PNG (transparency), GIF (animation).</p>
+    <button class="btn show-note" data-note="note4_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_2">Next ➔</button></div>
+</section>
+
+<section id="unit4_2">
+    <header><h1>🖼️ ICT Grade 9</h1><h2>Unit 4: Image Processing and Multimedia</h2></header>
+    <h3>4.2 Multimedia Production Planning Strategies</h3>
+    <div class="video-container"><video controls src="videos/unit4_2.mp4"><source src="videos/unit4_2.mp4" type="video/mp4"></video></div>
+    <p id="note4_2" class="note-text" style="display:none;"><strong>📋 Multimedia Production:</strong> Steps: define goals, audience analysis, storyboard, gather assets (text, audio, video, images), production, testing, distribution. Use project management tools for efficiency.</p>
+    <button class="btn show-note" data-note="note4_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_3">Next ➔</button></div>
+</section>
+
+<section id="unit4_3">
+    <header><h1>🖼️ ICT Grade 9</h1><h2>Unit 4: Image Processing and Multimedia</h2></header>
+    <h3>4.3 Using Image Processing Software</h3>
+    <div class="video-container"><video controls src="videos/unit4_3.mp4"><source src="videos/unit4_3.mp4" type="video/mp4"></video></div>
+    <p id="note4_3" class="note-text" style="display:none;"><strong>🎨 Image Editing Tools:</strong> Software: Adobe Photoshop, GIMP (free), Canva. Operations: crop, resize, color correction, filters, layers, retouching. Essential for graphic design and photography.</p>
+    <button class="btn show-note" data-note="note4_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_4">Next ➔</button></div>
+</section>
+
+<section id="unit4_4">
+    <header><h1>🖼️ ICT Grade 9</h1><h2>Unit 4: Image Processing and Multimedia</h2></header>
+    <h3>4.4 Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 4 Summary</h4><p>Images are raster or vector. Multimedia production involves planning, storyboarding, and asset integration. Image processing software enables editing, enhancement, and creative design. Mastery supports digital content creation.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_5">Next ➔</button></div>
+</section>
+
+<section id="unit4_5">
+    <header><h1>🖼️ ICT Grade 9</h1><h2>Unit 4: Image Processing and Multimedia</h2></header>
+    <h3>4.5 Unit Review Exercise</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Differentiate between raster and vector graphics.<br>2. List three common image file formats and their uses.<br>3. What is storyboarding in multimedia production?<br>4. Name two image processing software and one feature of each.<br>5. Why is resolution important in digital images?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 5: INFORMATION AND COMPUTER SECURITY ====================== -->
+<section id="unit5_1">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.1 Definition of Security</h3>
+    <div class="video-container"><video controls src="videos/unit5_1.mp4"><source src="videos/unit5_1.mp4" type="video/mp4"></video></div>
+    <p id="note5_1" class="note-text" style="display:none;"><strong>🛡️ Computer Security:</strong> Protection of information systems from theft, damage, or unauthorized access. Goals: Confidentiality, Integrity, Availability (CIA triad).</p>
+    <button class="btn show-note" data-note="note5_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_2">Next ➔</button></div>
+</section>
+
+<section id="unit5_2">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.2 Principles of Computer Security</h3>
+    <div class="video-container"><video controls src="videos/unit5_2.mp4"><source src="videos/unit5_2.mp4" type="video/mp4"></video></div>
+    <p id="note5_2" class="note-text" style="display:none;"><strong>🔐 Key Principles:</strong> Authentication (verify identity), Authorization (access rights), Non-repudiation (proof of action), Auditing (tracking), and layered defense (defense in depth).</p>
+    <button class="btn show-note" data-note="note5_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_3">Next ➔</button></div>
+</section>
+
+<section id="unit5_3">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.3 Computer Security Threats</h3>
+    <div class="video-container"><video controls src="videos/unit5_3.mp4"><source src="videos/unit5_3.mp4" type="video/mp4"></video></div>
+    <p id="note5_3" class="note-text" style="display:none;"><strong>⚠️ Threats:</strong> Malware (viruses, worms, trojans), phishing, social engineering, ransomware, DoS attacks, insider threats, physical theft.</p>
+    <button class="btn show-note" data-note="note5_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_4">Next ➔</button></div>
+</section>
+
+<section id="unit5_4">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.4 Potential Losses Due to Security Attacks</h3>
+    <div class="video-container"><video controls src="videos/unit5_4.mp4"><source src="videos/unit5_4.mp4" type="video/mp4"></video></div>
+    <p id="note5_4" class="note-text" style="display:none;"><strong>💸 Impacts:</strong> Financial loss, data breach, identity theft, business disruption, legal penalties, reputational damage, loss of customer trust.</p>
+    <button class="btn show-note" data-note="note5_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_5">Next ➔</button></div>
+</section>
+
+<section id="unit5_5">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.5 How to Secure yourself and your Computer Systems</h3>
+    <div class="video-container"><video controls src="videos/unit5_5.mp4"><source src="videos/unit5_5.mp4" type="video/mp4"></video></div>
+    <p id="note5_5" class="note-text" style="display:none;"><strong>🛡️ Best Practices:</strong> Use strong passwords, enable 2FA, keep software updated, install antivirus, backup data, avoid phishing links, use firewalls, educate users.</p>
+    <button class="btn show-note" data-note="note5_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_6">Next ➔</button></div>
+</section>
+
+<section id="unit5_6">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.6 Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 5 Summary</h4><p>Computer security ensures CIA triad. Threats include malware, phishing, hacking. Consequences: financial, data loss, reputation. Protection: strong authentication, updates, antivirus, backups, user awareness.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_7">Next ➔</button></div>
+</section>
+
+<section id="unit5_7">
+    <header><h1>🔒 ICT Grade 9</h1><h2>Unit 5: Information and Computer Security</h2></header>
+    <h3>5.7 Unit Review Exercise</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Explain the CIA triad in computer security.<br>2. List three common security threats and describe them.<br>3. What are two potential losses from a ransomware attack?<br>4. How can you create a strong password?<br>5. Why is it important to regularly update software?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 6: FUNDAMENTALS OF PROGRAMMING ====================== -->
+<section id="unit6_1">
+    <header><h1>💻 ICT Grade 9</h1><h2>Unit 6: Fundamentals of Programming</h2></header>
+    <h3>6.1 Defining a Problem and Computational Problem</h3>
+    <div class="video-container"><video controls src="videos/unit6_1.mp4"><source src="videos/unit6_1.mp4" type="video/mp4"></video></div>
+    <p id="note6_1" class="note-text" style="display:none;"><strong>🧩 Problem Definition:</strong> Clearly state the problem, identify inputs/outputs, constraints, and requirements. Computational problem: one solvable by algorithms using computers.</p>
+    <button class="btn show-note" data-note="note6_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_2">Next ➔</button></div>
+</section>
+
+<section id="unit6_2">
+    <header><h1>💻 ICT Grade 9</h1><h2>Unit 6: Fundamentals of Programming</h2></header>
+    <h3>6.2 Steps in Problem Solving</h3>
+    <div class="video-container"><video controls src="videos/unit6_2.mp4"><source src="videos/unit6_2.mp4" type="video/mp4"></video></div>
+    <p id="note6_2" class="note-text" style="display:none;"><strong>📝 Problem Solving Process:</strong> 1. Analyze problem, 2. Design solution (algorithm), 3. Write code, 4. Test/debug, 5. Maintain/update. Iterative refinement improves solutions.</p>
+    <button class="btn show-note" data-note="note6_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_3">Next ➔</button></div>
+</section>
+
+<section id="unit6_3">
+    <header><h1>💻 ICT Grade 9</h1><h2>Unit 6: Fundamentals of Programming</h2></header>
+    <h3>6.3 Working with Flowcharts and Block Programming</h3>
+    <div class="video-container"><video controls src="videos/unit6_3.mp4"><source src="videos/unit6_3.mp4" type="video/mp4"></video></div>
+    <p id="note6_3" class="note-text" style="display:none;"><strong>📊 Flowcharts:</strong> Visual representation of algorithm using symbols (oval: start/end, parallelogram: input/output, diamond: decision, rectangle: process). Block programming (Scratch, Blockly) uses drag-and-drop for logic.</p>
+    <button class="btn show-note" data-note="note6_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_4">Next ➔</button></div>
+</section>
+
+<section id="unit6_4">
+    <header><h1>💻 ICT Grade 9</h1><h2>Unit 6: Fundamentals of Programming</h2></header>
+    <h3>6.4 Problem Solving Approaches</h3>
+    <div class="video-container"><video controls src="videos/unit6_4.mp4"><source src="videos/unit6_4.mp4" type="video/mp4"></video></div>
+    <p id="note6_4" class="note-text" style="display:none;"><strong>🧠 Approaches:</strong> Algorithmic thinking, decomposition (break into smaller parts), pattern recognition, abstraction, stepwise refinement. Common methods: divide & conquer, recursion, iteration.</p>
+    <button class="btn show-note" data-note="note6_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_5">Next ➔</button></div>
+</section>
+
+<section id="unit6_5">
+    <header><h1>💻 ICT Grade 9</h1><h2>Unit 6: Fundamentals of Programming</h2></header>
+    <h3>6.5 Unit Summary</h3>
+    <div class="summary-box"><h4>📌 Unit 6 Summary</h4><p>Programming fundamentals: define problem, apply problem-solving steps, use flowcharts and block programming, apply computational thinking. Key concepts: algorithms, decomposition, iteration, visual programming tools.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_6">Next ➔</button></div>
+</section>
+
+<section id="unit6_6">
+    <header><h1>💻 ICT Grade 9</h1><h2>Unit 6: Fundamentals of Programming</h2></header>
+    <h3>6.6 Unit Review Exercise</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. What is a computational problem?<br>2. List the five steps in problem solving.<br>3. Draw a flowchart symbol for decision and process.<br>4. Explain decomposition in problem solving.<br>5. What is block programming? Give an example platform.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_1" disabled>🏁 Course Complete</button></div>
+</section>
+
+<script>
+(function(){
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+    
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    function navHandler(e) {
+        let targetId = this.getAttribute('data-target');
+        if(!targetId || targetId === 'disabled') return;
+        let targetSection = document.getElementById(targetId);
+        if(targetSection) {
+            hideAllSections();
+            targetSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    document.querySelectorAll('.prev-btn, .next-btn').forEach(btn => {
+        btn.addEventListener('click', navHandler);
+    });
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if(hamburger && sidebar){
+        hamburger.addEventListener('click', (e) => { e.stopPropagation(); sidebar.classList.toggle('open'); });
+        document.addEventListener('click', (e) => {
+            if(sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== hamburger) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+    
+    const menuList = document.getElementById('menuList');
+    if(menuList){
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : 'Unit';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : 'Topic';
+            let shortTitle = h2.substring(0, 28) + ' — ' + h3.substring(0, 40);
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#'+id;
+            a.textContent = shortTitle;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+</body>
+</html>

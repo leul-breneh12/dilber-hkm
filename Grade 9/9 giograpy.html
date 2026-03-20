@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Geography Grade 9 | DILBER ONLINE EDUCATION</title>
+    <link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0f3b0f 0%, #1a5a1a 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* hamburger button */
+        .hamburger {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            font-size: 28px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 1100;
+            border: 1px solid #ffd966;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .hamburger:hover {
+            background: #2c7a2c;
+            transform: scale(1.02);
+            border-color: white;
+        }
+
+        /* sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -310px;
+            width: 300px;
+            height: 100%;
+            background: #0a2f0a;
+            backdrop-filter: blur(2px);
+            color: #f9f3d9;
+            transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 25px 12px 20px 12px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1050;
+            box-shadow: 6px 0 25px rgba(0,0,0,0.6);
+            border-right: 2px solid #d4af37;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffc107;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .sidebar ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .sidebar li {
+            margin: 12px 0;
+        }
+        .sidebar a {
+            color: #fff3cf;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #1f4d1f;
+            border-radius: 50px;
+            border-left: 4px solid #f5b042;
+            transition: 0.2s;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .sidebar a:hover {
+            background: #2f6a2f;
+            padding-left: 20px;
+            border-left-color: #ffdd88;
+            color: white;
+        }
+
+        /* sections */
+        section {
+            display: none;
+            padding: 25px 18px 45px 18px;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeSlide 0.3s ease;
+        }
+        section:first-of-type {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        
+        /* header styling */
+        header {
+            background: #e9b741;
+            color: #1e3a1e;
+            padding: 18px 20px;
+            border-radius: 48px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+        }
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        /* topic title styling */
+        h3 {
+            background: #2b572b;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px black;
+        }
+        
+        /* VIDEO SIZE FIXED - consistent width and responsive */
+        .video-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        video {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            border-radius: 24px;
+            border: 3px solid #ffda88;
+            background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: block;
+        }
+        /* ensure all video elements have same sizing */
+        section video {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            border-radius: 24px;
+            border: 3px solid #ffda88;
+            background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .video-placeholder {
+            width: 100%;
+            max-width: 720px;
+            background: #2c2c2c;
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 3px dashed #ffda88;
+            color: #ffda88;
+            font-size: 1rem;
+        }
+        
+        /* note text styling */
+        .note-text {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 20px 24px;
+            border-radius: 28px;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 800px;
+            line-height: 1.65;
+            font-size: 1rem;
+            border-left: 8px solid #f5b042;
+            color: #fef7e0;
+            box-shadow: 0 6px 14px black;
+        }
+        
+        /* buttons */
+        .btn {
+            padding: 8px 22px;
+            margin: 6px 8px;
+            border: none;
+            border-radius: 40px;
+            background: #ffa559;
+            color: #1e2f1e;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background: #ffcf7a;
+            transform: scale(0.97);
+            color: black;
+        }
+        
+        .nav-group {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-nav {
+            background: #2c6e2c;
+            color: white;
+            padding: 10px 24px;
+            font-size: 1rem;
+        }
+        .btn-nav:hover {
+            background: #4cae4c;
+            color: #111;
+        }
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        @media (max-width: 650px) {
+            header h1 { font-size: 1.4rem; }
+            h3 { font-size: 1.2rem; }
+            .note-text { font-size: 0.9rem; padding: 14px; }
+            .btn { padding: 6px 16px; }
+            video { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn" title="Course menu">TOPIC</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>🌍 Grade 9 GEOGRAPHY</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ====================== UNIT 1 ====================== -->
+<section id="unit1_1">
+    <header><h1>📍 GEOGRAPHY Grade 9</h1><h2>Unit 1: Geographical History & Topography of Ethiopia</h2></header>
+    <h3>1.1 Geography: meaning, scope & branches</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/s1.mp4"><source src="perfect GEOGRAPHY/s1.mp4" type="video/mp4"></video></div>
+    <p id="note1_1" class="note-text" style="display:none;"><strong>📖 Definition & Scope:</strong> Geography is the study of Earth's landscapes, environments, and the relationships between people and their surroundings. It bridges natural and social sciences. Branches: Physical Geography (landforms, climate, vegetation) and Human Geography (population, economy, culture). In Ethiopia, geography helps understand diverse topography from the Ras Dashen highlands to the Danakil depression.</p>
+    <button class="btn show-note" data-note="note1_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_5" disabled>◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_2">Next ➔</button></div>
+</section>
+
+<section id="unit1_2">
+    <header><h1>📍 GEOGRAPHY Grade 9</h1><h2>Unit 1: Geographical History & Topography of Ethiopia</h2></header>
+    <h3>1.2 Location, size & shape of Ethiopia</h3>
+    <div class="video-container"><video controls src="video2.mp4"><source src="video2.mp4" type="video/mp4"></video></div>
+    <p id="note1_2" class="note-text" style="display:none;"><strong>📍 Absolute location:</strong> Ethiopia lies between 3°N and 15°N latitude, 33°E and 48°E longitude. Area ≈ 1.1 million km² – one of Africa's largest countries. Its shape influences climate diversity: highlands, rift valley, lowlands. Borders 6 countries: Eritrea, Djibouti, Somalia, Kenya, South Sudan, Sudan.</p>
+    <button class="btn show-note" data-note="note1_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_3">Next ➔</button></div>
+</section>
+
+<section id="unit1_3">
+    <header><h1>📍 GEOGRAPHY Grade 9</h1><h2>Unit 1: Geographical History & Topography of Ethiopia</h2></header>
+    <h3>1.3 Geological History & Relief</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/s3.mp4"><source src="perfect GEOGRAPHY/s3.mp4" type="video/mp4"></video></div>
+    <p id="note1_3" class="note-text" style="display:none;"><strong>⛰️ Ethiopian highlands:</strong> Formed by volcanic activity & uplifting. The Great Rift Valley splits the plateau. Ras Dashen (4,550m) highest peak. Three major physiographic regions: Western Highlands, South-Eastern Highlands, and Lowlands. Rich in volcanic soils.</p>
+    <button class="btn show-note" data-note="note1_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 2 ====================== -->
+<section id="unit2_1">
+    <header><h1>🌦️ GEOGRAPHY Grade 9</h1><h2>Unit 2: Climate of Ethiopia</h2></header>
+    <h3>2.1 Weather & Climate meaning</h3>
+    <div class="video-container"><video controls src="video7.mp4"><source src="video7.mp4" type="video/mp4"></video></div>
+    <p id="note2_1" class="note-text" style="display:none;"><strong>🌡️ Weather vs Climate:</strong> Weather = short-term atmospheric conditions (daily). Climate = long-term average weather patterns (≥30 years). Ethiopia has three climatic zones: Dega (cool highlands), Woina Dega (temperate), Kolla (hot lowlands). Influenced by ITCZ and altitude.</p>
+    <button class="btn show-note" data-note="note2_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_2">Next ➔</button></div>
+</section>
+
+<section id="unit2_2">
+    <header><h1>🌦️ GEOGRAPHY Grade 9</h1><h2>Unit 2: Climate of Ethiopia</h2></header>
+    <h3>2.2 Elements of weather & climate</h3>
+    <div class="video-container"><video controls src="video8.mp4"><source src="video8.mp4" type="video/mp4"></video></div>
+    <p id="note2_2" class="note-text" style="display:none;"><strong>🌡️ Key elements:</strong> Temperature, precipitation, humidity, wind, pressure, sunshine. In Ethiopia, rainfall varies: summer monsoon (kiremt) dominates most areas. Bega (dry) and Belg (spring) rains. Altitude causes large temperature contrasts.</p>
+    <button class="btn show-note" data-note="note2_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_3">Next ➔</button></div>
+</section>
+
+<section id="unit2_3">
+    <header><h1>🌦️ GEOGRAPHY Grade 9</h1><h2>Unit 2: Climate of Ethiopia</h2></header>
+    <h3>2.3 Controls of weather & climate</h3>
+    <div class="video-container"><video controls src="video9.mp4"><source src="video9.mp4" type="video/mp4"></video></div>
+    <p id="note2_3" class="note-text" style="display:none;"><strong>🌍 Controls:</strong> Latitude, altitude, distance from sea, ocean currents, pressure belts, wind systems. Ethiopia's tropical location + high altitude produces moderate temps. Rift valley influences local wind patterns.</p>
+    <button class="btn show-note" data-note="note2_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_4">Next ➔</button></div>
+</section>
+
+<section id="unit2_4">
+    <header><h1>🌦️ GEOGRAPHY Grade 9</h1><h2>Unit 2: Climate of Ethiopia</h2></header>
+    <h3>2.4 Climatic regions & seasonal variation</h3>
+    <div class="video-container"><video controls src="video10.mp4"><source src="video10.mp4" type="video/mp4"></video></div>
+    <p id="note2_4" class="note-text" style="display:none;"><strong>☀️ Five climatic zones:</strong> Wurch (afro-alpine), Dega (humid cold), Woina Dega (sub-humid), Kolla (semi-arid), Bereha (arid). Main seasons: Kiremt (June–Sept heavy rain), Belg (Feb–May small rains), Bega (Oct–Jan dry).</p>
+    <button class="btn show-note" data-note="note2_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 3 ====================== -->
+<section id="unit3_1">
+    <header><h1>🏞️ GEOGRAPHY Grade 9</h1><h2>Unit 3: Natural Resource Base of Ethiopia</h2></header>
+    <h3>3.1 Meaning of natural resource</h3>
+    <div class="video-container"><video controls src="video14.mp4"><source src="video14.mp4" type="video/mp4"></video></div>
+    <p id="note3_1" class="note-text" style="display:none;"><strong>🌿 Natural resources:</strong> Materials from nature used by humans: renewable (forests, water, soil) and non-renewable (minerals, fossil fuels). Ethiopia is rich in water resources, arable land, gold, tantalum, and geothermal potential.</p>
+    <button class="btn show-note" data-note="note3_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_2">Next ➔</button></div>
+</section>
+
+<section id="unit3_2">
+    <header><h1>🏞️ GEOGRAPHY Grade 9</h1><h2>Unit 3: Natural Resource Base of Ethiopia</h2></header>
+    <h3>3.2 Drainage systems of Ethiopia</h3>
+    <div class="video-container"><video controls src="video15.mp4"><source src="video15.mp4" type="video/mp4"></video></div>
+    <p id="note3_2" class="note-text" style="display:none;"><strong>💧 Four major basins:</strong> Nile (Abbay, Tekeze, Baro), Awash (internal), Rift Valley Lakes, Omo-Gibe (southwest), and Wabi Shebelle (southeast). Ethiopia is the "water tower of Africa".</p>
+    <button class="btn show-note" data-note="note3_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_3">Next ➔</button></div>
+</section>
+
+<section id="unit3_3">
+    <header><h1>🏞️ GEOGRAPHY Grade 9</h1><h2>Unit 3: Natural Resource Base of Ethiopia</h2></header>
+    <h3>3.3 Water resources & potential</h3>
+    <div class="video-container"><video controls src="video16.mp4"><source src="video16.mp4" type="video/mp4"></video></div>
+    <p id="note3_3" class="note-text" style="display:none;"><strong>💦 Groundwater & surface:</strong> 12 river basins, 20+ lakes. Annual surface runoff ~122 BCM. Irrigation, hydropower (GERD) and drinking water potential. However, uneven distribution and climate change affect availability.</p>
+    <button class="btn show-note" data-note="note3_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_4">Next ➔</button></div>
+</section>
+
+<section id="unit3_4">
+    <header><h1>🏞️ GEOGRAPHY Grade 9</h1><h2>Unit 3: Natural Resource Base of Ethiopia</h2></header>
+    <h3>3.4 Major soil types of Ethiopia</h3>
+    <div class="video-container"><video controls src="video17.mp4"><source src="video17.mp4" type="video/mp4"></video></div>
+    <p id="note3_4" class="note-text" style="display:none;"><strong>🌾 Soil groups:</strong> Nitosols (highlands, fertile), Vertisols (clay-rich, central), Cambisols, Lithosols (mountainous). Soil erosion is a major challenge due to deforestation and overgrazing; conservation efforts vital.</p>
+    <button class="btn show-note" data-note="note3_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_5">Next ➔</button></div>
+</section>
+
+<section id="unit3_5">
+    <header><h1>🏞️ GEOGRAPHY Grade 9</h1><h2>Unit 3: Natural Resource Base of Ethiopia</h2></header>
+    <h3>3.5 Mineral resources & distribution</h3>
+    <div class="video-container"><video controls src="video18.mp4"><source src="video18.mp4" type="video/mp4"></video></div>
+    <p id="note3_5" class="note-text" style="display:none;"><strong>⛏️ Minerals:</strong> Gold (Adola, Tulu Kapi), tantalum (Kenticha), potash, limestone, marble, coal, and gemstones. Mining contributes to export revenue, but artisanal mining dominates. Sustainable management crucial.</p>
+    <button class="btn show-note" data-note="note3_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 4 ====================== -->
+<section id="unit4_1">
+    <header><h1>👥 GEOGRAPHY Grade 9</h1><h2>Unit 4: Population & Demographic Characteristics of Ethiopia</h2></header>
+    <h3>4.1 Concept of human population</h3>
+    <div class="video-container"><video controls src="video21.mp4"><source src="video21.mp4" type="video/mp4"></video></div>
+    <p id="note4_1" class="note-text" style="display:none;"><strong>👨‍👩‍👧‍👦 Demography:</strong> Study of population size, structure, distribution. Ethiopia's population ~120 million (2023 est.), 2nd in Africa. High growth rate (~2.6%) due to high fertility, declining mortality.</p>
+    <button class="btn show-note" data-note="note4_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_2">Next ➔</button></div>
+</section>
+
+<section id="unit4_2">
+    <header><h1>👥 GEOGRAPHY Grade 9</h1><h2>Unit 4: Population & Demographic Characteristics</h2></header>
+    <h3>4.2 Trends of population growth</h3>
+    <div class="video-container"><video controls src="video22.mp4"><source src="video22.mp4" type="video/mp4"></video></div>
+    <p id="note4_2" class="note-text" style="display:none;"><strong>📈 Historical trends:</strong> Rapid growth since 1950s. Population pyramid shows young age structure – high dependency ratio. Urbanization increasing: Addis Ababa, Dire Dawa, etc. Policies focus on family planning.</p>
+    <button class="btn show-note" data-note="note4_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_3">Next ➔</button></div>
+</section>
+
+<section id="unit4_3">
+    <header><h1>👥 GEOGRAPHY Grade 9</h1><h2>Unit 4: Population & Demographics</h2></header>
+    <h3>4.3 Population composition</h3>
+    <div class="video-container"><video controls src="video23.mp4"><source src="video23.mp4" type="video/mp4"></video></div>
+    <p id="note4_3" class="note-text" style="display:none;"><strong>👥 Age-sex structure:</strong> Broad base, shrinking apex. Sex ratio slightly more females. Ethnic composition: Oromo, Amhara, Tigray, Somali, Sidama, etc. Diverse linguistic groups (Afroasiatic, Nilo-Saharan).</p>
+    <button class="btn show-note" data-note="note4_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_4">Next ➔</button></div>
+</section>
+
+<section id="unit4_4">
+    <header><h1>👥 GEOGRAPHY Grade 9</h1><h2>Unit 4: Population & Demographics</h2></header>
+    <h3>4.4 Population distribution</h3>
+    <div class="video-container"><video controls src="video24.mp4"><source src="video24.mp4" type="video/mp4"></video></div>
+    <p id="note4_4" class="note-text" style="display:none;"><strong>🗺️ Density patterns:</strong> Dense in highlands (Addis, Gondar, Jimma), sparse in lowlands (Afar, Somali). Pull factors: fertile land, water, employment. Rural-urban migration reshaping cities.</p>
+    <button class="btn show-note" data-note="note4_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 5 ====================== -->
+<section id="unit5_1">
+    <header><h1>💰 GEOGRAPHY Grade 9</h1><h2>Unit 5: Major Economic & Cultural Activities in Ethiopia</h2></header>
+    <h3>5.1 Major economic activities</h3>
+    <div class="video-container"><video controls src="video32.mp4"><source src="video32.mp4" type="video/mp4"></video></div>
+    <p id="note5_1" class="note-text" style="display:none;"><strong>🏦 Sectors:</strong> Agriculture (30% GDP, 70% employment), Industry (manufacturing, construction), Services (tourism, banking). Coffee, oilseeds, livestock top exports.</p>
+    <button class="btn show-note" data-note="note5_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_2">Next ➔</button></div>
+</section>
+
+<section id="unit5_2">
+    <header><h1>💰 GEOGRAPHY Grade 9</h1><h2>Unit 5: Economic & Cultural Activities</h2></header>
+    <h3>5.2 Subsistence & cash crops</h3>
+    <div class="video-container"><video controls src="video33.mp4"><source src="video33.mp4" type="video/mp4"></video></div>
+    <p id="note5_2" class="note-text" style="display:none;"><strong>🌾 Crops:</strong> Subsistence: teff, maize, wheat, barley. Cash crops: coffee (origin), sesame, chat, cut flowers. Coffee provides 25% export earnings. Challenges: climate variability, low tech.</p>
+    <button class="btn show-note" data-note="note5_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_3">Next ➔</button></div>
+</section>
+
+<section id="unit5_3">
+    <header><h1>💰 GEOGRAPHY Grade 9</h1><h2>Unit 5: Economic & Cultural Activities</h2></header>
+    <h3>5.3 Trade & transport in Ethiopia</h3>
+    <div class="video-container"><video controls src="video34.mp4"><source src="video34.mp4" type="video/mp4"></video></div>
+    <p id="note5_3" class="note-text" style="display:none;"><strong>🚚 Transport:</strong> Road (primary), Ethio-Djibouti railway, air (Ethiopian Airlines). Landlocked country depends on Djibouti port. Domestic trade: grain, livestock, manufactured goods.</p>
+    <button class="btn show-note" data-note="note5_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_4">Next ➔</button></div>
+</section>
+
+<section id="unit5_4">
+    <header><h1>💰 GEOGRAPHY Grade 9</h1><h2>Unit 5: Economic & Cultural Activities</h2></header>
+    <h3>5.4 Road safety & cultural tourism</h3>
+    <div class="video-container"><video controls src="video35.mp4"><source src="video35.mp4" type="video/mp4"></video></div>
+    <p id="note5_4" class="note-text" style="display:none;"><strong>🚦 Road safety:</strong> Major concern due to rapid motorization. UNESCO sites: Lalibela, Axum, Gondar, Lower Valley of Awash. Tourism potential from historical, natural attractions.</p>
+    <button class="btn show-note" data-note="note5_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 6 ====================== -->
+<section id="unit6_1">
+    <header><h1>🤝 GEOGRAPHY Grade 9</h1><h2>Unit 6: Human-Environment Interactions in Ethiopia</h2></header>
+    <h3>6.1 Human-Environment relationship</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/s43.mp4"><source src="perfect GEOGRAPHY/s43.mp4" type="video/mp4"></video></div>
+    <p id="note6_1" class="note-text" style="display:none;"><strong>🌱 Interaction:</strong> Humans adapt and modify environment: terracing, irrigation, deforestation vs. reforestation. Ethiopia faces land degradation, but initiatives like sustainable agriculture & watershed management.</p>
+    <button class="btn show-note" data-note="note6_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_2">Next ➔</button></div>
+</section>
+
+<section id="unit6_2">
+    <header><h1>🤝 GEOGRAPHY Grade 9</h1><h2>Unit 6: Human-Environment Interactions</h2></header>
+    <h3>6.2 Optimum population & resource use</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4"><source src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4" type="video/mp4"></video></div>
+    <p id="note6_2" class="note-text" style="display:none;"><strong>⚖️ Balance concept:</strong> Optimum population: resources meet needs without degradation. Ethiopia faces pressure: land fragmentation, water stress. Integrated resource planning & family planning are key.</p>
+    <button class="btn show-note" data-note="note6_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 7 ====================== -->
+<section id="unit7_1">
+    <header><h1>🌳 GEOGRAPHY Grade 9</h1><h2>Unit 7: Contemporary Geographic Issues & Public Concerns</h2></header>
+    <h3>7.1 Natural Resource Degradation</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/s43.mp4"><source src="perfect GEOGRAPHY/s43.mp4" type="video/mp4"></video></div>
+    <p id="note7_1" class="note-text" style="display:none;"><strong>⚠️ Deforestation, soil erosion, desertification:</strong> Causes: expansion of farmland, fuelwood, overgrazing. Impacts: reduced fertility, flooding, biodiversity loss. Solutions: terracing, afforestation, community conservation.</p>
+    <button class="btn show-note" data-note="note7_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_2">Next ➔</button></div>
+</section>
+
+<section id="unit7_2">
+    <header><h1>🌳 GEOGRAPHY Grade 9</h1><h2>Unit 7: Contemporary Geographic Issues</h2></header>
+    <h3>7.2 Ethiopian "Green Legacy" Movement</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4"><source src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4" type="video/mp4"></video></div>
+    <p id="note7_2" class="note-text" style="display:none;"><strong>🌳 Green Legacy Initiative:</strong> National reforestation campaign planting billions of seedlings. Combats climate change, restores ecosystems, promotes carbon neutrality. Community engagement & youth participation.</p>
+    <button class="btn show-note" data-note="note7_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 8 ====================== -->
+<section id="unit8_1">
+    <header><h1>🗺️ GEOGRAPHY Grade 9</h1><h2>Unit 8: Geographic Inquiry Skills & Techniques</h2></header>
+    <h3>8.1 Maps & basic components</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/s43.mp4"><source src="perfect GEOGRAPHY/s43.mp4" type="video/mp4"></video></div>
+    <p id="note8_1" class="note-text" style="display:none;"><strong>🧭 Map essentials:</strong> Title, legend, scale, direction (north arrow), grid (latitude/longitude). Types: topographic, thematic. Maps represent spatial data and patterns.</p>
+    <button class="btn show-note" data-note="note8_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_2">Next ➔</button></div>
+</section>
+
+<section id="unit8_2">
+    <header><h1>🗺️ GEOGRAPHY Grade 9</h1><h2>Unit 8: Geographic Inquiry Skills</h2></header>
+    <h3>8.2 Scale, conversion & measurements</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4"><source src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4" type="video/mp4"></video></div>
+    <p id="note8_2" class="note-text" style="display:none;"><strong>📏 Map scale:</strong> Ratio (1:50,000), graphic bar, verbal. Convert real distances: measure map distance × scale factor. Important for area estimation & navigation.</p>
+    <button class="btn show-note" data-note="note8_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_3">Next ➔</button></div>
+</section>
+
+<section id="unit8_3">
+    <header><h1>🗺️ GEOGRAPHY Grade 9</h1><h2>Unit 8: Geographic Inquiry Skills</h2></header>
+    <h3>8.3 Position on map</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4"><source src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4" type="video/mp4"></video></div>
+    <p id="note8_3" class="note-text" style="display:none;"><strong>🌐 Coordinates:</strong> Latitude (parallels) and longitude (meridians). GPS coordinates absolute location. Grid references (UTM) used for precise locations. Ethiopia extends between 33°E–48°E.</p>
+    <button class="btn show-note" data-note="note8_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_4">Next ➔</button></div>
+</section>
+
+<section id="unit8_4">
+    <header><h1>🗺️ GEOGRAPHY Grade 9</h1><h2>Unit 8: Geographic Inquiry Skills</h2></header>
+    <h3>8.4 Map sketching & interpretation</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4"><source src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4" type="video/mp4"></video></div>
+    <p id="note8_4" class="note-text" style="display:none;"><strong>✍️ Sketching:</strong> Field sketching, freehand maps showing relative locations. Interpret relief using contour lines, analyze population density maps, climatic charts.</p>
+    <button class="btn show-note" data-note="note8_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_5">Next ➔</button></div>
+</section>
+
+<section id="unit8_5">
+    <header><h1>🗺️ GEOGRAPHY Grade 9</h1><h2>Unit 8: Geographic Inquiry Skills</h2></header>
+    <h3>8.5 Interpreting maps & graphs</h3>
+    <div class="video-container"><video controls src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4"><source src="perfect GEOGRAPHY/GEOGRAPHY s43.mp4" type="video/mp4"></video></div>
+    <p id="note8_5" class="note-text" style="display:none;"><strong>📊 Graphical skills:</strong> Climographs, population pyramids, line/bar graphs. Interpret spatial patterns, trends, correlations. Essential for geographic analysis and decision-making.</p>
+    <button class="btn show-note" data-note="note8_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_1" disabled>🏁 Course End</button></div>
+</section>
+
+<script>
+(function(){
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+    
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    function navHandler(e) {
+        let targetId = this.getAttribute('data-target');
+        if(!targetId || targetId === 'disabled') return;
+        let targetSection = document.getElementById(targetId);
+        if(targetSection) {
+            hideAllSections();
+            targetSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    document.querySelectorAll('.prev-btn, .next-btn').forEach(btn => {
+        btn.addEventListener('click', navHandler);
+    });
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if(hamburger && sidebar){
+        hamburger.addEventListener('click', (e) => { e.stopPropagation(); sidebar.classList.toggle('open'); });
+        document.addEventListener('click', (e) => {
+            if(sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== hamburger) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+    
+    const menuList = document.getElementById('menuList');
+    if(menuList){
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : 'Unit';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : 'Topic';
+            let shortTitle = h2.substring(0, 28) + ' — ' + h3.substring(0, 40);
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#'+id;
+            a.textContent = shortTitle;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+</body>
+</html>

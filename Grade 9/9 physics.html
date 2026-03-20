@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Physics Grade 9 – DILBER ONLINE EDUCATION</title>
+<link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,#0b3c5f,#1d7ab3);
+    color:white;
+    text-align:center;
+}
+header{
+    background:#023b66;
+    color:white;
+    padding:15px;
+    border-bottom:3px solid gold;
+}
+section{
+    display:none;
+    padding:20px;
+}
+video{
+    width:300px;
+    max-width:95%;
+    border:3px solid gold;
+    border-radius:10px;
+    background:#000;
+}
+.btn{
+    padding:8px 18px;
+    margin:5px;
+    border:none;
+    border-radius:30px;
+    background:orange;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:15px;
+    box-shadow:0 2px 5px black;
+}
+.btn:hover{
+    background:yellow;
+    color:black;
+}
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    font-size: 30px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 1000;
+    border: 2px solid gold;
+}
+.hamburger:hover {
+    background: black;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background: #0a3147;
+    color: white;
+    transition: 0.3s;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: 2px 0 15px black;
+    border-right: 3px solid gold;
+}
+.sidebar.open {
+    left: 0;
+}
+.sidebar h3 {
+    margin-top: 50px;
+    text-align: center;
+    border-bottom: 2px solid gold;
+    padding-bottom: 8px;
+    font-size:22px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li {
+    margin: 14px 0;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    padding: 12px 15px;
+    background: #124f77;
+    border-radius: 40px;
+    border-left: 5px solid gold;
+    transition:0.2s;
+    font-weight:bold;
+}
+.sidebar a:hover {
+    background: #1e7fb0;
+    padding-left: 22px;
+}
+.note-text {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: left;
+    margin: 20px auto;
+    max-width: 800px;
+    line-height: 1.7;
+    font-size: 17px;
+    border-left: 6px solid gold;
+    box-shadow: 0 4px 10px black;
+}
+.note-text code, .note-text .formula {
+    background: #222;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-family: monospace;
+    color: #ffd966;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn">☰</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>⚡ Physics Grade 9</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ============== CHAPTER 1 : Physics and Human Society (s1-s4) ============= -->
+<section id="s1" style="display:block;">
+<header><h1>Physics Grade 9</h1><h2>Chapter 1: Physics and Human Society</h2></header>
+<h3>1.1 Definition and Nature of Physics</h3>
+<video controls src="videos/phy_1.1.mp4" poster="placeholder.jpg">Your browser does not support video.</video><br>
+<p id="n1" class="note-text" style="display:none;"><strong>🔷 Definition:</strong> Physics is the fundamental science that studies matter, energy, and their interactions. It seeks to understand the natural world from the smallest particles (quarks) to the largest galaxies. <br><br>
+<strong>📌 Nature of physics:</strong> It is an empirical science based on observation and experiment. Physics uses mathematics as its language to formulate laws (e.g., Newton's laws, Maxwell's equations). It is the foundation for all other natural sciences (chemistry, GEOGRAPHY, astronomy). Key concepts: space, time, mass, force, energy, momentum, charge. Physics explains phenomena like motion, light, electricity, magnetism, heat, and sound.<br><br>
+<strong>⚙️ Examples:</strong> Why the sky is blue? (Rayleigh scattering), how airplanes fly (Bernoulli's principle), how mobile phones work (electromagnetic waves).</p>
+<button class="btn show-note" data-note="n1">📘 Show note</button>
+<button class="btn hide-note" data-note="n1">📘 Hide note</button><br>
+<button class="btn prev-btn" disabled style="opacity:0.5;">◀ Previous</button>
+<button class="btn next-btn" data-target="s2">Next ➔</button>
+</section>
+
+<section id="s2">
+<header><h1>Physics Grade 9</h1><h2>Chapter 1: Physics and Human Society</h2></header>
+<h3>1.2 Branches of Physics</h3>
+<video controls src="videos/phy_1.2.mp4"></video><br>
+<p id="n2" class="note-text" style="display:none;"><strong>🔹 Main branches:</strong><br>
+• <strong>Classical mechanics</strong> – motion, forces, energy (Newton's laws).<br>
+• <strong>Thermodynamics</strong> – heat, temperature, energy transfer (laws of thermodynamics).<br>
+• <strong>Electromagnetism</strong> – electricity, magnetism, light (Maxwell's equations).<br>
+• <strong>Optics</strong> – behavior of light (reflection, refraction, lenses).<br>
+• <strong>Acoustics</strong> – sound waves and vibration.<br>
+• <strong>Modern physics</strong>: <br>   - <strong>Quantum mechanics</strong> – atomic and subatomic world.<br>   - <strong>Relativity</strong> (Einstein) – high speeds and gravity.<br>
+• <strong>Nuclear physics</strong> – atomic nuclei, radioactivity.<br>
+• <strong>Astrophysics</strong> – physics of stars, galaxies, universe.<br><br>
+Each branch uses specific formulas and models to describe nature.</p>
+<button class="btn show-note" data-note="n2">📘 Show note</button>
+<button class="btn hide-note" data-note="n2">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s1">◀ Previous</button>
+<button class="btn next-btn" data-target="s3">Next ➔</button>
+</section>
+
+<section id="s3">
+<header><h1>Physics Grade 9</h1><h2>Chapter 1: Physics and Human Society</h2></header>
+<h3>1.3 Related Fields to Physics</h3>
+<video controls src="videos/phy_1.3.mp4"></video><br>
+<p id="n3" class="note-text" style="display:none;"><strong>🔗 Interdisciplinary areas:</strong><br>
+• <strong>Astrophysics</strong> – physics of celestial bodies.<br>
+• <strong>Biophysics</strong> – physical principles in living organisms (e.g., nerve impulses, DNA structure).<br>
+• <strong>Geophysics</strong> – physics of Earth (seismic waves, magnetism).<br>
+• <strong>Chemical physics</strong> – physics of chemical systems.<br>
+• <strong>Medical physics</strong> – applications in diagnosis (X-rays, MRI) and therapy.<br>
+• <strong>Engineering physics</strong> – design of devices (semiconductors, lasers).<br>
+• <strong>Meteorology</strong> – atmospheric physics.<br><br>
+Physics provides tools for all these fields, showing its unifying role in science.</p>
+<button class="btn show-note" data-note="n3">📘 Show note</button>
+<button class="btn hide-note" data-note="n3">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s2">◀ Previous</button>
+<button class="btn next-btn" data-target="s4">Next ➔</button>
+</section>
+
+<section id="s4">
+<header><h1>Physics Grade 9</h1><h2>Chapter 1: Physics and Human Society</h2></header>
+<h3>1.4 Historical Issues and Contributors</h3>
+<video controls src="videos/phy_1.4.mp4"></video><br>
+<p id="n4" class="note-text" style="display:none;"><strong>🧑‍🔬 Key figures in physics history:</strong><br>
+• <strong>Galileo Galilei</strong> – experimental kinematics, telescope observations.<br>
+• <strong>Isaac Newton</strong> – laws of motion, universal gravitation, calculus.<br>
+• <strong>Michael Faraday</strong> – electromagnetism, field concept.<br>
+• <strong>James Clerk Maxwell</strong> – unified electricity & magnetism (Maxwell's equations).<br>
+• <strong>Albert Einstein</strong> – relativity (<code>E=mc²</code>), photoelectric effect.<br>
+• <strong>Marie Curie</strong> – radioactivity (polonium, radium).<br>
+• <strong>Niels Bohr</strong> – atomic model, quantum theory.<br>
+• <strong>Richard Feynman</strong> – quantum electrodynamics.<br><br>
+These scientists revolutionized our understanding, and their work underpins modern technology.</p>
+<button class="btn show-note" data-note="n4">📘 Show note</button>
+<button class="btn hide-note" data-note="n4">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s3">◀ Previous</button>
+<button class="btn next-btn" data-target="s5">Next ➔</button>
+</section>
+
+<!-- ============== CHAPTER 2 : Physical Quantities (s5-s8) ============= -->
+<section id="s5">
+<header><h1>Physics Grade 9</h1><h2>Chapter 2: Physical Quantities</h2></header>
+<h3>2.1 Scales, Standards, Units (prefixes)</h3>
+<video controls src="videos/phy_2.1.mp4"></video><br>
+<p id="n5" class="note-text" style="display:none;"><strong>📏 Physical quantities:</strong> measurable properties (length, mass, time). <br>
+• <strong>SI base units:</strong> meter (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), candela (cd).<br>
+• <strong>Prefixes (metric):</strong> tera (T) = 10¹², giga (G) = 10⁹, mega (M) = 10⁶, kilo (k) = 10³, hecto (h) = 10², deca (da)=10, deci (d)=10⁻¹, centi (c)=10⁻², milli (m)=10⁻³, micro (μ)=10⁻⁶, nano (n)=10⁻⁹, pico (p)=10⁻¹².<br>
+• <strong>Standards:</strong> meter defined by speed of light; second by atomic clock.<br>
+• <strong>Scales:</strong> linear, logarithmic used for wide ranges (e.g., decibels, pH).</p>
+<button class="btn show-note" data-note="n5">📘 Show note</button>
+<button class="btn hide-note" data-note="n5">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s4">◀ Previous</button>
+<button class="btn next-btn" data-target="s6">Next ➔</button>
+</section>
+
+<section id="s6">
+<header><h1>Physics Grade 9</h1><h2>Chapter 2: Physical Quantities</h2></header>
+<h3>2.2 Measurement and Safety</h3>
+<video controls src="videos/phy_2.2.mp4"></video><br>
+<p id="n6" class="note-text" style="display:none;"><strong>🧪 Measurement:</strong> process of comparing a quantity with a standard. <br>
+• <strong>Accuracy</strong> – closeness to true value; <strong>precision</strong> – consistency of repeated measurements.<br>
+• <strong>Uncertainty</strong> – always present; expressed as ± value.<br>
+• <strong>Safety in lab:</strong> handling equipment (glass, electricity), wearing goggles, knowing emergency exits. Proper use of instruments (ammeter, voltmeter, balance) prevents accidents.<br>
+• <strong>Significant figures</strong> – indicate precision. Example: 5.30 has three sig figs.</p>
+<button class="btn show-note" data-note="n6">📘 Show note</button>
+<button class="btn hide-note" data-note="n6">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s5">◀ Previous</button>
+<button class="btn next-btn" data-target="s7">Next ➔</button>
+</section>
+
+<section id="s7">
+<header><h1>Physics Grade 9</h1><h2>Chapter 2: Physical Quantities</h2></header>
+<h3>2.3 Classification of Physical Quantities</h3>
+<video controls src="videos/phy_2.3.mp4"></video><br>
+<p id="n7" class="note-text" style="display:none;"><strong>🔢 Classification:</strong><br>
+• <strong>Scalar quantities</strong> – only magnitude (e.g., mass 5 kg, time 10 s, temperature 300 K).<br>
+• <strong>Vector quantities</strong> – magnitude and direction (e.g., displacement 5 m north, velocity 20 m/s east, force 10 N down). Represented by arrows.<br>
+• <strong>Fundamental (base) quantities</strong> – independent (length, mass, time).<br>
+• <strong>Derived quantities</strong> – combination of base quantities (speed = length/time, force = mass × acceleration).<br>
+• <strong>Examples:</strong> area (m²), volume (m³), density (kg/m³), momentum (kg·m/s).</p>
+<button class="btn show-note" data-note="n7">📘 Show note</button>
+<button class="btn hide-note" data-note="n7">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s6">◀ Previous</button>
+<button class="btn next-btn" data-target="s8">Next ➔</button>
+</section>
+
+<section id="s8">
+<header><h1>Physics Grade 9</h1><h2>Chapter 2: Physical Quantities</h2></header>
+<h3>2.4 Unit conversion</h3>
+<video controls src="videos/phy_2.4.mp4"></video><br>
+<p id="n8" class="note-text" style="display:none;"><strong>🔄 Unit conversion methods:</strong> Multiply by conversion factor ( =1 ).<br>
+• <strong>Length:</strong> 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 inch = 2.54 cm.<br>
+• <strong>Mass:</strong> 1 kg = 1000 g, 1 g = 1000 mg, 1 tonne = 1000 kg.<br>
+• <strong>Time:</strong> 1 h = 3600 s, 1 min = 60 s.<br>
+• <strong>Speed:</strong> 1 m/s = 3.6 km/h.<br>
+• <strong>Temperature:</strong> °C to K: <code>K = °C + 273.15</code> ; °C to °F: <code>°F = (9/5)°C + 32</code>.<br><br>
+Example: Convert 72 km/h to m/s: 72 × (1000/3600) = 20 m/s.</p>
+<button class="btn show-note" data-note="n8">📘 Show note</button>
+<button class="btn hide-note" data-note="n8">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s7">◀ Previous</button>
+<button class="btn next-btn" data-target="s9">Next ➔</button>
+</section>
+
+<!-- ============== CHAPTER 3 : Motion in a Straight Line (s9-s14) ============= -->
+<section id="s9">
+<header><h1>Physics Grade 9</h1><h2>Chapter 3: Motion in a Straight Line</h2></header>
+<h3>3.1 Position, Distance and Displacement</h3>
+<video controls src="videos/phy_3.1.mp4"></video><br>
+<p id="n9" class="note-text" style="display:none;"><strong>📍 Position (x)</strong> – location relative to origin (can be + or -). <br>
+• <strong>Distance (scalar)</strong> – total path length traveled (always positive). <br>
+• <strong>Displacement (vector)</strong> – change in position: <code>Δx = x_final – x_initial</code> (can be negative).<br>
+• Example: A person walks 4 m east then 3 m west. Distance = 7 m. Displacement = +1 m (east). <br>
+• SI unit: meter (m).</p>
+<button class="btn show-note" data-note="n9">📘 Show note</button>
+<button class="btn hide-note" data-note="n9">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s8">◀ Previous</button>
+<button class="btn next-btn" data-target="s10">Next ➔</button>
+</section>
+
+<section id="s10">
+<header><h1>Physics Grade 9</h1><h2>Chapter 3: Motion in a Straight Line</h2></header>
+<h3>3.2 Average Speed and Instantaneous Speed</h3>
+<video controls src="videos/phy_3.2.mp4"></video><br>
+<p id="n10" class="note-text" style="display:none;"><strong>⏱️ Speed (scalar)</strong> = distance / time. <br>
+• <strong>Average speed</strong> = total distance / total time. <br>
+• <strong>Instantaneous speed</strong> = speed at a particular moment (magnitude of instantaneous velocity). <br>
+• Formula: <code>v_avg = d / t</code> (m/s). <br>
+• Example: Car travels 150 km in 2 h → average speed = 75 km/h = 20.83 m/s.</p>
+<button class="btn show-note" data-note="n10">📘 Show note</button>
+<button class="btn hide-note" data-note="n10">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s9">◀ Previous</button>
+<button class="btn next-btn" data-target="s11">Next ➔</button>
+</section>
+
+<section id="s11">
+<header><h1>Physics Grade 9</h1><h2>Chapter 3: Motion in a Straight Line</h2></header>
+<h3>3.3 Average Velocity and Instantaneous Velocity</h3>
+<video controls src="videos/phy_3.3.mp4"></video><br>
+<p id="n11" class="note-text" style="display:none;"><strong>📐 Velocity (vector)</strong> = displacement / time. <br>
+• <strong>Average velocity</strong> = Δx / Δt. <br>
+• <strong>Instantaneous velocity</strong> = limit as Δt→0 of Δx/Δt (derivative). <br>
+• Direction matters: if an object returns to start, average velocity = 0, but average speed > 0. <br>
+• Example: A person runs 100 m east in 10 s → v_avg = 10 m/s east.</p>
+<button class="btn show-note" data-note="n11">📘 Show note</button>
+<button class="btn hide-note" data-note="n11">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s10">◀ Previous</button>
+<button class="btn next-btn" data-target="s12">Next ➔</button>
+</section>
+
+<section id="s12">
+<header><h1>Physics Grade 9</h1><h2>Chapter 3: Motion in a Straight Line</h2></header>
+<h3>3.4 Acceleration</h3>
+<video controls src="videos/phy_3.4.mp4"></video><br>
+<p id="n12" class="note-text" style="display:none;"><strong>🚀 Acceleration (vector)</strong> = rate of change of velocity. <br>
+• Formula: <code>a = Δv / Δt</code> (m/s²). <br>
+• Positive acceleration → speeding up (in direction of motion). Negative (deceleration) → slowing down. <br>
+• Example: Car from rest reaches 20 m/s in 5 s → a = (20-0)/5 = 4 m/s². <br>
+• Instantaneous acceleration = derivative of velocity with respect to time.</p>
+<button class="btn show-note" data-note="n12">📘 Show note</button>
+<button class="btn hide-note" data-note="n12">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s11">◀ Previous</button>
+<button class="btn next-btn" data-target="s13">Next ➔</button>
+</section>
+
+<section id="s13">
+<header><h1>Physics Grade 9</h1><h2>Chapter 3: Motion in a Straight Line</h2></header>
+<h3>3.5 Uniform Motion</h3>
+<video controls src="videos/phy_3.5.mp4"></video><br>
+<p id="n13" class="note-text" style="display:none;"><strong>➡️ Uniform motion</strong> = constant velocity (zero acceleration). <br>
+• Equation: <code>x = x₀ + v t</code>. <br>
+• Graph: displacement vs. time is a straight line; slope = velocity. <br>
+• Example: A train moves at 30 m/s for 10 s → displacement = 300 m.</p>
+<button class="btn show-note" data-note="n13">📘 Show note</button>
+<button class="btn hide-note" data-note="n13">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s12">◀ Previous</button>
+<button class="btn next-btn" data-target="s14">Next ➔</button>
+</section>
+
+<section id="s14">
+<header><h1>Physics Grade 9</h1><h2>Chapter 3: Motion in a Straight Line</h2></header>
+<h3>3.6 Graphical Representation of Motion</h3>
+<video controls src="videos/phy_3.6.mp4"></video><br>
+<p id="n14" class="note-text" style="display:none;"><strong>📈 Graphs:</strong><br>
+• <strong>Displacement–time:</strong> slope = velocity. Flat → rest, straight line → constant velocity, curved → acceleration.<br>
+• <strong>Velocity–time:</strong> slope = acceleration; area under curve = displacement.<br>
+• <strong>Acceleration–time:</strong> area = change in velocity.<br>
+• Example: For constant acceleration, v–t graph is a straight line; displacement = area of trapezoid.</p>
+<button class="btn show-note" data-note="n14">📘 Show note</button>
+<button class="btn hide-note" data-note="n14">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s13">◀ Previous</button>
+<button class="btn next-btn" data-target="s15">Next ➔</button>
+</section>
+
+<!-- ============== CHAPTER 4 : Force, Work, Energy and Power (s15-s20) ============= -->
+<section id="s15">
+<header><h1>Physics Grade 9</h1><h2>Chapter 4: Force, Work, Energy and Power</h2></header>
+<h3>4.1 The Concept of Force</h3>
+<video controls src="videos/phy_4.1.mp4"></video><br>
+<p id="n15" class="note-text" style="display:none;"><strong>💪 Force</strong> – push or pull that changes motion (vector, unit newton N). <br>
+• <strong>Contact forces</strong> (friction, tension, normal) and <strong>non-contact</strong> (gravity, magnetic, electric). <br>
+• Net force causes acceleration (<code>F_net = m·a</code>). <br>
+• Force measured by spring balance. <br>
+• Example: Weight <code>W = m·g</code> (g = 9.8 m/s²).</p>
+<button class="btn show-note" data-note="n15">📘 Show note</button>
+<button class="btn hide-note" data-note="n15">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s14">◀ Previous</button>
+<button class="btn next-btn" data-target="s16">Next ➔</button>
+</section>
+
+<section id="s16">
+<header><h1>Physics Grade 9</h1><h2>Chapter 4: Force, Work, Energy and Power</h2></header>
+<h3>4.2 Newton's Laws of Motion</h3>
+<video controls src="videos/phy_4.2.mp4"></video><br>
+<p id="n16" class="note-text" style="display:none;"><strong>⚖️ Newton's three laws:</strong><br>
+• <strong>First law (inertia):</strong> Object at rest stays at rest, in motion stays in constant velocity unless acted by net force.<br>
+• <strong>Second law:</strong> <code>F_net = m·a</code> (acceleration directly proportional to net force, inversely to mass).<br>
+• <strong>Third law:</strong> For every action, equal and opposite reaction (forces on different objects).<br>
+• Example: Rocket propulsion – gases pushed down, rocket pushed up.</p>
+<button class="btn show-note" data-note="n16">📘 Show note</button>
+<button class="btn hide-note" data-note="n16">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s15">◀ Previous</button>
+<button class="btn next-btn" data-target="s17">Next ➔</button>
+</section>
+
+<section id="s17">
+<header><h1>Physics Grade 9</h1><h2>Chapter 4: Force, Work, Energy and Power</h2></header>
+<h3>4.3 Forces of Friction</h3>
+<video controls src="videos/phy_4.3.mp4"></video><br>
+<p id="n17" class="note-text" style="display:none;"><strong>🛑 Friction</strong> – force opposing relative motion (contact). <br>
+• <strong>Static friction</strong> (before movement) <code>f_s ≤ μ_s N</code>.<br>
+• <strong>Kinetic friction</strong> (during sliding) <code>f_k = μ_k N</code>.<br>
+• <strong>Rolling friction</strong> usually smaller.<br>
+• Depends on surfaces and normal force (N). <br>
+• Useful (walking, brakes) and harmful (wear, energy loss).</p>
+<button class="btn show-note" data-note="n17">📘 Show note</button>
+<button class="btn hide-note" data-note="n17">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s16">◀ Previous</button>
+<button class="btn next-btn" data-target="s18">Next ➔</button>
+</section>
+
+<section id="s18">
+<header><h1>Physics Grade 9</h1><h2>Chapter 4: Force, Work, Energy and Power</h2></header>
+<h3>4.4 The Concept of Work</h3>
+<video controls src="videos/phy_4.4.mp4"></video><br>
+<p id="n18" class="note-text" style="display:none;"><strong>🔨 Work (W)</strong> – energy transferred by force acting over displacement. <br>
+• Formula: <code>W = F·d·cosθ</code> (θ angle between force and displacement). Unit: joule (J).<br>
+• If force and displacement same direction (θ=0°) → <code>W = F d</code>.<br>
+• If force perpendicular (θ=90°) → work = 0 (e.g., centripetal force).<br>
+• Example: Lifting 10 kg mass 2 m vertically (against gravity) → <code>W = m g h = 10·9.8·2 = 196 J</code>.</p>
+<button class="btn show-note" data-note="n18">📘 Show note</button>
+<button class="btn hide-note" data-note="n18">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s17">◀ Previous</button>
+<button class="btn next-btn" data-target="s19">Next ➔</button>
+</section>
+
+<section id="s19">
+<header><h1>Physics Grade 9</h1><h2>Chapter 4: Force, Work, Energy and Power</h2></header>
+<h3>4.5 Kinetic and Potential Energies</h3>
+<video controls src="videos/phy_4.5.mp4"></video><br>
+<p id="n19" class="note-text" style="display:none;"><strong>⚡ Energy (J)</strong> – capacity to do work. <br>
+• <strong>Kinetic energy (KE)</strong> = <code>½ m v²</code> (energy of motion).<br>
+• <strong>Gravitational potential energy (PE)</strong> = <code>m g h</code> (energy due to height).<br>
+• <strong>Elastic potential energy</strong> = <code>½ k x²</code> (spring).<br>
+• <strong>Conservation of mechanical energy</strong> (if no friction): <code>KE₁ + PE₁ = KE₂ + PE₂</code>.<br>
+• Example: A 2 kg ball dropped from 5 m: just before ground <code>v = √(2gh) = √(2·9.8·5) ≈ 9.9 m/s</code>.</p>
+<button class="btn show-note" data-note="n19">📘 Show note</button>
+<button class="btn hide-note" data-note="n19">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s18">◀ Previous</button>
+<button class="btn next-btn" data-target="s20">Next ➔</button>
+</section>
+
+<section id="s20">
+<header><h1>Physics Grade 9</h1><h2>Chapter 4: Force, Work, Energy and Power</h2></header>
+<h3>4.6 Power</h3>
+<video controls src="videos/phy_4.6.mp4"></video><br>
+<p id="n20" class="note-text" style="display:none;"><strong>⚙️ Power (P)</strong> – rate of doing work. <br>
+• Formula: <code>P = W / t</code> (watt, W). Also <code>P = F·v</code> if force constant.<br>
+• 1 watt = 1 J/s. <br>
+• Horsepower (hp) = 746 W. <br>
+• Example: A motor lifts 200 kg at constant speed 0.5 m/s. Power = force × velocity = (200·9.8)·0.5 = 980 W.</p>
+<button class="btn show-note" data-note="n20">📘 Show note</button>
+<button class="btn hide-note" data-note="n20">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s19">◀ Previous</button>
+<button class="btn next-btn" data-target="s21">Next ➔</button>
+</section>
+
+<!-- ============== CHAPTER 5 : Simple Machines (s21-s26) ============= -->
+<section id="s21">
+<header><h1>Physics Grade 9</h1><h2>Chapter 5: Simple Machines</h2></header>
+<h3>5.1 Simple Machines and their Purposes</h3>
+<video controls src="videos/phy_5.1.mp4"></video><br>
+<p id="n21" class="note-text" style="display:none;"><strong>🛠️ Simple machines</strong> – devices that change magnitude or direction of force. Purpose: make work easier. <br>
+• Six classical types: lever, wheel & axle, pulley, inclined plane, wedge, screw. <br>
+• They trade force for distance: smaller input force acts over larger distance to do same work (ideal machine: <code>W_in = W_out</code>). <br>
+• Example: Using a ramp (inclined plane) to lift heavy object requires less force but longer distance.</p>
+<button class="btn show-note" data-note="n21">📘 Show note</button>
+<button class="btn hide-note" data-note="n21">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s20">◀ Previous</button>
+<button class="btn next-btn" data-target="s22">Next ➔</button>
+</section>
+
+<section id="s22">
+<header><h1>Physics Grade 9</h1><h2>Chapter 5: Simple Machines</h2></header>
+<h3>5.2 Simple Machines at Home</h3>
+<video controls src="videos/phy_5.2.mp4"></video><br>
+<p id="n22" class="note-text" style="display:none;"><strong>🏠 Everyday examples:</strong><br>
+• Lever: scissors (double lever), see-saw, bottle opener.<br>
+• Pulley: window blinds, curtain rod.<br>
+• Wheel & axle: door knob, bicycle, screwdriver.<br>
+• Inclined plane: ramp, stairs.<br>
+• Wedge: knife, axe, door wedge.<br>
+• Screw: jar lid, light bulb base, drill.<br>
+All reduce effort or change direction of force.</p>
+<button class="btn show-note" data-note="n22">📘 Show note</button>
+<button class="btn hide-note" data-note="n22">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s21">◀ Previous</button>
+<button class="btn next-btn" data-target="s23">Next ➔</button>
+</section>
+
+<section id="s23">
+<header><h1>Physics Grade 9</h1><h2>Chapter 5: Simple Machines</h2></header>
+<h3>5.3 Simple Machines at Work Place</h3>
+<video controls src="videos/phy_5.3.mp4"></video><br>
+<p id="n23" class="note-text" style="display:none;"><strong>🏭 Workplace applications:</strong><br>
+• Construction: cranes (compound pulleys), wheelbarrow (lever + wheel), ramp for loading.<br>
+• Manufacturing: conveyor belt (inclined plane), screw press, pliers (lever).<br>
+• Agriculture: plough (wedge), auger (screw), hay elevator.<br>
+• Mining: drills (screw), conveyor systems.<br>
+Simple machines are combined to form complex machines.</p>
+<button class="btn show-note" data-note="n23">📘 Show note</button>
+<button class="btn hide-note" data-note="n23">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s22">◀ Previous</button>
+<button class="btn next-btn" data-target="s24">Next ➔</button>
+</section>
+
+<section id="s24">
+<header><h1>Physics Grade 9</h1><h2>Chapter 5: Simple Machines</h2></header>
+<h3>5.4 Classification of Simple Machines</h3>
+<video controls src="videos/phy_5.4.mp4"></video><br>
+<p id="n24" class="note-text" style="display:none;"><strong>📂 Classification:</strong><br>
+• <strong>Lever</strong> – three classes based on fulcrum, load, effort positions.<br>
+• <strong>Inclined plane</strong> – includes wedge and screw (modified inclined planes).<br>
+• <strong>Pulley</strong> – fixed, movable, block & tackle.<br>
+• <strong>Wheel and axle</strong> – two concentric circles rotating together.<br>
+• <strong>Gear</strong> – toothed wheel (transmits torque).<br>
+Each machine has specific mechanical advantage.</p>
+<button class="btn show-note" data-note="n24">📘 Show note</button>
+<button class="btn hide-note" data-note="n24">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s23">◀ Previous</button>
+<button class="btn next-btn" data-target="s25">Next ➔</button>
+</section>
+
+<section id="s25">
+<header><h1>Physics Grade 9</h1><h2>Chapter 5: Simple Machines</h2></header>
+<h3>5.5 Mechanical Advantage, Velocity Ratio and Efficiency of Simple Machine</h3>
+<video controls src="videos/phy_5.5.mp4"></video><br>
+<p id="n25" class="note-text" style="display:none;"><strong>📊 Key ratios:</strong><br>
+• <strong>Mechanical advantage (MA)</strong> = Load / Effort (force ratio).<br>
+• <strong>Velocity ratio (VR)</strong> = distance moved by effort / distance moved by load (displacement ratio).<br>
+• <strong>Efficiency η</strong> = (MA / VR) × 100% (because work output = load × load distance, work input = effort × effort distance). <br>
+• Ideal machine (no friction) MA = VR, efficiency = 100%. Real machines have η < 100% due to friction.<br>
+• Example: Lever with effort arm 2 m, load arm 0.5 m → VR = 2/0.5 = 4. If MA = 3.6, efficiency = (3.6/4)×100 = 90%.</p>
+<button class="btn show-note" data-note="n25">📘 Show note</button>
+<button class="btn hide-note" data-note="n25">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s24">◀ Previous</button>
+<button class="btn next-btn" data-target="s26">Next ➔</button>
+</section>
+
+<section id="s26">
+<header><h1>Physics Grade 9</h1><h2>Chapter 5: Simple Machines</h2></header>
+<h3>5.6 Designing Simple Machine</h3>
+<video controls src="videos/phy_5.6.mp4"></video><br>
+<p id="n26" class="note-text" style="display:none;"><strong>✏️ Design considerations:</strong> Purpose (lift, cut, hold), materials, safety, mechanical advantage, friction reduction. <br>
+• Steps: identify problem, sketch, calculate forces, choose type, prototype, test.<br>
+• Example design: A lever to lift heavy stone – choose fulcrum position to get high MA (long effort arm).<br>
+• Modern CAD software helps optimize designs. Understanding simple machines is fundamental to engineering.</p>
+<button class="btn show-note" data-note="n26">📘 Show note</button>
+<button class="btn hide-note" data-note="n26">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s25">◀ Previous</button>
+<button class="btn next-btn" data-target="s27">Next ➔</button>
+</section>
+
+<!-- ============== CHAPTER 6 : Mechanical Oscillation and Sound Wave (s27-s32) ============= -->
+<section id="s27">
+<header><h1>Physics Grade 9</h1><h2>Chapter 6: Mechanical Oscillation and Sound Wave</h2></header>
+<h3>6.1 Common Characteristics of Waves</h3>
+<video controls src="videos/phy_6.1.mp4"></video><br>
+<p id="n27" class="note-text" style="display:none;"><strong>🌊 Wave properties:</strong> Waves transfer energy without transferring matter.<br>
+• <strong>Amplitude (A)</strong> – maximum displacement from equilibrium.<br>
+• <strong>Wavelength (λ)</strong> – distance between two consecutive crests.<br>
+• <strong>Frequency (f)</strong> – number of cycles per second (Hz). <code>T = 1/f</code> (period).<br>
+• <strong>Wave speed</strong> <code>v = f λ</code>.<br>
+• Transverse (particles move perpendicular) vs longitudinal (parallel, e.g., sound).</p>
+<button class="btn show-note" data-note="n27">📘 Show note</button>
+<button class="btn hide-note" data-note="n27">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s26">◀ Previous</button>
+<button class="btn next-btn" data-target="s28">Next ➔</button>
+</section>
+
+<section id="s28">
+<header><h1>Physics Grade 9</h1><h2>Chapter 6: Mechanical Oscillation and Sound Wave</h2></header>
+<h3>6.2 String, Pendulum and Spring</h3>
+<video controls src="videos/phy_6.2.mp4"></video><br>
+<p id="n28" class="note-text" style="display:none;"><strong>⏳ Oscillators:</strong><br>
+• <strong>Simple pendulum</strong> – period <code>T = 2π √(L/g)</code> (small amplitude). Independent of mass.<br>
+• <strong>Mass on a spring</strong> – period <code>T = 2π √(m/k)</code> (k = spring constant).<br>
+• <strong>String wave</strong> – velocity depends on tension and linear density: <code>v = √(T/μ)</code>.<br>
+• These systems exhibit simple harmonic motion (restoring force proportional to displacement).</p>
+<button class="btn show-note" data-note="n28">📘 Show note</button>
+<button class="btn hide-note" data-note="n28">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s27">◀ Previous</button>
+<button class="btn next-btn" data-target="s29">Next ➔</button>
+</section>
+
+<section id="s29">
+<header><h1>Physics Grade 9</h1><h2>Chapter 6: Mechanical Oscillation and Sound Wave</h2></header>
+<h3>6.3 Propagation of Waves and Energy Transmission</h3>
+<video controls src="videos/phy_6.3.mp4"></video><br>
+<p id="n29" class="note-text" style="display:none;"><strong>🔁 Wave propagation:</strong> Disturbance travels through medium (except EM waves). Particles oscillate but don't travel with wave. <br>
+• Energy transmitted is proportional to square of amplitude and frequency: <code>E ∝ A² f²</code>.<br>
+• In 3D, intensity decreases with distance (inverse square law).<br>
+• Examples: sound from speaker, ripples on water.</p>
+<button class="btn show-note" data-note="n29">📘 Show note</button>
+<button class="btn hide-note" data-note="n29">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s28">◀ Previous</button>
+<button class="btn next-btn" data-target="s30">Next ➔</button>
+</section>
+
+<section id="s30">
+<header><h1>Physics Grade 9</h1><h2>Chapter 6: Mechanical Oscillation and Sound Wave</h2></header>
+<h3>6.4 Sound Waves</h3>
+<video controls src="videos/phy_6.4.mp4"></video><br>
+<p id="n30" class="note-text" style="display:none;"><strong>🔊 Sound:</strong> longitudinal mechanical wave requiring a medium. <br>
+• Speed of sound in air (~343 m/s at 20°C) depends on temperature: <code>v ≈ 331 + 0.6 T(°C)</code>.<br>
+• Humans hear 20 Hz – 20 kHz (ultrasound above).<br>
+• Loudness (intensity) related to amplitude; pitch to frequency.<br>
+• Echoes – reflection of sound.</p>
+<button class="btn show-note" data-note="n30">📘 Show note</button>
+<button class="btn hide-note" data-note="n30">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s29">◀ Previous</button>
+<button class="btn next-btn" data-target="s31">Next ➔</button>
+</section>
+
+<section id="s31">
+<header><h1>Physics Grade 9</h1><h2>Chapter 6: Mechanical Oscillation and Sound Wave</h2></header>
+<h3>6.5 Superposition of Waves</h3>
+<video controls src="videos/phy_6.5.mp4"></video><br>
+<p id="n31" class="note-text" style="display:none;"><strong>➕ Superposition principle:</strong> When two waves meet, resultant displacement = sum of individual displacements. <br>
+• Constructive interference (amplitudes add) – occurs when waves are in phase.<br>
+• Destructive interference (amplitudes cancel) – out of phase.<br>
+• Standing waves formed by superposition of two identical waves traveling opposite directions (nodes and antinodes).<br>
+• Applications: noise-cancelling headphones, musical instruments.</p>
+<button class="btn show-note" data-note="n31">📘 Show note</button>
+<button class="btn hide-note" data-note="n31">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s30">◀ Previous</button>
+<button class="btn next-btn" data-target="s32">Next ➔</button>
+</section>
+
+<section id="s32">
+<header><h1>Physics Grade 9</h1><h2>Chapter 6: Mechanical Oscillation and Sound Wave</h2></header>
+<h3>6.6 Characteristics of Sound Waves</h3>
+<video controls src="videos/phy_6.6.mp4"></video><br>
+<p id="n32" class="note-text" style="display:none;"><strong>🎵 Sound characteristics:</strong><br>
+• <strong>Pitch</strong> – determined by frequency (high frequency = high pitch).<br>
+• <strong>Loudness</strong> – related to intensity (dB scale). Threshold of hearing 0 dB.<br>
+• <strong>Quality (timbre)</strong> – due to harmonics/overtones; distinguishes same note on different instruments.<br>
+• Doppler effect: frequency change due to relative motion (e.g., siren).<br>
+• <strong>Formula for intensity level</strong> <code>β = 10 log(I/I₀)</code> dB, with I₀ = 10⁻¹² W/m².</p>
+<button class="btn show-note" data-note="n32">📘 Show note</button>
+<button class="btn hide-note" data-note="n32">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s31">◀ Previous</button>
+<button class="btn next-btn" data-target="s33">Next ➔</button>
+</section>
+
+<!-- ============== CHAPTER 7 : Temperature and Thermometry (s33-s39) ============= -->
+<section id="s33">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.1 Temperature and Our Life</h3>
+<video controls src="videos/phy_7.1.mp4"></video><br>
+<p id="n33" class="note-text" style="display:none;"><strong>🌡️ Temperature</strong> – measure of average kinetic energy of particles. <br>
+• Affects daily life: weather, cooking, health (fever), preservation.<br>
+• Heat flows from hot to cold until thermal equilibrium.<br>
+• Temperature is not heat; heat is energy transfer due to temperature difference.<br>
+• Measured with thermometers.</p>
+<button class="btn show-note" data-note="n33">📘 Show note</button>
+<button class="btn hide-note" data-note="n33">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s32">◀ Previous</button>
+<button class="btn next-btn" data-target="s34">Next ➔</button>
+</section>
+
+<section id="s34">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.2 Extreme Temperature Safety</h3>
+<video controls src="videos/phy_7.2.mp4"></video><br>
+<p id="n34" class="note-text" style="display:none;"><strong>⚠️ Safety:</strong> Extremes can harm. <br>
+• <strong>Hypothermia</strong> (low body temp) – prolonged cold exposure.<br>
+• <strong>Hyperthermia</strong> (heat stroke) – high body temp from hot environment or exertion.<br>
+• Protective measures: appropriate clothing, hydration, shade, avoid overheating/cold.<br>
+• In labs: handle hot objects with tongs, use thermometers carefully (mercury spill procedures).</p>
+<button class="btn show-note" data-note="n34">📘 Show note</button>
+<button class="btn hide-note" data-note="n34">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s33">◀ Previous</button>
+<button class="btn next-btn" data-target="s35">Next ➔</button>
+</section>
+
+<section id="s35">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.3 Temperature Change and its Effects</h3>
+<video controls src="videos/phy_7.3.mp4"></video><br>
+<p id="n35" class="note-text" style="display:none;"><strong>🔄 Effects of temperature change:</strong><br>
+• Thermal expansion (solids, liquids, gases).<br>
+• Change of state (melting, boiling, condensation).<br>
+• Electrical resistance changes (used in thermistors).<br>
+• Chemical reaction rates increase with temperature.<br>
+• Pressure change in gases (Gay-Lussac's law).</p>
+<button class="btn show-note" data-note="n35">📘 Show note</button>
+<button class="btn hide-note" data-note="n35">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s34">◀ Previous</button>
+<button class="btn next-btn" data-target="s36">Next ➔</button>
+</section>
+
+<section id="s36">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.4 Measuring Temperature with Different Thermometric Scales</h3>
+<video controls src="videos/phy_7.4.mp4"></video><br>
+<p id="n36" class="note-text" style="display:none;"><strong>📋 Temperature scales:</strong><br>
+• <strong>Celsius (°C)</strong> – 0°C freezing, 100°C boiling of water at 1 atm.<br>
+• <strong>Fahrenheit (°F)</strong> – 32°F freezing, 212°F boiling.<br>
+• <strong>Kelvin (K)</strong> – SI unit, 0 K = absolute zero (-273.15°C). <br>
+• Conversion formulas:<br>
+   <code>K = °C + 273.15</code><br>
+   <code>°C = (5/9)(°F - 32)</code><br>
+   <code>°F = (9/5)°C + 32</code>.<br>
+• Example: 25°C = 77°F = 298.15 K.</p>
+<button class="btn show-note" data-note="n36">📘 Show note</button>
+<button class="btn hide-note" data-note="n36">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s35">◀ Previous</button>
+<button class="btn next-btn" data-target="s37">Next ➔</button>
+</section>
+
+<section id="s37">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.5 Types of Thermometers and Their Use</h3>
+<video controls src="videos/phy_7.5.mp4"></video><br>
+<p id="n37" class="note-text" style="display:none;"><strong>🌡️ Thermometer types:</strong><br>
+• <strong>Liquid-in-glass</strong> (mercury/alcohol) – expansion of liquid.<br>
+• <strong>Digital thermometers</strong> (thermistor, RTD) – electrical resistance change.<br>
+• <strong>Infrared thermometer</strong> – measures thermal radiation (non-contact).<br>
+• <strong>Thermocouple</strong> – two different metals generate voltage.<br>
+• <strong>Bimetallic strip</strong> – two metals expand differently, used in thermostats.<br>
+Choice depends on range, accuracy, application.</p>
+<button class="btn show-note" data-note="n37">📘 Show note</button>
+<button class="btn hide-note" data-note="n37">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s36">◀ Previous</button>
+<button class="btn next-btn" data-target="s38">Next ➔</button>
+</section>
+
+<section id="s38">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.6 Conversion between Temperature Scales</h3>
+<video controls src="videos/phy_7.6.mp4"></video><br>
+<p id="n38" class="note-text" style="display:none;"><strong>🔄 Conversion practice:</strong> Use formulas above.<br>
+• Example 1: Convert 98.6°F (body temp) to °C: °C = (5/9)(98.6-32) = 37°C.<br>
+• Example 2: 300 K to °C: 300-273 = 27°C.<br>
+• Example 3: –40°C is same as –40°F (where scales intersect).<br>
+• Always pay attention to significant figures.</p>
+<button class="btn show-note" data-note="n38">📘 Show note</button>
+<button class="btn hide-note" data-note="n38">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s37">◀ Previous</button>
+<button class="btn next-btn" data-target="s39">Next ➔</button>
+</section>
+
+<section id="s39">
+<header><h1>Physics Grade 9</h1><h2>Chapter 7: Temperature and Thermometry</h2></header>
+<h3>7.7 Thermal Expansion of Materials</h3>
+<video controls src="videos/phy_7.7.mp4"></video><br>
+<p id="n39" class="note-text" style="display:none;"><strong>📈 Thermal expansion:</strong> Most materials expand when heated.<br>
+• <strong>Linear expansion</strong> (solids): <code>ΔL = α L₀ ΔT</code>, α = coefficient of linear expansion.<br>
+• <strong>Area expansion</strong>: <code>ΔA = β A₀ ΔT</code>, β ≈ 2α.<br>
+• <strong>Volume expansion</strong> (liquids, gases): <code>ΔV = γ V₀ ΔT</code>, γ ≈ 3α for solids.<br>
+• Water is anomalous: expands below 4°C (ice less dense).<br>
+• Applications: expansion joints in bridges, bimetallic strips, mercury thermometers.</p>
+<button class="btn show-note" data-note="n39">📘 Show note</button>
+<button class="btn hide-note" data-note="n39">📘 Hide note</button><br>
+<button class="btn prev-btn" data-target="s38">◀ Previous</button>
+<button class="btn next-btn" disabled style="opacity:0.5;">End</button>
+</section>
+
+<script>
+(function() {
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+
+    // show/hide notes
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const noteId = this.dataset.note;
+            if (noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const noteId = this.dataset.note;
+            if (noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    // navigation
+    document.querySelectorAll('.prev-btn:not([disabled]), .next-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const targetId = this.dataset.target;
+            if (!targetId) return;
+            hideAllSections();
+            const target = document.getElementById(targetId);
+            if (target) target.style.display = 'block';
+        });
+    });
+
+    // hamburger
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (hamburger && sidebar) {
+        hamburger.addEventListener('click', function() {
+            sidebar.classList.toggle('open');
+        });
+        window.addEventListener('click', function(e) {
+            if (!sidebar.contains(e.target) && !hamburger.contains(e.target) && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+
+    // build menu
+    const menuList = document.getElementById('menuList');
+    if (menuList) {
+        document.querySelectorAll('section').forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : '';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : '';
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + id;
+            a.textContent = h2 + ' – ' + h3;
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+</body>
+</html>

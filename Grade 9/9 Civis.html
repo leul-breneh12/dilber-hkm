@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Citizenship Education Grade 9 - DILBER ONLINE EDUCATION</title>
+   <link rel="shortcut icon" href="Image/gg.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #1e3a5f 0%, #0a2a4a 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .hamburger {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            font-size: 28px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 1100;
+            border: 1px solid #ffaa44;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .hamburger:hover {
+            background: #2a5a7a;
+            transform: scale(1.02);
+            border-color: white;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -310px;
+            width: 300px;
+            height: 100%;
+            background: #0a2a3a;
+            backdrop-filter: blur(2px);
+            color: #f9f3d9;
+            transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 25px 12px 20px 12px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1050;
+            box-shadow: 6px 0 25px rgba(0,0,0,0.6);
+            border-right: 2px solid #ffaa44;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffaa44;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .sidebar ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .sidebar li {
+            margin: 12px 0;
+        }
+        .sidebar a {
+            color: #fff3cf;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #1e4a5a;
+            border-radius: 50px;
+            border-left: 4px solid #ffaa44;
+            transition: 0.2s;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .sidebar a:hover {
+            background: #2e6a7a;
+            padding-left: 20px;
+            border-left-color: #ffcc66;
+            color: white;
+        }
+
+        section {
+            display: none;
+            padding: 25px 18px 45px 18px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeSlide 0.3s ease;
+        }
+        section:first-of-type {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        header {
+            background: #ffaa44;
+            color: #1e3a3a;
+            padding: 18px 20px;
+            border-radius: 48px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+        }
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        h3 {
+            background: #2a6a7a;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px black;
+        }
+
+        /* VIDEO CONTAINER - EXACTLY LIKE FIRST */
+        .video-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        /* VIDEO STYLING - EXACT MATCH TO FIRST EXAMPLE */
+        video {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            border-radius: 24px;
+            border: 3px solid #ffaa44;
+            background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: block;
+        }
+
+        .note-text {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 20px 24px;
+            border-radius: 28px;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 850px;
+            line-height: 1.65;
+            font-size: 1rem;
+            border-left: 8px solid #ffaa44;
+            color: #fef7e0;
+            box-shadow: 0 6px 14px black;
+        }
+
+        .btn {
+            padding: 8px 22px;
+            margin: 6px 8px;
+            border: none;
+            border-radius: 40px;
+            background: #ffaa44;
+            color: #1e2f2f;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background: #ffcc66;
+            transform: scale(0.97);
+            color: black;
+        }
+
+        .nav-group {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-nav {
+            background: #2a6a7a;
+            color: white;
+            padding: 10px 24px;
+            font-size: 1rem;
+        }
+        .btn-nav:hover {
+            background: #3e8a9a;
+            color: #fff;
+        }
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .summary-box, .review-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 20px auto;
+            border-left: 5px solid #ffaa44;
+        }
+        .summary-box h4, .review-box h4 {
+            color: #ffaa44;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .glossary-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 15px auto;
+        }
+
+        @media (max-width: 650px) {
+            header h1 { font-size: 1.4rem; }
+            h3 { font-size: 1.2rem; }
+            .note-text { font-size: 0.9rem; padding: 14px; }
+            .btn { padding: 6px 16px; }
+            video { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger" id="hamburgerBtn" title="Course menu">📘 MENU</div>
+
+<div class="sidebar" id="sidebar">
+    <h3>🇪🇹 Citizenship Grade 9</h3>
+    <ul id="menuList"></ul>
+</div>
+
+<!-- ====================== UNIT 1: ETHICAL VALUES ====================== -->
+<section id="unit1_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 1: Ethical Values</h2></header>
+    <h3>1.1 The Meaning of Ethics</h3>
+    <div class="video-container"><video controls src="videos/unit1_1.mp4"><source src="videos/unit1_1.mp4" type="video/mp4"></video></div>
+    <p id="note1_1" class="note-text" style="display:none;"><strong>📖 Meaning of Ethics:</strong> Ethics is the branch of philosophy that deals with moral principles, values, and conduct. It examines what is right and wrong, good and bad, and guides human behavior. Ethics helps individuals distinguish between acceptable and unacceptable actions.</p>
+    <button class="btn show-note" data-note="note1_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_8" disabled>◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_2">Next ➔</button></div>
+</section>
+
+<section id="unit1_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 1: Ethical Values</h2></header>
+    <h3>1.2 Major Ethical Values</h3>
+    <div class="video-container"><video controls src="videos/unit1_2.mp4"><source src="videos/unit1_2.mp4" type="video/mp4"></video></div>
+    <p id="note1_2" class="note-text" style="display:none;"><strong>⭐ Major Ethical Values:</strong> Honesty, integrity, respect, responsibility, justice, fairness, compassion, tolerance, loyalty, and accountability. These values form the foundation of good character and responsible citizenship.</p>
+    <button class="btn show-note" data-note="note1_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_3">Next ➔</button></div>
+</section>
+
+<section id="unit1_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 1: Ethical Values</h2></header>
+    <h3>1.3 The Importance of Ethical Values of Citizens</h3>
+    <div class="video-container"><video controls src="videos/unit1_3.mp4"><source src="videos/unit1_3.mp4" type="video/mp4"></video></div>
+    <p id="note1_3" class="note-text" style="display:none;"><strong>🌟 Importance:</strong> Ethical citizens build trust, promote social harmony, ensure justice, reduce corruption, enhance democratic participation, and contribute to national development. Ethics creates a moral society where people respect each other's rights.</p>
+    <button class="btn show-note" data-note="note1_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_4">Next ➔</button></div>
+</section>
+
+<section id="unit1_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 1: Ethical Values</h2></header>
+    <h3>1.4 Aspects of Applied Ethics</h3>
+    <div class="video-container"><video controls src="videos/unit1_4.mp4"><source src="videos/unit1_4.mp4" type="video/mp4"></video></div>
+    <p id="note1_4" class="note-text" style="display:none;"><strong>⚖️ Applied Ethics:</strong> Bioethics (medical ethics), business ethics, environmental ethics, professional ethics, and digital ethics. Applied ethics addresses moral dilemmas in specific contexts.</p>
+    <button class="btn show-note" data-note="note1_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note1_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_5">Next ➔</button></div>
+</section>
+
+<section id="unit1_5">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 1: Ethical Values</h2></header>
+    <h3>Unit Summary & Glossary</h3>
+    <div class="summary-box"><h4>📌 Unit 1 Summary</h4><p>Ethics studies moral principles. Key values include honesty, integrity, responsibility. Ethical citizens build strong societies. Applied ethics covers professional, digital, and environmental ethics.</p></div>
+    <div class="glossary-box"><h4>📚 Glossary</h4><p><strong>Ethics:</strong> Moral principles governing behavior<br><strong>Integrity:</strong> Honesty and strong moral principles<br><strong>Accountability:</strong> Responsibility for actions<br><strong>Applied Ethics:</strong> Practical application of moral theories</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_6">Next ➔</button></div>
+</section>
+
+<section id="unit1_6">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 1: Ethical Values</h2></header>
+    <h3>Review Exercises</h3>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define ethics and explain its importance.<br>2. List five major ethical values and describe each.<br>3. Why are ethical values important for citizens?<br>4. What is applied ethics? Give examples.<br>5. How can ethical behavior strengthen democracy?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 2: THE CULTURE OF USING DIGITAL TECHNOLOGY ====================== -->
+<section id="unit2_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>2.1 The Concept of Digital Technology</h3>
+    <div class="video-container"><video controls src="videos/unit2_1.mp4"><source src="videos/unit2_1.mp4" type="video/mp4"></video></div>
+    <p id="note2_1" class="note-text" style="display:none;"><strong>💻 Digital Technology:</strong> Electronic tools, systems, devices, and resources that generate, store, or process data. Includes computers, smartphones, internet, social media, and software applications.</p>
+    <button class="btn show-note" data-note="note2_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit1_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_2">Next ➔</button></div>
+</section>
+
+<section id="unit2_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>2.2 Culture and Digital Technology</h3>
+    <div class="video-container"><video controls src="videos/unit2_2.mp4"><source src="videos/unit2_2.mp4" type="video/mp4"></video></div>
+    <p id="note2_2" class="note-text" style="display:none;"><strong>🌐 Digital Culture:</strong> Digital technology shapes how we communicate, learn, work, and interact. It influences cultural values, social norms, and creates new forms of expression. Digital literacy is essential for participation.</p>
+    <button class="btn show-note" data-note="note2_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_3">Next ➔</button></div>
+</section>
+
+<section id="unit2_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>2.3 The Purpose of Digital Technology</h3>
+    <div class="video-container"><video controls src="videos/unit2_3.mp4"><source src="videos/unit2_3.mp4" type="video/mp4"></video></div>
+    <p id="note2_3" class="note-text" style="display:none;"><strong>🎯 Purposes:</strong> Communication, education, entertainment, commerce, information access, healthcare, governance, and innovation. Digital technology enhances efficiency and connectivity.</p>
+    <button class="btn show-note" data-note="note2_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_4">Next ➔</button></div>
+</section>
+
+<section id="unit2_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>2.4 Codes of Conduct for Using Digital Technology</h3>
+    <div class="video-container"><video controls src="videos/unit2_4.mp4"><source src="videos/unit2_4.mp4" type="video/mp4"></video></div>
+    <p id="note2_4" class="note-text" style="display:none;"><strong>📜 Digital Ethics:</strong> Respect privacy, avoid cyberbullying, protect personal information, use respectful language, respect intellectual property, verify information before sharing, practice digital citizenship.</p>
+    <button class="btn show-note" data-note="note2_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_5">Next ➔</button></div>
+</section>
+
+<section id="unit2_5">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>2.5 Effective Communication Through Digital Media</h3>
+    <div class="video-container"><video controls src="videos/unit2_5.mp4"><source src="videos/unit2_5.mp4" type="video/mp4"></video></div>
+    <p id="note2_5" class="note-text" style="display:none;"><strong>💬 Digital Communication:</strong> Clear messaging, appropriate tone, active listening, empathy, choosing the right platform, being concise, and respecting cultural differences in digital spaces.</p>
+    <button class="btn show-note" data-note="note2_5">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_5">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_6">Next ➔</button></div>
+</section>
+
+<section id="unit2_6">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>2.6 Challenges of Using Digital Media</h3>
+    <div class="video-container"><video controls src="videos/unit2_6.mp4"><source src="videos/unit2_6.mp4" type="video/mp4"></video></div>
+    <p id="note2_6" class="note-text" style="display:none;"><strong>⚠️ Digital Challenges:</strong> Cyberbullying, misinformation, privacy breaches, addiction, digital divide, online fraud, hate speech, and mental health impacts. Awareness and responsible use are essential.</p>
+    <button class="btn show-note" data-note="note2_6">📄 Show note</button>
+    <button class="btn hide-note" data-note="note2_6">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit2_7">Next ➔</button></div>
+</section>
+
+<section id="unit2_7">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 2: The Culture of Using Digital Technology</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 2 Summary</h4><p>Digital technology transforms society. Responsible use requires ethical codes of conduct. Effective digital communication and awareness of challenges are essential for digital citizenship.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. What is digital technology?<br>2. How does digital technology influence culture?<br>3. List five codes of conduct for digital technology use.<br>4. What are the main challenges of digital media?<br>5. How can you communicate effectively online?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_6">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 3: CONSTITUTION AND CONSTITUTIONALISM ====================== -->
+<section id="unit3_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 3: Constitution and Constitutionalism</h2></header>
+    <h3>3.1 Understanding Constitution</h3>
+    <div class="video-container"><video controls src="videos/unit3_1.mp4"><source src="videos/unit3_1.mp4" type="video/mp4"></video></div>
+    <p id="note3_1" class="note-text" style="display:none;"><strong>📜 Constitution:</strong> A constitution is the supreme law of a country that establishes the framework for government, defines powers, and guarantees fundamental rights. It serves as the foundation for all other laws.</p>
+    <button class="btn show-note" data-note="note3_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit2_7">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_2">Next ➔</button></div>
+</section>
+
+<section id="unit3_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 3: Constitution and Constitutionalism</h2></header>
+    <h3>3.2 Understanding Constitutionalism</h3>
+    <div class="video-container"><video controls src="videos/unit3_2.mp4"><source src="videos/unit3_2.mp4" type="video/mp4"></video></div>
+    <p id="note3_2" class="note-text" style="display:none;"><strong>⚖️ Constitutionalism:</strong> The principle that government authority derives from and is limited by a constitution. It ensures rule of law, separation of powers, protection of rights, and accountability.</p>
+    <button class="btn show-note" data-note="note3_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_3">Next ➔</button></div>
+</section>
+
+<section id="unit3_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 3: Constitution and Constitutionalism</h2></header>
+    <h3>3.3 Constitutional Experiences of Ethiopia</h3>
+    <div class="video-container"><video controls src="videos/unit3_3.mp4"><source src="videos/unit3_3.mp4" type="video/mp4"></video></div>
+    <p id="note3_3" class="note-text" style="display:none;"><strong>🇪🇹 Ethiopia's Constitutions:</strong> 1931 Constitution (first), 1955 Revised Constitution, 1987 Constitution (Derg era), 1995 Constitution (current). The 1995 Constitution established federal system, ethnic-based states, and fundamental rights.</p>
+    <button class="btn show-note" data-note="note3_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note3_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit3_4">Next ➔</button></div>
+</section>
+
+<section id="unit3_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 3: Constitution and Constitutionalism</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 3 Summary</h4><p>A constitution is the supreme law; constitutionalism limits government power. Ethiopia's constitutional journey includes the 1931, 1955, 1987, and 1995 constitutions. The current constitution establishes federalism and human rights.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define constitution and its purpose.<br>2. What is constitutionalism?<br>3. Describe Ethiopia's constitutional history.<br>4. What are the key features of the 1995 Constitution?<br>5. Why is the rule of law important?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 4: UNDERSTANDING INDIGENOUS KNOWLEDGE ====================== -->
+<section id="unit4_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 4: Understanding Indigenous Knowledge</h2></header>
+    <h3>4.1 The Concept of Indigenous Knowledge</h3>
+    <div class="video-container"><video controls src="videos/unit4_1.mp4"><source src="videos/unit4_1.mp4" type="video/mp4"></video></div>
+    <p id="note4_1" class="note-text" style="display:none;"><strong>🌿 Indigenous Knowledge:</strong> Local knowledge unique to a culture or society, developed over generations. Includes traditional medicine, agriculture, natural resource management, and cultural practices passed orally.</p>
+    <button class="btn show-note" data-note="note4_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit3_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_2">Next ➔</button></div>
+</section>
+
+<section id="unit4_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 4: Understanding Indigenous Knowledge</h2></header>
+    <h3>4.2 The Role of Indigenous Knowledge in Producing Responsible Citizens</h3>
+    <div class="video-container"><video controls src="videos/unit4_2.mp4"><source src="videos/unit4_2.mp4" type="video/mp4"></video></div>
+    <p id="note4_2" class="note-text" style="display:none;"><strong>👥 Indigenous Knowledge & Citizenship:</strong> Promotes cultural identity, environmental stewardship, community responsibility, conflict resolution, and ethical values. It instills respect for elders, nature, and community.</p>
+    <button class="btn show-note" data-note="note4_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_3">Next ➔</button></div>
+</section>
+
+<section id="unit4_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 4: Understanding Indigenous Knowledge</h2></header>
+    <h3>4.3 The Role of Indigenous Social Institutions in Solving Problems</h3>
+    <div class="video-container"><video controls src="videos/unit4_3.mp4"><source src="videos/unit4_3.mp4" type="video/mp4"></video></div>
+    <p id="note4_3" class="note-text" style="display:none;"><strong>🏛️ Indigenous Institutions:</strong> Examples: Gadaa system (Oromo), Shimglina (Elder councils), Iddir (community associations). These institutions resolve disputes, manage resources, and maintain social order.</p>
+    <button class="btn show-note" data-note="note4_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note4_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit4_4">Next ➔</button></div>
+</section>
+
+<section id="unit4_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 4: Understanding Indigenous Knowledge</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 4 Summary</h4><p>Indigenous knowledge preserves cultural heritage and promotes responsible citizenship. Traditional institutions like Gadaa and Iddir play vital roles in community problem-solving and social cohesion.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define indigenous knowledge.<br>2. How does indigenous knowledge shape responsible citizens?<br>3. Give examples of indigenous social institutions in Ethiopia.<br>4. What is the Gadaa system?<br>5. Why is preserving indigenous knowledge important?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 5: MULTICULTURALISM IN ETHIOPIA ====================== -->
+<section id="unit5_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 5: Multiculturalism in Ethiopia</h2></header>
+    <h3>5.1 Understanding Culture</h3>
+    <div class="video-container"><video controls src="videos/unit5_1.mp4"><source src="videos/unit5_1.mp4" type="video/mp4"></video></div>
+    <p id="note5_1" class="note-text" style="display:none;"><strong>🎭 Culture:</strong> The shared beliefs, values, customs, behaviors, and artifacts of a group. It includes language, religion, food, art, traditions, and social norms that define identity.</p>
+    <button class="btn show-note" data-note="note5_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit4_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_2">Next ➔</button></div>
+</section>
+
+<section id="unit5_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 5: Multiculturalism in Ethiopia</h2></header>
+    <h3>5.2 The Concept of Multiculturalism</h3>
+    <div class="video-container"><video controls src="videos/unit5_2.mp4"><source src="videos/unit5_2.mp4" type="video/mp4"></video></div>
+    <p id="note5_2" class="note-text" style="display:none;"><strong>🌈 Multiculturalism:</strong> Recognition and appreciation of diverse cultural groups within a society. It promotes equal respect for different cultures, languages, and traditions while fostering national unity.</p>
+    <button class="btn show-note" data-note="note5_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_3">Next ➔</button></div>
+</section>
+
+<section id="unit5_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 5: Multiculturalism in Ethiopia</h2></header>
+    <h3>5.3 Pillars of Multicultural Societies</h3>
+    <div class="video-container"><video controls src="videos/unit5_3.mp4"><source src="videos/unit5_3.mp4" type="video/mp4"></video></div>
+    <p id="note5_3" class="note-text" style="display:none;"><strong>🏛️ Pillars:</strong> Mutual respect, tolerance, equal rights, cultural recognition, inclusive institutions, dialogue, and shared national identity. These ensure peaceful coexistence in diverse societies.</p>
+    <button class="btn show-note" data-note="note5_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_4">Next ➔</button></div>
+</section>
+
+<section id="unit5_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 5: Multiculturalism in Ethiopia</h2></header>
+    <h3>5.4 Major Forms of Diversity in Ethiopia</h3>
+    <div class="video-container"><video controls src="videos/unit5_4.mp4"><source src="videos/unit5_4.mp4" type="video/mp4"></video></div>
+    <p id="note5_4" class="note-text" style="display:none;"><strong>🌍 Ethiopian Diversity:</strong> Over 80 ethnic groups (Oromo, Amhara, Tigray, Somali, Sidama, etc.), diverse languages (Afroasiatic, Nilo-Saharan), religions (Christianity, Islam, traditional beliefs), and cultural practices.</p>
+    <button class="btn show-note" data-note="note5_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note5_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit5_5">Next ➔</button></div>
+</section>
+
+<section id="unit5_5">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 5: Multiculturalism in Ethiopia</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 5 Summary</h4><p>Ethiopia is a multicultural nation with diverse ethnicities, languages, and religions. Multiculturalism promotes unity through respect for diversity. Key pillars: tolerance, equal rights, and inclusive institutions.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define culture and multiculturalism.<br>2. What are the pillars of multicultural societies?<br>3. Describe the major forms of diversity in Ethiopia.<br>4. How can diversity be a strength?<br>5. Why is multiculturalism important for Ethiopia?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 6: NATIONAL UNITY THROUGH DIVERSITY ====================== -->
+<section id="unit6_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 6: National Unity Through Diversity</h2></header>
+    <h3>6.1 Unity in Diversity</h3>
+    <div class="video-container"><video controls src="videos/unit6_1.mp4"><source src="videos/unit6_1.mp4" type="video/mp4"></video></div>
+    <p id="note6_1" class="note-text" style="display:none;"><strong>🤝 Unity in Diversity:</strong> The concept that diverse groups can coexist peacefully and form a unified nation. It emphasizes shared values, common goals, and mutual respect despite differences.</p>
+    <button class="btn show-note" data-note="note6_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit5_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_2">Next ➔</button></div>
+</section>
+
+<section id="unit6_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 6: National Unity Through Diversity</h2></header>
+    <h3>6.2 Elements of Diversity</h3>
+    <div class="video-container"><video controls src="videos/unit6_2.mp4"><source src="videos/unit6_2.mp4" type="video/mp4"></video></div>
+    <p id="note6_2" class="note-text" style="display:none;"><strong>📊 Diversity Elements:</strong> Ethnicity, language, religion, region, culture, socioeconomic status, gender, age, and political views. Each contributes to the richness of society.</p>
+    <button class="btn show-note" data-note="note6_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_3">Next ➔</button></div>
+</section>
+
+<section id="unit6_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 6: National Unity Through Diversity</h2></header>
+    <h3>6.3 Accommodation of Diversity</h3>
+    <div class="video-container"><video controls src="videos/unit6_3.mp4"><source src="videos/unit6_3.mp4" type="video/mp4"></video></div>
+    <p id="note6_3" class="note-text" style="display:none;"><strong>🏛️ Diversity Accommodation:</strong> Federal system, ethnic-based states, multilingual policies, cultural rights, affirmative action, and inclusive institutions. Ethiopia's constitution guarantees group rights and self-determination.</p>
+    <button class="btn show-note" data-note="note6_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_4">Next ➔</button></div>
+</section>
+
+<section id="unit6_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 6: National Unity Through Diversity</h2></header>
+    <h3>6.4 The Importance of Diversity Management in Ethiopia</h3>
+    <div class="video-container"><video controls src="videos/unit6_4.mp4"><source src="videos/unit6_4.mp4" type="video/mp4"></video></div>
+    <p id="note6_4" class="note-text" style="display:none;"><strong>✨ Importance:</strong> Prevents conflict, promotes stability, ensures equal participation, strengthens national identity, fosters development, and protects cultural heritage. Effective diversity management is key to Ethiopia's progress.</p>
+    <button class="btn show-note" data-note="note6_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note6_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit6_5">Next ➔</button></div>
+</section>
+
+<section id="unit6_5">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 6: National Unity Through Diversity</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 6 Summary</h4><p>Unity in diversity is Ethiopia's strength. Diversity includes ethnicity, language, religion. Accommodation through federalism and cultural rights is vital. Diversity management prevents conflict and promotes development.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Explain "unity in diversity".<br>2. List the elements of diversity.<br>3. How does Ethiopia accommodate diversity?<br>4. Why is diversity management important?<br>5. What challenges does diversity pose to national unity?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 7: PROBLEM SOLVING SKILLS ====================== -->
+<section id="unit7_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 7: Problem Solving Skills</h2></header>
+    <h3>7.1 Meaning of Problem-Solving Skills</h3>
+    <div class="video-container"><video controls src="videos/unit7_1.mp4"><source src="videos/unit7_1.mp4" type="video/mp4"></video></div>
+    <p id="note7_1" class="note-text" style="display:none;"><strong>🧩 Problem Solving:</strong> The process of identifying a problem, analyzing its causes, generating solutions, implementing the best solution, and evaluating results. Essential for personal and professional success.</p>
+    <button class="btn show-note" data-note="note7_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit6_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_2">Next ➔</button></div>
+</section>
+
+<section id="unit7_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 7: Problem Solving Skills</h2></header>
+    <h3>7.2 The Importance of Problem-Solving Skills</h3>
+    <div class="video-container"><video controls src="videos/unit7_2.mp4"><source src="videos/unit7_2.mp4" type="video/mp4"></video></div>
+    <p id="note7_2" class="note-text" style="display:none;"><strong>⭐ Importance:</strong> Enhances decision-making, boosts confidence, improves adaptability, increases productivity, fosters innovation, resolves conflicts, and helps achieve goals effectively.</p>
+    <button class="btn show-note" data-note="note7_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_3">Next ➔</button></div>
+</section>
+
+<section id="unit7_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 7: Problem Solving Skills</h2></header>
+    <h3>7.3 Characteristics of a Good Problem Solver</h3>
+    <div class="video-container"><video controls src="videos/unit7_3.mp4"><source src="videos/unit7_3.mp4" type="video/mp4"></video></div>
+    <p id="note7_3" class="note-text" style="display:none;"><strong>✅ Traits:</strong> Critical thinking, creativity, patience, resilience, open-mindedness, analytical ability, collaboration, communication skills, and willingness to learn from failure.</p>
+    <button class="btn show-note" data-note="note7_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_4">Next ➔</button></div>
+</section>
+
+<section id="unit7_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 7: Problem Solving Skills</h2></header>
+    <h3>7.4 Ways to Improve Problem-Solving Skills</h3>
+    <div class="video-container"><video controls src="videos/unit7_4.mp4"><source src="videos/unit7_4.mp4" type="video/mp4"></video></div>
+    <p id="note7_4" class="note-text" style="display:none;"><strong>📈 Improvement Strategies:</strong> Practice critical thinking, learn from mistakes, seek diverse perspectives, break problems into smaller parts, use structured methods (PDCA), and continuous learning.</p>
+    <button class="btn show-note" data-note="note7_4">📄 Show note</button>
+    <button class="btn hide-note" data-note="note7_4">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit7_5">Next ➔</button></div>
+</section>
+
+<section id="unit7_5">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 7: Problem Solving Skills</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 7 Summary</h4><p>Problem-solving skills are essential for success. Key characteristics: critical thinking, creativity, resilience. Improvement comes through practice, learning, and structured approaches.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define problem-solving skills.<br>2. Why are problem-solving skills important?<br>3. List five characteristics of a good problem solver.<br>4. How can you improve your problem-solving abilities?<br>5. Describe a problem you solved and the steps you took.</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_4">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_1">Next ➔</button></div>
+</section>
+
+<!-- ====================== UNIT 8: ETHIOPIA'S FOREIGN RELATIONS ====================== -->
+<section id="unit8_1">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 8: Ethiopia's Foreign Relations in East Africa</h2></header>
+    <h3>8.1 The Concepts of Foreign Relations</h3>
+    <div class="video-container"><video controls src="videos/unit8_1.mp4"><source src="videos/unit8_1.mp4" type="video/mp4"></video></div>
+    <p id="note8_1" class="note-text" style="display:none;"><strong>🌐 Foreign Relations:</strong> The interactions between sovereign states, including diplomacy, trade, security cooperation, and cultural exchange. It aims to promote national interests and international peace.</p>
+    <button class="btn show-note" data-note="note8_1">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_1">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit7_5">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_2">Next ➔</button></div>
+</section>
+
+<section id="unit8_2">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 8: Ethiopia's Foreign Relations in East Africa</h2></header>
+    <h3>8.2 Instruments of Foreign Policy</h3>
+    <div class="video-container"><video controls src="videos/unit8_2.mp4"><source src="videos/unit8_2.mp4" type="video/mp4"></video></div>
+    <p id="note8_2" class="note-text" style="display:none;"><strong>🛠️ Instruments:</strong> Diplomacy, economic aid, trade agreements, military cooperation, cultural exchanges, international organizations (UN, AU), and treaties. Ethiopia uses these to advance its interests.</p>
+    <button class="btn show-note" data-note="note8_2">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_2">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_1">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_3">Next ➔</button></div>
+</section>
+
+<section id="unit8_3">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 8: Ethiopia's Foreign Relations in East Africa</h2></header>
+    <h3>8.3 The Roles of Foreign Policy</h3>
+    <div class="video-container"><video controls src="videos/unit8_3.mp4"><source src="videos/unit8_3.mp4" type="video/mp4"></video></div>
+    <p id="note8_3" class="note-text" style="display:none;"><strong>🎯 Foreign Policy Roles:</strong> Protecting national sovereignty, promoting economic development, ensuring regional stability, fostering cooperation (Nile, IGAD), enhancing Ethiopia's international standing.</p>
+    <button class="btn show-note" data-note="note8_3">📄 Show note</button>
+    <button class="btn hide-note" data-note="note8_3">📄 Hide note</button>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_2">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit8_4">Next ➔</button></div>
+</section>
+
+<section id="unit8_4">
+    <header><h1>🇪🇹 CITIZENSHIP Grade 9</h1><h2>Unit 8: Ethiopia's Foreign Relations in East Africa</h2></header>
+    <h3>Unit Summary & Review</h3>
+    <div class="summary-box"><h4>📌 Unit 8 Summary</h4><p>Foreign relations involve diplomacy and cooperation. Instruments include treaties, trade, and international organizations. Ethiopia's foreign policy focuses on regional stability, economic development, and protecting national interests.</p></div>
+    <div class="review-box"><h4>✏️ Review Questions</h4><p>1. Define foreign relations.<br>2. What are the instruments of foreign policy?<br>3. Discuss Ethiopia's role in East African affairs.<br>4. Why is regional cooperation important for Ethiopia?<br>5. How does foreign policy promote national interests?</p></div>
+    <div class="nav-group"><button class="btn btn-nav prev-btn" data-target="unit8_3">◀ Previous</button><button class="btn btn-nav next-btn" data-target="unit1_1" disabled>🏁 Course Complete</button></div>
+</section>
+
+<script>
+(function(){
+    function hideAllSections() {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    }
+    
+    document.querySelectorAll('.show-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.hide-note').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let noteId = this.getAttribute('data-note');
+            if(noteId) document.getElementById(noteId).style.display = 'none';
+        });
+    });
+
+    function navHandler(e) {
+        let targetId = this.getAttribute('data-target');
+        if(!targetId || targetId === 'disabled') return;
+        let targetSection = document.getElementById(targetId);
+        if(targetSection) {
+            hideAllSections();
+            targetSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    document.querySelectorAll('.prev-btn, .next-btn').forEach(btn => {
+        btn.addEventListener('click', navHandler);
+    });
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    if(hamburger && sidebar){
+        hamburger.addEventListener('click', (e) => { e.stopPropagation(); sidebar.classList.toggle('open'); });
+        document.addEventListener('click', (e) => {
+            if(sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== hamburger) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+    
+    const menuList = document.getElementById('menuList');
+    if(menuList){
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => {
+            const id = section.id;
+            const h2 = section.querySelector('h2') ? section.querySelector('h2').innerText : 'Unit';
+            const h3 = section.querySelector('h3') ? section.querySelector('h3').innerText : 'Topic';
+            let shortTitle = h2.substring(0, 28) + ' — ' + h3.substring(0, 40);
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#'+id;
+            a.textContent = shortTitle;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                document.getElementById(id).style.display = 'block';
+                sidebar.classList.remove('open');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            li.appendChild(a);
+            menuList.appendChild(li);
+        });
+    }
+})();
+</script>
+</body>
+</html>
